@@ -294,25 +294,29 @@ mod tests {
         }
 
         // New Layer 4 deterministic rules (diptote tanween, affirmative exception, missing alif-fariqa)
-        let dip = engine.check_style("صليت في مساجدٍ كثيرة.", &CheckOptions::default());
-        assert!(dip
-            .findings
-            .iter()
-            .any(|f| f.rule_id == "GR.DIPTOTE.TANWEEN_ERROR" && f.original == "مساجدٍ"));
-        let exc = engine.check_style("حضر المهندسون إلا المشرفون.", &CheckOptions::default());
-        assert!(exc.findings.iter().any(|f| {
-            f.rule_id == "GR.EXCEPTION.ILLA_PLURAL_ACC"
-                && f.suggestion.as_deref() == Some("المشرفين")
-        }));
-        let exc_neg = engine.check_style("لم يحضر المهندسون إلا المشرفون.", &CheckOptions::default());
-        assert!(!exc_neg
-            .findings
-            .iter()
-            .any(|f| f.rule_id == "GR.EXCEPTION.ILLA_PLURAL_ACC"));
-        let af = engine.check_style("الطلاب لم يذهبو إلى الفصل.", &CheckOptions::default());
-        assert!(af.findings.iter().any(|f| {
-            f.rule_id == "GR.ALIF_FARIQA.MISSING_PLURAL"
-                && f.suggestion.as_deref() == Some("يذهبوا")
-        }));
+        // require ALMOR tables to be populated in lisan_core.db.
+        if has_morph {
+            let dip = engine.check_style("صليت في مساجدٍ كثيرة.", &CheckOptions::default());
+            assert!(dip
+                .findings
+                .iter()
+                .any(|f| f.rule_id == "GR.DIPTOTE.TANWEEN_ERROR" && f.original == "مساجدٍ"));
+            let exc = engine.check_style("حضر المهندسون إلا المشرفون.", &CheckOptions::default());
+            assert!(exc.findings.iter().any(|f| {
+                f.rule_id == "GR.EXCEPTION.ILLA_PLURAL_ACC"
+                    && f.suggestion.as_deref() == Some("المشرفين")
+            }));
+            let exc_neg =
+                engine.check_style("لم يحضر المهندسون إلا المشرفون.", &CheckOptions::default());
+            assert!(!exc_neg
+                .findings
+                .iter()
+                .any(|f| f.rule_id == "GR.EXCEPTION.ILLA_PLURAL_ACC"));
+            let af = engine.check_style("الطلاب لم يذهبو إلى الفصل.", &CheckOptions::default());
+            assert!(af.findings.iter().any(|f| {
+                f.rule_id == "GR.ALIF_FARIQA.MISSING_PLURAL"
+                    && f.suggestion.as_deref() == Some("يذهبوا")
+            }));
+        }
     }
 }
