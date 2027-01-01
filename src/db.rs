@@ -676,8 +676,13 @@ mod tests {
         assert!(db.is_attested_wikidata_entity("ألمانيا"));
         assert!(db.is_attested_wikidata_entity("بألمانيا"));
         assert!(db.is_attested_wikidata_entity("إنستغرام"));
+        assert!(db.is_attested_wikidata_entity("باريس"));
+        assert!(db.is_attested_wikidata_entity("فاطمة"));
+        assert!(db.is_attested_wikidata_entity("كاستر"));
         assert!(!db.is_attested_wikidata_entity("ابراهيم"));
         assert_eq!(db.suggest_wikidata_hamza("ابراهيم").as_deref(), Some("إبراهيم"));
+        assert_eq!(db.suggest_wikidata_hamza("الاسكندرية").as_deref(), Some("الإسكندرية"));
+        assert_eq!(db.suggest_wikidata_hamza("الاردن").as_deref(), Some("الأردن"));
         assert!(!db.is_attested_wikidata_entity("المغادرت"));
         let hits = db.lookup_lexicon("إنستغرام", "exact", 5).unwrap();
         assert!(hits.iter().any(|h| h.source_citation.source_id == "wikidata_ar"));

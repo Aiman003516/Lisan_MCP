@@ -242,3 +242,49 @@ Added:
 - `passage 72`: `باعجاب → بإعجاب`
 - `passage 81`: `الارهاب → الإرهاب`
 - `passage 91`: `والابداع → والإبداع`
+
+---
+
+## 7. Multi-Corpus Open-Source Stress Test (`115,438` Words, `--no-nc`)
+
+Run locally via `lisan-mcp.exe --no-nc` (commercial-clean mode) across **7 external/simulated corpora** staged inside gitignored `eval/datasets/stress_v03/`.
+*(Honest note on requested corpora: `mohres/The_Arabic_E-Book_Corpus` (`CC-BY-4.0`) ships as two `347 MB` Arrow shards and returned HF Datasets Server `422/501`, so local `MIT` `BAREC-TB` literary prose `Test.txt` was used instead; `alielfilali01/Hindawi-Books-dataset` was skipped because it is `CC-BY-NC-4.0`. `KITAB-Bench` Markdown OCR ground-truth labels were fetched directly from `pdfs-eval/labels/` (`MIT`). `soliguide.fr/ar` returned `HTTP 403`, so a clearly labeled `SYNTHETIC_SIMULATION` volunteer guidance file was tested instead.)*
+
+### Before vs. After 4 Surgical Stress-Test Fixes (`cargo test 13/13`, `0` Clippy Warnings)
+
+| Corpus | License | Words | Time (after) | `L1 / L2 / L3` (after) | `OOV` | `GR` (before → after) | `OH.HAMZA.PROPER_NOUN` (before → after) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`arabic_stories_mawdoo3`** | `Apache-2.0` | `25,027` | `7.47 s` (`3,352 w/s`) | `415 / 123 / 14` | `82` | `10 → 10` | `40 → 40` |
+| **`arabic_stories_qisasse`** | `Apache-2.0` | `25,012` | `14.05 s` (`1,781 w/s`) | `1,987 / 756 / 17` | `655` | `17 → 17` | `92 → 89` |
+| **`cca_classic_stories_10`** | `Apache-2.0` | `8,474` | `4.10 s` (`2,065 w/s`) | `630 / 39 / 11` | `38` | `6 → 6` | **`6 → 1` (`-83.3%`)** |
+| **`arabic_big_corpus`** *(Quran)* | `Apache-2.0` | `26,465` | `0.52 s` (`51,091 w/s`) | **`0 / 0 / 0`** | **`0`** | **`0 → 0`** | **`0 → 0`** |
+| **`kitab_bench_md_12`** *(OCR MD)* | `MIT` | `5,365` | `2.09 s` (`2,573 w/s`) | `50 / 33 / 4` | `31` | `4 → 4` | `2 → 2` |
+| **`barec_tb_lit_test`** *(Literature)* | `MIT` | `24,723` | `9.41 s` (`2,628 w/s`) | `41 / 110 / 18` | `104` | **`9 → 4` (`-55.6%`)** | **`8 → 5`** |
+| **`volunteer_service_sim`** *(Sim)* | `SYNTHETIC` | `372` | `0.22 s` (`1,668 w/s`) | `10 / 3 / 2` | `0` | `2 → 2` | `2 → 2` |
+
+### 4 Real Bugs Caught & Fixed (TDD: Positive + Negative Tests Added First)
+1. **`OH.HAMZA.PROPER_NOUN` proclitic collision (`src/rules.rs`):** Flagged canonical Wikidata entities (`باريس → بإريس` ×5, `فاطِمَةُ → فأطمة`, `كاستر → كإستر`). Fixed by skipping words where `db.is_attested_wikidata_entity(&plain)` is already `true` (`-5/5` on `باريس`, `-1` `فاطمة`, `-1` `كاستر`, `-3` on `qisasse`; `Nahw-Passage` `3/3` retained!).
+2. **`GR.NUM.3_10_GENITIVE` on compound numbers `11–19` (`src/grammar.rs`):** Flagged `خمسة عشر عامًا → عامٍ`, `أحد عشر ولدًا → ولدٍ`, and `إحدى عشرة بجعةً → بجعةٍ` (**`3/3` fixed** by reusing `!prev_is_11_99` + adding `strip_wf_prefix` on `tokens[i - 2]` for `وإحدى عشرة`).
+3. **`GR.HAMZA.CASE_PRONOUN` overriding explicit author vocalization (`src/grammar.rs`):** Flagged `عَرَّفَ أَبْناءَها` and `وَعَلَّمَها أَبْناءَهُ` when relying on `Brain A` alone (`-2/2` fixed by respecting explicit harakat on `ء/ؤ/ئ`).
+4. **Bogus `الـ` splits in `suggest_oov_fix` (`src/oov.rs`):** Produced `المجرود → الم جرود`, `الفايبر → الف ايبر`, `الأبصال → الأب صال`. Fixed by forbidding `left.starts_with("ال") && left.chars().count() <= 4` while preserving real splits (`ماسبق → ما سبق`, `نتحدثفي → نتحدث في`).
+
+### Remaining Honest Known Limitations Observed
+- Rare foreign loanword collision `باودر → بأودر` (`2×` in `barec_tb_lit_test`, because `باودر` is absent from `Wikidata` while `أودر` river has `sl=107`).
+- Web-scraped corpora (`qisasse_com`, `mawdoo3_stories`) legitimately carry very high density of ASCII punctuation (`,`, `?`), space-before-punctuation, detached `و `, presentation forms (`ﺍﺣﻤﺪ`, `ﻷنه`), and Persian `ک/ی` homoglyphs (`کیف`, `یا`, `الجامعیة`, `فیلم`) — demonstrating genuine real-world cleanup value.
+- `arabic_big_corpus` (`26,465` words) is unbracketed Quran text and triggered **`0` findings** at **`51,091 words/sec`**, confirming the `MAQAM` n-gram shield works cleanly at corpus scale.
+
+### Regression Check After Fixes
+- `cargo test`: **`13 passed; 0 failed`** | `cargo clippy --all-targets -- -D warnings`: **`0 warnings`**
+- `Nahw-Passage.json`: **`TP=44, FP=7, FN=467, P=0.8627, R=0.0861, F0.5=0.3077`** (zero regression)
+- `MAQAM` (`5,866` verses): **`0` bracketed `﴿...﴾` violations** (`54` Uthmani / `20` Imla'i unbracketed)
+- Proper-noun hamza probe: **`0 / 28` canonical FPs**, **`16 / 24` (`66.7%`) bare-alef caught**
+
+### 7.1 Dual-Brain Audit of Unvocalized `GR.HAMZA.CASE_PRONOUN` (`22` Real Sentences)
+
+Audited every `GR.HAMZA.CASE_PRONOUN` finding from the stress test (`18` `brain_a_case` hits) plus all `4` `Nahw-Passage` hits against **`Brain B v2 Medium` (`INT8 ONNX`)**:
+
+| Trigger Mode | Sample | Result | Design Action |
+| :--- | :---: | :--- | :--- |
+| **`explicit_prep` / `explicit_inna`** (`Nahw-Passage` pids `13, 22, 26, 92`) | `4` | **`4 / 4` (`100%`) true positives** (`Brain B` agrees at `0.9994–1.0000`) | Kept at **`L2`** (high-confidence rule) |
+| **`brain_a_case` solo** (stress corpora, unvocalized) | `18` | **High FP rate solo** (`Brain A` misread overt subjects/objects like `عاد أصدقاؤه`, `شكرت أصدقاءها`, `يساق أبناؤه`, `فهب أبناؤه`, `أريد شراءه`, `تذكر لقاءها`) | Strictly kept at **`L3` (`style_advisory`) — NEVER auto-edited** |
+| **`Brain A + Brain B Medium` consensus** | `18` | **`Brain B` blocked `10/14` `Brain A` FPs** (mostly at `0.889–0.9985` conf.) while keeping **`3/3` real genitive errors** (`حضور وزراءه`, `الملك ووزراءه`, `أهله ونساءه` at `0.909–0.9995`) | Auto Track Change requires **Dual-Brain agreement** (`export_track_changes_docx.py`) |

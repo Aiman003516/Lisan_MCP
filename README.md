@@ -2,8 +2,8 @@
 
 An offline, deterministic, license-firewalled **Arabic Verification MCP Server** (Rust `rmcp` + bundled `SQLite/FTS5` + `ALMOR` morphology + Dual-Brain `Brain A/B v2` + `Wikidata AR`) and **AI Agent Skill** (`SKILL.md`). Built to prevent LLM hallucinations in Arabic orthography, grammar, morphology, punctuation, and lexicon lookup — and to proofread full-length Arabic books and novels with native **Word Track Changes** export.
 
-> **Current Status (`v0.2.0`):** **Layers 0, 2 & 3 complete**, **Layer 1 at ~92%**, **Layer 4 & 5 at ~70%**, **Layer 6 prototype**, **Layer 7 planned**.
-> See [STATUS.md](STATUS.md) for the exact completed-vs-remaining tracker, [ROADMAP.md](ROADMAP.md) for the full 8-layer design, [BENCHMARKS.md](BENCHMARKS.md) for reproducible metrics, and [DATA_LICENSES.json](DATA_LICENSES.json) for strict SPDX license isolation.
+> **Current Status (`v0.2.1` — Feature Freeze):** **Layers 0, 2 & 3 complete**, **Layer 1 at ~92%**, **Layer 4 & 5 at ~70%**, **Layer 6 prototype**, **Layer 7 planned**.
+> See [docs/DEMO.md](docs/DEMO.md) for a 10-second before/after walkthrough, [STATUS.md](STATUS.md) for the completed-vs-remaining tracker, [docs/EVAL_PLAN.md](docs/EVAL_PLAN.md) for the 5 queued benchmarks, [ROADMAP.md](ROADMAP.md) for the full 8-layer design, [BENCHMARKS.md](BENCHMARKS.md) for reproducible metrics, [CONTRIBUTING.md](CONTRIBUTING.md) to add rules without Rust, and [DATA_LICENSES.json](DATA_LICENSES.json) for strict SPDX license isolation.
 
 ---
 

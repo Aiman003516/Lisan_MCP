@@ -416,36 +416,40 @@ impl RuleEngine {
                     && !plain.starts_with("لا")
                 {
                     if let Some(ref db) = self.db {
-                        if let Some(wd_fix) = db.suggest_wikidata_hamza_with_min(&plain, 15) {
-                            let wd_plain = normalize_plain(&wd_fix);
-                            if wd_plain != plain {
-                                let an = self.morph.analyze(db, &plain, 12);
-                                let only_prop_or_empty =
-                                    an.is_empty() || an.iter().all(|a| a.pos == "noun_prop");
-                                if only_prop_or_empty {
-                                    flagged_l1 = true;
-                                    findings.push(Finding {
-                                        span: idx.span_from_bytes(s, e),
-                                        original: raw.to_string(),
-                                        suggestion: Some(wd_fix),
-                                        rule_id: "OH.HAMZA.PROPER_NOUN".to_string(),
-                                        category: "orthography".to_string(),
-                                        areta_tag: "OH".to_string(),
-                                        arabigee_path: "Orthography > Hamza > Initial > Qat > ProperNoun".to_string(),
-                                        level: "L2".to_string(),
-                                        severity: "warning".to_string(),
-                                        origin: "wikidata_proper_noun".to_string(),
-                                        confidence: 0.96,
-                                        rule_title_ar: "همزة القطع في أسماء الأعلام والدول والمدن".to_string(),
-                                        rule_explanation_ar: "تُكتب همزة القطع في أوائل أسماء الأعلام والدول والمدن الأعجمية والمصطلحات الموثقة (مثل: إبراهيم، ألمانيا، إيطاليا، الإسكندرية، إنستغرام) ولا تُحذف.".to_string(),
-                                        source_citation: SourceCitation {
-                                            source_id: "wikidata_ar+almor_guard".to_string(),
-                                            title: "Wikidata Arabic KB (CC0-1.0) + ALMOR Safety Guard".to_string(),
-                                            reference: "data/packs/pack_wikidata_ar.db#entities".to_string(),
-                                            license: "CC0-1.0 / CC-BY-4.0".to_string(),
-                                            trust_tier: "core_permissive_kb".to_string(),
-                                        },
-                                    });
+                        // Never touch a word that is ALREADY a verified canonical Wikidata entity itself
+                        // (blocks `باريس` -> `بإريس`, `فاطمة` -> `فأطمة`, `كاستر` -> `كإستر`).
+                        if !db.is_attested_wikidata_entity(&plain) {
+                            if let Some(wd_fix) = db.suggest_wikidata_hamza_with_min(&plain, 15) {
+                                let wd_plain = normalize_plain(&wd_fix);
+                                if wd_plain != plain {
+                                    let an = self.morph.analyze(db, &plain, 12);
+                                    let only_prop_or_empty =
+                                        an.is_empty() || an.iter().all(|a| a.pos == "noun_prop");
+                                    if only_prop_or_empty {
+                                        flagged_l1 = true;
+                                        findings.push(Finding {
+                                            span: idx.span_from_bytes(s, e),
+                                            original: raw.to_string(),
+                                            suggestion: Some(wd_fix),
+                                            rule_id: "OH.HAMZA.PROPER_NOUN".to_string(),
+                                            category: "orthography".to_string(),
+                                            areta_tag: "OH".to_string(),
+                                            arabigee_path: "Orthography > Hamza > Initial > Qat > ProperNoun".to_string(),
+                                            level: "L2".to_string(),
+                                            severity: "warning".to_string(),
+                                            origin: "wikidata_proper_noun".to_string(),
+                                            confidence: 0.96,
+                                            rule_title_ar: "همزة القطع في أسماء الأعلام والدول والمدن".to_string(),
+                                            rule_explanation_ar: "تُكتب همزة القطع في أوائل أسماء الأعلام والدول والمدن الأعجمية والمصطلحات الموثقة (مثل: إبراهيم، ألمانيا، إيطاليا، الإسكندرية، إنستغرام) ولا تُحذف.".to_string(),
+                                            source_citation: SourceCitation {
+                                                source_id: "wikidata_ar+almor_guard".to_string(),
+                                                title: "Wikidata Arabic KB (CC0-1.0) + ALMOR Safety Guard".to_string(),
+                                                reference: "data/packs/pack_wikidata_ar.db#entities".to_string(),
+                                                license: "CC0-1.0 / CC-BY-4.0".to_string(),
+                                                trust_tier: "core_permissive_kb".to_string(),
+                                            },
+                                        });
+                                    }
                                 }
                             }
                         }
@@ -982,5 +986,44 @@ mod tests {
 
         let r2 = engine.check_style("حقوق الغير مصانة، إنشاء مبنى جديد.", &CheckOptions::default());
         assert!(r2.findings.is_empty());
+    }
+
+    #[test]
+    fn compound_numbers_and_vocalized_hamza_do_not_false_positive() {
+        let base = Path::new(env!("CARGO_MANIFEST_DIR")).join("data");
+        let core = base.join("lisan_core.db");
+        let wd = base.join("packs").join("pack_wikidata_ar.db");
+        if !core.exists() {
+            return;
+        }
+        let packs: Vec<(&str, &Path)> = if wd.exists() { vec![("wikidata", &wd)] } else { vec![] };
+        let db = Arc::new(LisanDb::open_readonly_with_packs(&core, &packs).unwrap());
+        let morph = Arc::new(db.load_morph_analyzer().unwrap());
+        let rules = db.load_rules().unwrap();
+        let engine = RuleEngine::from_rules(rules).with_layer2(Arc::clone(&db), morph, vec![]);
+
+        // Compound numbers 11–19 MUST take accusative singular, NEVER GR.NUM.3_10_GENITIVE!
+        let neg = engine.check_style(
+            "عمره خمسة عشر عامًا، وكان له أحد عشر ولدًا، وإحدى عشرة بجعةً.",
+            &CheckOptions::default(),
+        );
+        assert!(!neg.findings.iter().any(|f| f.rule_id == "GR.NUM.3_10_GENITIVE"));
+
+        // Standalone 100/3-10 with erroneous accusative tanween MUST still fire!
+        let pos = engine.check_style("جعل رحمته مائة جُزءًا.", &CheckOptions::default());
+        assert!(pos.findings.iter().any(|f| f.rule_id == "GR.NUM.HUNDRED_THOUSAND_GENITIVE"));
+
+        // Explicit vocalization on hamza seat (`أَبْناءَها`) must be respected when only Brain A is queried.
+        let voc = engine.check_style("عَرَّفَ أَبْناءَها النَّشاطَ البَحْرِيَّ.", &CheckOptions::default());
+        assert!(!voc.findings.iter().any(|f| f.rule_id == "GR.HAMZA.CASE_PRONOUN"));
+
+        // Verified Wikidata proper nouns (`باريس`, `فاطمة`, `كاستر`) MUST NOT be corrupted by proclitic stripping!
+        if wd.exists() {
+            let sp = engine.check_spelling("سافرت فاطمة إلى باريس مع كاستر.", &CheckOptions::default());
+            assert!(!sp.findings.iter().any(|f| f.rule_id == "OH.HAMZA.PROPER_NOUN"));
+            let sp_pos = engine.check_spelling("سافر ابراهيم إلى المانيا.", &CheckOptions::default());
+            assert!(sp_pos.findings.iter().any(|f| f.rule_id == "OH.HAMZA.PROPER_NOUN" && f.original == "ابراهيم"));
+            assert!(sp_pos.findings.iter().any(|f| f.rule_id == "OH.HAMZA.PROPER_NOUN" && f.original == "المانيا"));
+        }
     }
 }

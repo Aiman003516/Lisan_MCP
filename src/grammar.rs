@@ -413,8 +413,8 @@ pub fn check_grammar(
             || (matches!(prev.plain.as_str(), "عشر" | "عشرة")
                 && i >= 2
                 && matches!(
-                    tokens[i - 2].plain.as_str(),
-                    "أحد" | "إحدى" | "احدى" | "اثنا" | "اثني" | "اثنتا" | "اثنتي"
+                    strip_wf_prefix(&tokens[i - 2].plain),
+                    "أحد" | "احد" | "إحدى" | "احدى" | "اثنا" | "اثني" | "اثنتا" | "اثنتي"
                         | "ثلاثة" | "ثلاث" | "أربعة" | "أربع" | "خمسة" | "خمس"
                         | "ستة" | "ست" | "سبعة" | "سبع" | "ثمانية" | "ثماني" | "تسعة" | "تسع"
                 ));
@@ -456,10 +456,11 @@ pub fn check_grammar(
             }
         }
 
-        // Rule 4c: `مئة/مائة/ألف/مليون/مليار` + singular noun with erroneous accusative tanween `ـًا`
-        // (e.g. `مائة جزءًا` -> `مائة جزءٍ`, `ألف كتابًا` -> `ألف كتابٍ`).
-        if (NUM_HUNDREDS_THOUSANDS.contains(&prev.plain.as_str())
-            || NUM_3_TO_10.contains(&prev.plain.as_str()))
+        // Rule 4c: `مئة/مائة/ألف/مليون/مليار` (or standalone `3–10`, NEVER compound `11–19`!) + noun with erroneous `ـًا`
+        // (e.g. `مائة جزءًا` -> `مائة جزءٍ`, `ألف كتابًا` -> `ألف كتابٍ`; skips `خمسة عشر عامًا`, `أحد عشر ولدًا`, `إحدى عشرة بجعةً`).
+        if !prev_is_11_99
+            && (NUM_HUNDREDS_THOUSANDS.contains(&prev.plain.as_str())
+                || NUM_3_TO_10.contains(&prev.plain.as_str()))
             && (curr.raw.contains('\u{064b}') || (curr.plain.ends_with('ا') && curr.raw.ends_with('\u{064b}')))
             && curr.plain.chars().count() >= 3
             && !curr.plain.starts_with("ال")
@@ -770,6 +771,15 @@ pub fn check_grammar(
                 })
             };
             if let Some((exp_cas, conf, src_mode)) = expected_opt {
+                // Respect explicit author vocalization on the hamza seat when relying only on Brain A (`عَرَّفَ أَبْناءَها`).
+                let hamza_explicitly_vocalized = curr.raw.contains("ء\u{064e}")
+                    || curr.raw.contains("ء\u{064f}")
+                    || curr.raw.contains("ء\u{0650}")
+                    || curr.raw.contains("ؤ\u{064f}")
+                    || curr.raw.contains("ئ\u{0650}");
+                if src_mode == "brain_a_case" && hamza_explicitly_vocalized {
+                    continue;
+                }
                 if let Some((fix, cas_ar)) = hamza_case_pronoun_fix(&curr.plain, exp_cas, db, morph) {
                     let (lvl, sev) = if src_mode == "brain_a_case" {
                         ("L3", "style_advisory")

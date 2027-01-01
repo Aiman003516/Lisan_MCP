@@ -213,6 +213,10 @@ pub fn suggest_oov_fix(plain: &str, known: &HashSet<u64>) -> Option<String> {
         if FORBIDDEN_SPLIT_LEFT.contains(&left.as_str()) {
             continue;
         }
+        // Prevent bogus splits inside definite words (`المجرود` -> `الم جرود`, `الأبصال` -> `الأب صال`, `الفايبر` -> `الف ايبر`).
+        if left.starts_with("ال") && left.chars().count() <= 4 {
+            continue;
+        }
         let left_ok = contains_word(known, &left);
         let right_ok = contains_word(known, &right);
         if left_ok && right_ok {
@@ -313,4 +317,22 @@ pub fn load_glossary_toml(path: &Path) -> Result<Vec<String>> {
         }
     }
     Ok(words)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn avoids_bogus_al_prefix_splits_while_keeping_real_splits() {
+        let mut known = HashSet::new();
+        for w in ["الم", "جرود", "الف", "ايبر", "الأب", "صال", "ما", "سبق", "نتحدث", "في"] {
+            known.insert(fnv1a_64_str(w));
+        }
+        assert_eq!(suggest_oov_fix("المجرود", &known), None);
+        assert_eq!(suggest_oov_fix("الفايبر", &known), None);
+        assert_eq!(suggest_oov_fix("الأبصال", &known), None);
+        assert_eq!(suggest_oov_fix("ماسبق", &known).as_deref(), Some("ما سبق"));
+        assert_eq!(suggest_oov_fix("نتحدثفي", &known).as_deref(), Some("نتحدث في"));
+    }
 }

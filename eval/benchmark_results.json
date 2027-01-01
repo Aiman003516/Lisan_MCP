@@ -1,6 +1,6 @@
 {
   "db_sha256": "f942be2c82c4e2e242d0cf904eda5880c66e1a10b61eaa42cd861386cdb62a25",
-  "exe_sha256": "7f52e98b6f8d45050d6401d23b11472ed8172f02291c6a7be7582fa72c8c3e9b",
+  "exe_sha256": "328739c93a61ac90743479d7b338094b79fc0a238a8caaadb40a2044afed4a49",
   "nahw_passage": {
     "dataset": "Nahw-Passage.json",
     "sha256": "97d4f5e0b75ff5848ffdff113a74676c0de607d0bb877e1f26c1bde1585a2208",
@@ -9,7 +9,7 @@
     "total_words": 4771,
     "total_gold_errors": 511,
     "gold_ortho_slice_count": 105,
-    "elapsed_seconds": 2.63,
+    "elapsed_seconds": 3.32,
     "overall": {
       "tp_span_detected": 44,
       "tp_exact_correction": 35,
@@ -466,7 +466,7 @@
     "license_spdx": "CC-BY-4.0",
     "verses_evaluated": 5866,
     "total_words": 75883,
-    "elapsed_seconds": 5.08,
+    "elapsed_seconds": 3.88,
     "bracketed_protected_violations": 0,
     "bracketed_violation_samples": [],
     "unbracketed_total_triggers": 54,
@@ -587,7 +587,7 @@
     "license_spdx": "CC-BY-4.0",
     "verses_evaluated": 5866,
     "total_words": 76246,
-    "elapsed_seconds": 5.4,
+    "elapsed_seconds": 4.52,
     "bracketed_protected_violations": 0,
     "bracketed_violation_samples": [],
     "unbracketed_total_triggers": 20,

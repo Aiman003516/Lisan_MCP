@@ -1,8 +1,8 @@
 # Lisan_MCP — Project Status & Completion Tracker (`STATUS.md`)
 
 > **Single Source of Truth** for what is **completed and verified** vs. what **remains planned** across Layers 0–7.
-> Current public milestone: **`v0.2.0` (Layers 0–3 complete, Layer 4 & 5 substantially built, Layer 6 prototype, Layer 7 planned).**
-> See [ROADMAP.md](ROADMAP.md) for the full architectural blueprint and [BENCHMARKS.md](BENCHMARKS.md) for reproducible numbers.
+> **Current public milestone:** **`v0.2.1` — Feature Freeze (Ready for Open-Source & Portfolio Showcase).**
+> See [ROADMAP.md](ROADMAP.md) for the full architectural blueprint, [BENCHMARKS.md](BENCHMARKS.md) for reproducible numbers, [docs/DEMO.md](docs/DEMO.md) for a quick before/after walkthrough, [docs/EVAL_PLAN.md](docs/EVAL_PLAN.md) for the 5 planned post-freeze evaluations, and [CONTRIBUTING.md](CONTRIBUTING.md) for rule/code PR guidelines.
 
 ---
 
@@ -29,6 +29,8 @@
 - [x] Layer 3: Full `CAMeL Morph MSA v1.0` `ALMOR` analyzer + `Brain A v2` contextual re-ranking + explicit Arabic morphological breakdown (root/wazn vs. added clitics)
 - [x] Dual-Brain v2 Training & Integration: `Brain A v2` (zero-dependency Rust `LSBA v2` Viterbi, `13.11 MB`) + `Brain B v2` (`mini` `11.19 MB` & `medium` `40.45 MB` INT8 ONNX), trained strictly on `BAREC-TB` (`MIT`) + `MAQAM` (`CC-BY-4.0`) — `0` NC/GPL/LDC leakage
 - [x] Knowledge Base Expansion: **`pack_wikidata_ar.db`** (`1.74M` entities, `277K` aliases, `CC0-1.0`, zero-RAM indexed SQLite sidecar) + `OH.HAMZA.PROPER_NOUN` (`ALMOR`-guarded) + Wave 1 packs (`GeoNames`, `CAMeL Freq`, `ConceptNet`, `BAREC-TB`, `MAQAM` full CSVs, `Nahw` benchmark suite, `calima-glf-01` cache)
+- [x] Multi-Corpus Stress Test (`115,438` words, `--no-nc`, 7 corpora): caught & fixed 4 real defects (`OH.HAMZA.PROPER_NOUN` canonical-entity collision `-83.3%` on `cca_classic_stories_10`, `GR.NUM.3_10_GENITIVE` on `11–19` compound numbers `-100%` + `وإحدى عشرة`, `GR.HAMZA.CASE_PRONOUN` explicit-vocalization guard `-50%`, and bogus `الـ` splits in `suggest_oov_fix`). `cargo test` **`13/13`**, `Nahw-Passage` **`P=86.27%, F0.5=0.3077`**, `MAQAM` **`0`** bracketed violations, `arabic_big_corpus` (unbracketed Quran `26,465` words) **`0`** findings at `51K w/s`.
+- [x] `v0.2.1` Open-Source Polish & Feature Freeze: added [CONTRIBUTING.md](CONTRIBUTING.md), [.github/workflows/ci.yml](.github/workflows/ci.yml), [docs/DEMO.md](docs/DEMO.md), [docs/EVAL_PLAN.md](docs/EVAL_PLAN.md), and Dual-Brain audit of unvocalized `GR.HAMZA.CASE_PRONOUN` (`explicit_prep`: `4/4` `100%`; `Brain B Medium` blocked `10/14` `Brain A` solo FPs — see `BENCHMARKS.md` §7.1).
 
 ---
 
