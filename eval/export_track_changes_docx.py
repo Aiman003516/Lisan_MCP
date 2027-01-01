@@ -156,6 +156,15 @@ def _inject_annotations_into_para(
 
     if cursor < len(full_text):
         emit_plain_run(full_text[cursor:], _find_rpr(para_xml, cursor) or rpr_default)
+    # Preserve non-text structural markers (footnotes, endnotes, bookmarks) from the original paragraph!
+    for special_rx in (
+        r"<w:r>(?:(?!<w:t[\s>]).)*?<w:footnoteReference[^>]*/?>.*?</w:r>",
+        r"<w:r>(?:(?!<w:t[\s>]).)*?<w:endnoteReference[^>]*/?>.*?</w:r>",
+        r"<w:bookmarkStart[^>]*/?>",
+        r"<w:bookmarkEnd[^>]*/?>",
+    ):
+        for sm in re.finditer(special_rx, para_xml, re.DOTALL):
+            out.append(sm.group(0))
     out.append("</w:p>")
     return "".join(out), tracked_count, comment_only_count
 

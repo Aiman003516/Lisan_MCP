@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Aiman003516/Lisan_MCP/actions/workflows/ci.yml/badge.svg)](https://github.com/Aiman003516/Lisan_MCP/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-14%20tests%20%7C%200%20clippy%20warnings-orange.svg)](.github/workflows/ci.yml)
+[![Rust](https://img.shields.io/badge/Rust-15%20tests%20%7C%200%20clippy%20warnings-orange.svg)](.github/workflows/ci.yml)
 [![Adversarial](https://img.shields.io/badge/Adversarial%20Suite-11%2F11%20PASSED-brightgreen.svg)](eval/test_adversarial.py)
 
 An offline, deterministic, license-firewalled **Arabic Verification MCP Server** (Rust `rmcp` + bundled `SQLite/FTS5` + `ALMOR` morphology + Dual-Brain `Brain A/B v2` + `Wikidata AR`) and **AI Agent Skill** (`SKILL.md`). Built to prevent LLM hallucinations in Arabic orthography, grammar, morphology, punctuation, and lexicon lookup — and to proofread full-length Arabic books and novels with native **Word Track Changes** export.
@@ -39,9 +39,9 @@ An offline, deterministic, license-firewalled **Arabic Verification MCP Server**
 
 | Benchmark | License | Metric | Verified Result |
 | :--- | :---: | :--- | :--- |
-| **`QALB-2014 test`** (`47,455` w, `eval/eval_gec_m2.py`) | `eval-only` | `L1_strict` Precision / `L1+L2` Precision & `F0.5` | **`99.48%`** (`8 FP`, `0.169/1k`) / **`95.13%`**, **`F0.5 = 0.7090`** |
-| **`QALB-2015 L1 test`** (`45,241` w, `eval/eval_gec_m2.py`) | `eval-only` | `L1_strict` Precision / `L1+L2` Precision & `F0.5` | **`99.32%`** (`10 FP`, `0.221/1k`) / **`95.88%`**, **`F0.5 = 0.7238`** |
-| **`ZAEBUC dev / test`** (`.nopnx.m2`, `9,748` w total) | `CC-BY-NC-4.0` | `L1_strict` Precision / `L1+L2` `F0.5` | **`100.00%` / `99.62%`** / **`0.7801` / `0.7323`** |
+| **`QALB-2014 test`** (`47,455` w, `eval/eval_gec_m2.py`) | `eval-only` | `L1_strict` Precision / `L1+L2` Precision & `F0.5` | **`99.56%`** (`8 FP`, `0.169/1k`) / **`95.48%`**, **`F0.5 = 0.7333`** |
+| **`QALB-2015 L1 test`** (`45,241` w, `eval/eval_gec_m2.py`) | `eval-only` | `L1_strict` Precision / `L1+L2` Precision & `F0.5` | **`99.31%`** (`12 FP`, `0.265/1k`) / **`96.11%`**, **`F0.5 = 0.7457`** |
+| **`ZAEBUC dev / test`** (`.nopnx.m2`, `9,748` w total) | `CC-BY-NC-4.0` | `L1_strict` Precision / `L1+L2` `F0.5` | **`100.00%` / `99.67%`** / **`0.8105` / `0.7624`** |
 | **`Nahw-Passage.json`** (`511` gold errors, QCRI) | `Apache-2.0` | Detection Precision / `F0.5` | **`86.27%`** (`TP=44, FP=7, R=8.61%, F0.5=0.3077`) |
 | **`Nahw-MCQ.csv`** (`5,000` questions, `78` lessons) | `Apache-2.0` | Clean Gold Answers (`1,421` fill-in Qs) | **`98.10%`** (`1,394 / 1,421`, `23.14 s` total) |
 | **`GR.HAMZA.CASE_PRONOUN`** (`100` balanced unvocalized) | Internal Gold | `Dual-Brain A+B Medium` Precision / Clean TN | **`96.00%`** (`51 / 51` clean controls, `0` FAs) |
@@ -50,8 +50,9 @@ An offline, deterministic, license-firewalled **Arabic Verification MCP Server**
 | **`UD_Arabic-PUD`** (`1,500` tokens) | `CC-BY-SA-4.0` | Morph Coverage / POS / Lemma `Recall@any` | **`97.5%`** / **`93.1%`** / **`91.5%`** |
 | **`root-extraction-validation-data`** (`2,064` words) | `CC-BY-4.0` | Top-1 / Oracle Any-Analysis Root Accuracy | **`81.3%`** / **`86.2%`** |
 | **Dual-Brain `A + Medium` Agreement** (`BAREC-TB` test) | `MIT` | `POS` / `Case` / `Mood` / `Aspect` | **`97.98%`** / **`97.52%`** / **`99.50%`** / **`99.62%`** |
-| **`Misraj/SadeedDiac-25`** (`tashkeel_nano_1p1m`, `4.8 MB`) | `Apache-2.0` | Letter Preservation / `DER` / CPU Speed | **`100.0%`** / **`3.11%`** / `23.29 ms / sent` |
-| **Adversarial & CI Test Suite** (`eval/test_adversarial.py`) | `Apache-2.0` | Adversarial / Rust / Python / Clippy | **`11/11`** / **`14/14`** / **`4/4`** / **`0` warnings** |
+| **`Misraj/SadeedDiac-25`** (`343` sents: `catt_ed_int8` projected) | `Apache-2.0` | Preservation / `DER` / `WER` (vs. `nano`) | **`100.0%`** / **`1.37%`** / **`4.78%`** *(nano: `3.51%`, `81×` faster)* |
+| **Adversarial, Fuzz & E2E Audit** (`eval/test_*.py`) | `Apache-2.0` | Adversarial / DOCX / Clean-Room / Rust / Python | **`11/11`** / **`PASSED`** / **`PASSED`** / **`15/15`** / **`4/4`** (`0` clippy) |
+| **MCP Resource Footprint (`--no-nc` + `Wikidata 1.74M`)** | `CC0-1.0` | Stray `stdout` / Peak RSS / Startup (idle) | **`0`** / **`125.52 MB`** (`+2.35 MB`) / `472.7 ms` |
 
 ---
 

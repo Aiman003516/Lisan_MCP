@@ -1,0 +1,48 @@
+{
+  "dataset": "Misraj/SadeedDiac-25",
+  "count": 343,
+  "models": {
+    "tashkeel_nano_1p1m_guarded": {
+      "samples": 343,
+      "exact_plain_preserved": 343,
+      "letter_corrupt_sentences": 0,
+      "letter_preservation_rate": 1.0,
+      "total_ar_letters": 26053,
+      "der": 0.0351,
+      "der_no_case": 0.0297,
+      "wer_diac": 0.1089,
+      "ms_per_sent": 25.65,
+      "guards_triggered": 1
+    },
+    "catt_ed_int8_raw": {
+      "samples": 343,
+      "exact_plain_preserved": 10,
+      "letter_corrupt_sentences": 333,
+      "letter_preservation_rate": 0.0292,
+      "total_ar_letters": 691,
+      "der": 0.0203,
+      "der_no_case": 0.0195,
+      "wer_diac": 0.0621,
+      "ms_per_sent": 2069.37
+    },
+    "catt_ed_int8_projected_guarded": {
+      "samples": 343,
+      "exact_plain_preserved": 343,
+      "letter_corrupt_sentences": 0,
+      "letter_preservation_rate": 1.0,
+      "total_ar_letters": 26053,
+      "der": 0.0137,
+      "der_no_case": 0.0143,
+      "wer_diac": 0.0478,
+      "ms_per_sent": 2069.37,
+      "alignment_letter_match_rate": 1.0,
+      "guards_triggered": 0,
+      "sample_digit_preserved": {
+        "input": "فروع: لو ألقت بدنين ولو ملتصقين فغرتان، إذ الواحد لا يكون له بدنان، فالبدنان حقيقة يلتزمان رأسين، فلو لم يكن إلا رأس فال",
+        "raw_catt": "فُرُوعٌ لَوْ أَلْقَتْ بَدَنَيْنِ وَلَوْ مُلْتَصِقَيْنِ فَغُرَّتَانِ إذْ الْوَاحِدُ لَا يَكُونُ لَهُ بَدَنَانِ فَالْبَدَن",
+        "projected": "فُرُوعٌ: لَوْ أَلْقَتْ بَدَنَيْنِ وَلَوْ مُلْتَصِقَيْنِ فَغُرَّتَانِ، إذْ الْوَاحِدُ لَا يَكُونُ لَهُ بَدَنَانِ، فَالْبَ",
+        "gold": "فُرُوعٌ: لَوْ أَلْقَتْ بَدَنَيْنِ وَلَوْ مُلْتَصِقَيْنِ فَغُرَّتَانِ، إِذْ الْوَاحِدُ لَا يَكُونُ لَهُ بَدَنَانِ، فَالْب"
+      }
+    }
+  }
+}

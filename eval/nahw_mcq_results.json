@@ -3,7 +3,7 @@
   "license_spdx": "Apache-2.0",
   "total_questions": 5000,
   "unique_lessons": 78,
-  "elapsed_seconds": 23.14,
+  "elapsed_seconds": 47.06,
   "fill_in_blank": {
     "count": 1421,
     "clean_gold": 1394,

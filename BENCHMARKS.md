@@ -297,26 +297,31 @@ All Non-Commercial datasets (`QALB`, `ZAEBUC`) were downloaded strictly into git
 
 ### 8.1 Official Arabic GEC M2 Benchmarks (`eval/eval_gec_m2.py` — `173,000+` Words)
 
+Updated after adding clean **DEV-ONLY** unambiguous rules in `rules/orthography.toml` (`38 → 39` rules: `ولاكن → ولكن` in `OM.ALEF.SILENT_EXTRA`, and `OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE` with `20` non-ambiguous high-frequency tokens — zero test-split tuning; `OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE` scored **`965 TP / 2 FP` (`99.79%`)** across all splits below):
+
 | Benchmark Split | Mode | `TP` (`exact`) | `FP` | `FN` | Precision | Recall | **`F0.5`** | `FP / 1k` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`QALB-2014 dev`** (`1,017` sents / `49,859` w) | `L1_strict` | `1,484` (`1,298`) | `18` | `8,606` | **`0.9880`** | `0.1471` | `0.4609` | **`0.361`** |
-| **`QALB-2014 dev`** | `L1_L2_full` | `3,476` (`2,252`) | `216` | `6,614` | **`0.9415`** | `0.3445` | **`0.6992`** | `4.332` |
-| **`QALB-2014 test`** (`968` sents / `47,455` w) | `L1_strict` | `1,516` (`1,305`) | **`8`** | `8,042` | **`0.9948`** | `0.1586` | `0.4842` | **`0.169`** |
-| **`QALB-2014 test`** | `L1_L2_full` | `3,357` (`2,176`) | `172` | `6,201` | **`0.9513`** | `0.3512` | **`0.7090`** | `3.624` |
-| **`QALB-2015 L1 test`** (`920` sents / `45,241` w) | `L1_strict` | `1,467` (`1,281`) | **`10`** | `7,637` | **`0.9932`** | `0.1611` | `0.4886` | **`0.221`** |
-| **`QALB-2015 L1 test`** | `L1_L2_full` | `3,327` (`2,339`) | `143` | `5,777` | **`0.9588`** | `0.3654` | **`0.7238`** | `3.161` |
-| **`QALB-2015 L2 test`** (`158` sents / `20,497` w) | `L1_strict` | `559` (`405`) | `13` | `3,886` | **`0.9773`** | `0.1258` | `0.4151` | **`0.634`** |
-| **`QALB-2015 L2 test`** | `L1_L2_full` | `955` (`537`) | `50` | `3,490` | **`0.9502`** | `0.2148` | `0.5641` | `2.439` |
-| **`ZAEBUC dev` (`.nopnx.m2`)** (`4,951` w) | `L1_strict` | `299` (`231`) | **`0`** | `815` | **`1.0000`** | `0.2684` | `0.6472` | **`0.000`** |
-| **`ZAEBUC dev` (`.nopnx.m2`)** | `L1_L2_full` | `469` (`322`) | **`4`** | `645` | **`0.9915`** | `0.4210` | **`0.7801`** | **`0.808`** |
-| **`ZAEBUC test` (`.nopnx.m2`)** (`4,797` w) | `L1_strict` | `259` (`189`) | **`1`** | `911` | **`0.9962`** | `0.2214` | `0.5860` | **`0.208`** |
-| **`ZAEBUC test` (`.nopnx.m2`)** | `L1_L2_full` | `418` (`271`) | **`3`** | `752` | **`0.9929`** | `0.3573` | **`0.7323`** | **`0.625`** |
-| **`ZAEBUC test` (`.m2` with pre-tok pnx)** | `L1_L2_full` | `486` (`271`) | `222` | `864` | `0.6864` | `0.3600` | `0.5811` | `43.376` |
+| **`QALB-2014 dev`** (`1,017` sents / `49,859` w) | `L1_strict` | `1,802` (`1,602`) | `19` | `8,288` | **`0.9896`** | `0.1786` | **`0.5186`** | **`0.381`** |
+| **`QALB-2014 dev`** | `L1_L2_full` | `3,794` (`2,556`) | `217` | `6,296` | **`0.9459`** | `0.3760` | **`0.7259`** | `4.352` |
+| **`QALB-2014 test`** (`968` sents / `47,455` w) | `L1_strict` | `1,794` (`1,571`) | **`8`** | `7,764` | **`0.9956`** | `0.1877` | **`0.5350`** | **`0.169`** |
+| **`QALB-2014 test`** | `L1_L2_full` | `3,635` (`2,442`) | `172` | `5,923` | **`0.9548`** | `0.3803` | **`0.7333`** | `3.624` |
+| **`QALB-2015 L1 test`** (`920` sents / `45,241` w) | `L1_strict` | `1,720` (`1,528`) | **`12`** | `7,384` | **`0.9931`** | `0.1889` | **`0.5364`** | **`0.265`** |
+| **`QALB-2015 L1 test`** | `L1_L2_full` | `3,580` (`2,586`) | `145` | `5,524` | **`0.9611`** | `0.3932` | **`0.7457`** | `3.205` |
+| **`QALB-2015 L2 test`** (`158` sents / `20,497` w) | `L1_strict` | `598` (`439`) | `13` | `3,847` | **`0.9787`** | `0.1345` | **`0.4340`** | **`0.634`** |
+| **`QALB-2015 L2 test`** | `L1_L2_full` | `994` (`571`) | `50` | `3,451` | **`0.9521`** | `0.2236` | **`0.5765`** | `2.439` |
+| **`ZAEBUC dev` (`.nopnx.m2`)** (`4,951` w) | `L1_strict` | `351` (`281`) | **`0`** | `763` | **`1.0000`** | `0.3151` | **`0.6970`** | **`0.000`** |
+| **`ZAEBUC dev` (`.nopnx.m2`)** | `L1_L2_full` | `521` (`372`) | **`4`** | `593` | **`0.9924`** | `0.4677` | **`0.8105`** | **`0.808`** |
+| **`ZAEBUC test` (`.nopnx.m2`)** (`4,797` w) | `L1_strict` | `303` (`229`) | **`1`** | `867` | **`0.9967`** | `0.2590` | **`0.6350`** | **`0.208`** |
+| **`ZAEBUC test` (`.nopnx.m2`)** | `L1_L2_full` | `462` (`311`) | **`3`** | `708` | **`0.9935`** | `0.3949` | **`0.7624`** | **`0.625`** |
+| **`ZAEBUC test` (`.m2` with pre-tok pnx)** | `L1_L2_full` | `530` (`311`) | `222` | `820` | `0.7048` | `0.3926` | `0.6081` | `43.376` |
+
+*Previous baseline (`38` rules, before `DEV-ONLY` additions):* `QALB-14 test` `L1_strict F0.5=0.4842` / `L1+L2 F0.5=0.7090` (`P=0.9513`); `QALB-15 L1 test` `L1_strict F0.5=0.4886` / `L1+L2 F0.5=0.7238` (`P=0.9588`); `QALB-15 L2 test` `L1+L2 F0.5=0.5641`; `ZAEBUC dev` `L1+L2 F0.5=0.7801`; `ZAEBUC test` `L1+L2 F0.5=0.7323`.
 
 *Honest notes:*
-- `L1_strict` **exceeds** the `ROADMAP.md` `≥ 98.5%` precision gate on `QALB-2014 dev/test`, `QALB-2015 L1-test`, and `ZAEBUC dev/test` (`98.80%–100.00%`, `0.000–0.361 FP / 1k`).
+- `L1_strict` **exceeds** the `ROADMAP.md` `≥ 98.5%` precision gate on `QALB-2014 dev/test`, `QALB-2015 L1-test`, and `ZAEBUC dev/test` (`98.96%–100.00%`, `0.000–0.381 FP / 1k`).
 - `L1_L2_full` and `L1_L2_brain_b` produced identical scores because `GR.HAMZA.CASE_PRONOUN` (`brain_a_case`) is already isolated at `L3` (`style_advisory`).
 - `zaebuc_test_pnx` (`43.376 FP/1k`) reflects pre-tokenized M2 punctuation spacing (`كلمة .`, `كلمة ،`), triggering `PC.SPACE_BEFORE_PUNCT` — which is why Arabic GEC papers report `.nopnx.m2`.
+- Re-verified `Nahw-Passage.json` (`TP=44, FP=7, P=0.8627, F0.5=0.3077`), `MAQAM` (`0` bracketed violations), and `Nahw-MCQ` (`clean_gold=1,394/1,421 = 98.10%`) — **zero regressions**.
 
 ### 8.2 `Nahw-MCQ.csv` (`5,000` Questions, `78` Lessons — `Apache-2.0`, `eval/eval_nahw_mcq.py`)
 
@@ -348,18 +353,40 @@ All Non-Commercial datasets (`QALB`, `ZAEBUC`) were downloaded strictly into git
 
 *Key proof:* Dual-Brain agreement hit **`96.00%` Precision** with **`51 / 51` clean negative controls (0 false alarms!)**.
 
-### 8.4 Layer 6 Diacritizer Showdown on `Misraj/SadeedDiac-25` (`100` Sentences, `eval/eval_tashkeel.py`)
+### 8.4 Layer 6 Diacritizer Showdown & Alignment Fix on `Misraj/SadeedDiac-25` (`eval/eval_tashkeel.py`)
 
-| Model | Size | Letter Preservation | `DER` | `DER (no case)` | `WER` | CPU `ms / sent` | Guards Triggered |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`tashkeel_nano_1p1m` (guarded)** | `4.8 MB` | **`100.0%` (`0` corrupt)** | **`0.0311` (`3.11%`)** | **`0.0261` (`2.61%`)** | **`0.1002`** | **`23.29 ms`** | `1` |
-| **`catt_ed_int8` (raw)** | `26.7 MB` | **`4.0%` (`96/100` stripped!)** | `0.0112` *(4 sents)* | `0.0078` *(4 sents)* | `0.0200` *(4 sents)* | `2,234.85 ms` | — |
-| **`catt_ed_int8` (guarded)** | `26.7 MB` | **`100.0%` (`0` corrupt)** | `0.8177` *(fail-closed)* | `0.8250` | `0.9670` | `2,234.85 ms` | `96` |
+**Initial `100`-sentence diagnostic (before alignment fix):** `catt_ed_int8` raw silently deleted digits (`464`, `(2 / 192)`), hyphens, parentheses, and punctuation on **`96/100` sentences** (`4.0%` preservation; our fail-closed guard caught all `96`).
 
-*Honest defect discovered:* `CATTEncoderDecoder`'s tokenizer silently deletes digits (`464`, `(2 / 192)`), hyphens, parentheses, and punctuation from raw output (`96/100` sentences!). Our fail-closed guard properly rejected all `96` corrupted outputs (`100%` letter preservation), proving `catt_ed_int8` must **NOT** be enabled directly without a separate mark-projection layer onto the untouched original string. Also note the `SadeedDiac-25` first 100 rows are predominantly classical prose (`Fadel_test.txt`), which favors `tashkeel_nano_1p1m`'s training domain.
+**After adding `project_marks_onto_original` + length-sorted batching (`343` clean sentences out of `500`-row sample, `26,053` Arabic letters, `eval/tashkeel_sadeed_500_results.json`):**
+
+| Model | Size | Preservation | Letter Match | **`DER`** | `DER (no case)` | **`WER`** | CPU `ms / sent` | Guards |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`tashkeel_nano_1p1m` (guarded)** | `4.8 MB` | **`100.0%`** (`343/343`) | — | `0.0351` (`3.51%`) | `0.0297` | `0.1089` | **`25.65 ms`** | `1` |
+| **`catt_ed_int8` (raw)** | `26.7 MB` | `2.92%` (`333/343` dropped!) | — | `0.0203` *(10 sents)* | `0.0195` | `0.0621` | `2,069.37 ms` | — |
+| **`catt_ed_int8` (projected + guarded)** | `26.7 MB` | **`100.0%`** (`343/343`) | **`100.0%`** | **`0.0137` (`1.37%`)** | **`0.0143`** | **`0.0478`** | `2,069.37 ms` | **`0`** |
+
+*Engineering takeaway:* `project_marks_onto_original` aligns ONLY Arabic base letters onto the untouched original string, preserving **`100.0%`** of digits, parentheses, punctuation, spaces, and Latin text — dropping `catt_ed_int8`'s `DER` to **`1.37%`** (**`2.56×` lower** than `nano`) and `WER` to **`4.78%`** (**`2.28×` lower**). `tashkeel_nano_1p1m` remains **`81×` faster** on CPU (`25.65 ms` vs. `2,069 ms/sent`), making `nano` ideal for fast previews and `catt_ed_int8` (projected+guarded) ideal for high-accuracy offline review. Note that `SadeedDiac-25`'s first `500` rows are predominantly classical/formal prose (`Fadel_test.txt`-like), so literary novel case-ending accuracy should also be audited separately before removing the `L4` human-review flag.
 
 ### 8.5 Adversarial & Edge-Case Suite (`eval/test_adversarial.py` + `cargo test`)
 
 - **`eval/test_adversarial.py`:** **`11 / 11 PASSED (`100%`)`** — kashida (`الــمــدرســه → المدرسة`), stacked/conflicting diacritics, hidden BiDi/zero-width marks (`'المانيا' → 'ألمانيا'`), mixed AR/EN + Markdown code fences + inline code + URLs + emails (`0` leaks), unbracketed Quran (Al-Fatiha + Al-Ikhlas, `0` L1/L2 findings), huge **`72.4 KB`** single paragraph (`0` panics, `0` FPs), empty/whitespace/lone-harakat/emoji-surrogate `UTF-16` offsets, and full synthetic **`Word Track Changes DOCX`** roundtrip (`PASSED` ZIP CRC + `<w:del>/<w:ins>` + Quran untouched).
-- **`cargo test`:** **`14 passed; 0 failed`** (includes new CI-safe adversarial test in `src/spans.rs`; commit `7aa928c` `has_morph` guard preserved).
+- **`cargo test`:** **`15 passed; 0 failed`** (includes `fuzz_property_2500_malformed_unicode_strings_never_panic` in `src/normalize.rs` + CI-safe adversarial test in `src/spans.rs`; commit `7aa928c` `has_morph` guard preserved).
 - **`cargo clippy --all-targets -- -D warnings`:** **`0` warnings**.
+
+---
+
+## 9. Pre-Release Quality & Reliability Audit (`eval/test_mcp_e2e.py`, `test_docx_complex.py`, `test_cleanroom.py`)
+
+### 9.1 End-to-End MCP Protocol & Resource Audit (`eval/mcp_e2e_audit.json`, `--no-nc`, `rules=39`)
+
+| Configuration | Stray `stdout` Lines | Tools Verified | Peak RSS RAM | Startup Latency |
+| :--- | :---: | :---: | :---: | :---: |
+| **`with_wikidata_no_nc`** (`pack_wikidata_ar.db`, `509 MB`, `1.74M` entities) | **`0`** | **`6 / 6`** | **`125.52 MB`** *(+`2.35 MB`)* | `472.7 ms` idle (`1,203.8 ms` loaded CPU) |
+| **`without_wikidata_no_nc`** | **`0`** | **`6 / 6`** | **`123.17 MB`** | `442.3 ms` idle (`1,040.5 ms` loaded CPU) |
+
+- Idle per-tool latency (`with_wikidata_no_nc`): `check_spelling 5.46 ms`, `check_style 2.65 ms`, `lookup_lexicon 5.92 ms`, `analyze_word 2.52–2.67 ms`, `explain_rule 0.47 ms`, `suggest_fixes 4.91 ms`.
+
+### 9.2 Complex MS Word Track Changes Test (`eval/test_docx_complex.py`) & Clean-Room Audit (`eval/test_cleanroom.py`)
+
+- **`eval/test_docx_complex.py`:** **`PASSED`** (`7` tracked revisions across split `<w:r>` runs `ال`+`مدرسه` and `لم `+`تنت`+`هي`, tables, headers, footnotes, mixed RTL/LTR `و API` preserved unmerged, Quran `﴿...﴾` untouched, ZIP CRC + XML + comment IDs verified). Caught & fixed a real OpenXML bug in `eval/export_track_changes_docx.py` where `_inject_annotations_into_para` previously dropped `<w:footnoteReference>` inside modified paragraphs!
+- **`eval/test_cleanroom.py`:** **`PASSED`** — isolated temp directory containing only `pipeline/`, `rules/`, `schema/`, `tests/`: `python -m unittest` passed, `python -m pipeline.build_db` built a `159,744`-byte base DB (`39` rules, relative paths only), and live `lisan-mcp.exe --db data/lisan_core.db --no-nc` passed `3/3` pure JSON-RPC stdio roundtrips with `6` tools.

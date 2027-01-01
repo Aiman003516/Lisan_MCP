@@ -211,4 +211,49 @@ mod tests {
             );
         }
     }
+
+    #[test]
+    fn fuzz_property_2500_malformed_unicode_strings_never_panic() {
+        // Deterministic LCG PRNG so CI is 100% reproducible with zero external crates.
+        const ALPHABET: &[char] = &[
+            'ا', 'أ', 'إ', 'آ', 'ء', 'ؤ', 'ئ', 'ة', 'ه', 'ى', 'ي', 'و', 'ب', 'ت', 'ل', 'م', 'ن',
+            '\u{0640}', '\u{064B}', '\u{064C}', '\u{064D}', '\u{064E}', '\u{064F}', '\u{0650}',
+            '\u{0651}', '\u{0652}', '\u{0670}', '\u{06A9}', '\u{06CC}', '\u{FB50}', '\u{FEFF}',
+            '\u{200B}', '\u{200D}', '\u{200E}', '\u{200F}', '\u{202A}', '\u{202B}', '\u{202C}',
+            '\u{2066}', '\u{2069}', '`', '«', '»', '﴿', '﴾', '"', ' ', '\n', '\r', '،', '؟', '!',
+            'a', 'Z', '0', '/', ':', '📖', '🎉',
+        ];
+        let mut seed: u64 = 0x51A7_2027_CAFE_BABE;
+        let mut next_u64 = || {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            seed
+        };
+
+        for _ in 0..2500 {
+            let len = (next_u64() % 120) as usize;
+            let mut s = String::with_capacity(len * 3);
+            for _ in 0..len {
+                let idx = (next_u64() as usize) % ALPHABET.len();
+                s.push(ALPHABET[idx]);
+            }
+            let v = normalize_vocalized(&s);
+            let p = normalize_plain(&s);
+            let q = normalize_search(&s);
+            // Idempotency invariants
+            assert_eq!(normalize_vocalized(&v), v);
+            assert_eq!(normalize_plain(&p), p);
+            assert_eq!(normalize_search(&q), q);
+            // Plain text must never contain combining harakat
+            assert!(!p.chars().any(is_haraka));
+            // Protected span & offset invariants must never panic or go out of bounds
+            let idx = crate::spans::OffsetIndex::new(&s);
+            assert_eq!(idx.char_count(), s.chars().count());
+            let ranges = crate::spans::find_protected_ranges(&s, true, true);
+            for r in &ranges {
+                assert!(r.start <= r.end && r.end <= s.len());
+                assert!(s.is_char_boundary(r.start) && s.is_char_boundary(r.end));
+                let _ = idx.span_from_bytes(r.start, r.end);
+            }
+        }
+    }
 }

@@ -8,22 +8,26 @@
         "sentences": 1017,
         "words": 49859,
         "gold_edits": 10090,
-        "elapsed_s": 10.18,
-        "tp_span": 1484,
-        "tp_exact": 1298,
-        "fp": 18,
-        "fn_span": 8606,
-        "precision_span": 0.988,
-        "recall_span": 0.1471,
-        "f0_5_span": 0.4609,
-        "precision_exact": 0.8642,
-        "recall_exact": 0.1286,
-        "f0_5_exact": 0.4032,
-        "fp_per_1k_words": 0.361,
+        "elapsed_s": 17.73,
+        "tp_span": 1802,
+        "tp_exact": 1602,
+        "fp": 19,
+        "fn_span": 8288,
+        "precision_span": 0.9896,
+        "recall_span": 0.1786,
+        "f0_5_span": 0.5186,
+        "precision_exact": 0.8797,
+        "recall_exact": 0.1588,
+        "f0_5_exact": 0.461,
+        "fp_per_1k_words": 0.381,
         "top_tp_rules": [
           [
             "SP.WAW.DETACHED",
             761
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            311
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_ILA",
@@ -56,10 +60,6 @@
           [
             "OH.HAMZA.FINAL.ON_LINE",
             24
-          ],
-          [
-            "OH.HAMZA.QAT.MASDAR_FORM4",
-            20
           ]
         ],
         "top_fp_rules": [
@@ -69,7 +69,7 @@
           ],
           [
             "OM.ALEF.SILENT_EXTRA",
-            2
+            3
           ],
           [
             "XT.SAWFA_LAN",
@@ -99,18 +99,18 @@
         "sentences": 1017,
         "words": 49859,
         "gold_edits": 10090,
-        "elapsed_s": 22.64,
-        "tp_span": 3476,
-        "tp_exact": 2252,
-        "fp": 216,
-        "fn_span": 6614,
-        "precision_span": 0.9415,
-        "recall_span": 0.3445,
-        "f0_5_span": 0.6992,
-        "precision_exact": 0.61,
-        "recall_exact": 0.2232,
-        "f0_5_exact": 0.453,
-        "fp_per_1k_words": 4.332,
+        "elapsed_s": 38.59,
+        "tp_span": 3794,
+        "tp_exact": 2556,
+        "fp": 217,
+        "fn_span": 6296,
+        "precision_span": 0.9459,
+        "recall_span": 0.376,
+        "f0_5_span": 0.7259,
+        "precision_exact": 0.6372,
+        "recall_exact": 0.2533,
+        "f0_5_exact": 0.489,
+        "fp_per_1k_words": 4.352,
         "top_tp_rules": [
           [
             "OOV.UNKNOWN_WORD",
@@ -123,6 +123,10 @@
           [
             "OH.HAMZA.PROPER_NOUN",
             467
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            311
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_ILA",
@@ -147,10 +151,6 @@
           [
             "OH.HAMZA.QAT.PARTICLE_IDHA",
             44
-          ],
-          [
-            "OT.TAMARBUTA.UNAMBIGUOUS",
-            29
           ]
         ],
         "top_fp_rules": [
@@ -163,11 +163,11 @@
             11
           ],
           [
-            "GR.JUSSIVE.DEFECTIVE",
-            2
+            "OM.ALEF.SILENT_EXTRA",
+            3
           ],
           [
-            "OM.ALEF.SILENT_EXTRA",
+            "GR.JUSSIVE.DEFECTIVE",
             2
           ],
           [
@@ -202,18 +202,18 @@
         "sentences": 1017,
         "words": 49859,
         "gold_edits": 10090,
-        "elapsed_s": 26.19,
-        "tp_span": 3476,
-        "tp_exact": 2252,
-        "fp": 216,
-        "fn_span": 6614,
-        "precision_span": 0.9415,
-        "recall_span": 0.3445,
-        "f0_5_span": 0.6992,
-        "precision_exact": 0.61,
-        "recall_exact": 0.2232,
-        "f0_5_exact": 0.453,
-        "fp_per_1k_words": 4.332,
+        "elapsed_s": 29.19,
+        "tp_span": 3794,
+        "tp_exact": 2556,
+        "fp": 217,
+        "fn_span": 6296,
+        "precision_span": 0.9459,
+        "recall_span": 0.376,
+        "f0_5_span": 0.7259,
+        "precision_exact": 0.6372,
+        "recall_exact": 0.2533,
+        "f0_5_exact": 0.489,
+        "fp_per_1k_words": 4.352,
         "top_tp_rules": [
           [
             "OOV.UNKNOWN_WORD",
@@ -226,6 +226,10 @@
           [
             "OH.HAMZA.PROPER_NOUN",
             467
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            311
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_ILA",
@@ -250,10 +254,6 @@
           [
             "OH.HAMZA.QAT.PARTICLE_IDHA",
             44
-          ],
-          [
-            "OT.TAMARBUTA.UNAMBIGUOUS",
-            29
           ]
         ],
         "top_fp_rules": [
@@ -266,11 +266,11 @@
             11
           ],
           [
-            "GR.JUSSIVE.DEFECTIVE",
-            2
+            "OM.ALEF.SILENT_EXTRA",
+            3
           ],
           [
-            "OM.ALEF.SILENT_EXTRA",
+            "GR.JUSSIVE.DEFECTIVE",
             2
           ],
           [
@@ -307,22 +307,26 @@
         "sentences": 968,
         "words": 47455,
         "gold_edits": 9558,
-        "elapsed_s": 15.82,
-        "tp_span": 1516,
-        "tp_exact": 1305,
+        "elapsed_s": 16.96,
+        "tp_span": 1794,
+        "tp_exact": 1571,
         "fp": 8,
-        "fn_span": 8042,
-        "precision_span": 0.9948,
-        "recall_span": 0.1586,
-        "f0_5_span": 0.4842,
-        "precision_exact": 0.8563,
-        "recall_exact": 0.1365,
-        "f0_5_exact": 0.4168,
+        "fn_span": 7764,
+        "precision_span": 0.9956,
+        "recall_span": 0.1877,
+        "f0_5_span": 0.535,
+        "precision_exact": 0.8718,
+        "recall_exact": 0.1644,
+        "f0_5_exact": 0.4685,
         "fp_per_1k_words": 0.169,
         "top_tp_rules": [
           [
             "SP.WAW.DETACHED",
             820
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            277
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_ILA",
@@ -355,10 +359,6 @@
           [
             "OR.UNICODE_HOMOGLYPH",
             26
-          ],
-          [
-            "OH.HAMZA.QAT.MASDAR_FORM4",
-            18
           ]
         ],
         "top_fp_rules": [
@@ -390,17 +390,17 @@
         "sentences": 968,
         "words": 47455,
         "gold_edits": 9558,
-        "elapsed_s": 24.26,
-        "tp_span": 3357,
-        "tp_exact": 2176,
+        "elapsed_s": 27.01,
+        "tp_span": 3635,
+        "tp_exact": 2442,
         "fp": 172,
-        "fn_span": 6201,
-        "precision_span": 0.9513,
-        "recall_span": 0.3512,
-        "f0_5_span": 0.709,
-        "precision_exact": 0.6166,
-        "recall_exact": 0.2277,
-        "f0_5_exact": 0.4596,
+        "fn_span": 5923,
+        "precision_span": 0.9548,
+        "recall_span": 0.3803,
+        "f0_5_span": 0.7333,
+        "precision_exact": 0.6414,
+        "recall_exact": 0.2555,
+        "f0_5_exact": 0.4926,
         "fp_per_1k_words": 3.624,
         "top_tp_rules": [
           [
@@ -414,6 +414,10 @@
           [
             "OH.HAMZA.PROPER_NOUN",
             446
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            277
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_ILA",
@@ -438,10 +442,6 @@
           [
             "OH.HAMZA.QAT.PARTICLE_IDHA",
             38
-          ],
-          [
-            "OT.TAMARBUTA.UNAMBIGUOUS",
-            34
           ]
         ],
         "top_fp_rules": [
@@ -493,17 +493,17 @@
         "sentences": 968,
         "words": 47455,
         "gold_edits": 9558,
-        "elapsed_s": 26.47,
-        "tp_span": 3357,
-        "tp_exact": 2176,
+        "elapsed_s": 25.18,
+        "tp_span": 3635,
+        "tp_exact": 2442,
         "fp": 172,
-        "fn_span": 6201,
-        "precision_span": 0.9513,
-        "recall_span": 0.3512,
-        "f0_5_span": 0.709,
-        "precision_exact": 0.6166,
-        "recall_exact": 0.2277,
-        "f0_5_exact": 0.4596,
+        "fn_span": 5923,
+        "precision_span": 0.9548,
+        "recall_span": 0.3803,
+        "f0_5_span": 0.7333,
+        "precision_exact": 0.6414,
+        "recall_exact": 0.2555,
+        "f0_5_exact": 0.4926,
         "fp_per_1k_words": 3.624,
         "top_tp_rules": [
           [
@@ -517,6 +517,10 @@
           [
             "OH.HAMZA.PROPER_NOUN",
             446
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            277
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_ILA",
@@ -541,10 +545,6 @@
           [
             "OH.HAMZA.QAT.PARTICLE_IDHA",
             38
-          ],
-          [
-            "OT.TAMARBUTA.UNAMBIGUOUS",
-            34
           ]
         ],
         "top_fp_rules": [
@@ -598,22 +598,26 @@
         "sentences": 920,
         "words": 45241,
         "gold_edits": 9104,
-        "elapsed_s": 16.71,
-        "tp_span": 1467,
-        "tp_exact": 1281,
-        "fp": 10,
-        "fn_span": 7637,
-        "precision_span": 0.9932,
-        "recall_span": 0.1611,
-        "f0_5_span": 0.4886,
-        "precision_exact": 0.8673,
-        "recall_exact": 0.1407,
-        "f0_5_exact": 0.4267,
-        "fp_per_1k_words": 0.221,
+        "elapsed_s": 14.45,
+        "tp_span": 1720,
+        "tp_exact": 1528,
+        "fp": 12,
+        "fn_span": 7384,
+        "precision_span": 0.9931,
+        "recall_span": 0.1889,
+        "f0_5_span": 0.5364,
+        "precision_exact": 0.8822,
+        "recall_exact": 0.1678,
+        "f0_5_exact": 0.4765,
+        "fp_per_1k_words": 0.265,
         "top_tp_rules": [
           [
             "SP.WAW.DETACHED",
             704
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            247
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_ILA",
@@ -646,10 +650,6 @@
           [
             "OH.HAMZA.QAT.MASDAR_FORM4",
             27
-          ],
-          [
-            "OH.HAMZA.FINAL.ON_LINE",
-            26
           ]
         ],
         "top_fp_rules": [
@@ -659,6 +659,10 @@
           ],
           [
             "OA.YEH.FUNCTION_WORDS",
+            2
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
             2
           ],
           [
@@ -685,18 +689,18 @@
         "sentences": 920,
         "words": 45241,
         "gold_edits": 9104,
-        "elapsed_s": 23.2,
-        "tp_span": 3327,
-        "tp_exact": 2339,
-        "fp": 143,
-        "fn_span": 5777,
-        "precision_span": 0.9588,
-        "recall_span": 0.3654,
-        "f0_5_span": 0.7238,
-        "precision_exact": 0.6741,
-        "recall_exact": 0.2569,
-        "f0_5_exact": 0.5088,
-        "fp_per_1k_words": 3.161,
+        "elapsed_s": 23.73,
+        "tp_span": 3580,
+        "tp_exact": 2586,
+        "fp": 145,
+        "fn_span": 5524,
+        "precision_span": 0.9611,
+        "recall_span": 0.3932,
+        "f0_5_span": 0.7457,
+        "precision_exact": 0.6942,
+        "recall_exact": 0.2841,
+        "f0_5_exact": 0.5387,
+        "fp_per_1k_words": 3.205,
         "top_tp_rules": [
           [
             "OOV.UNKNOWN_WORD",
@@ -709,6 +713,10 @@
           [
             "OH.HAMZA.PROPER_NOUN",
             495
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            247
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_ILA",
@@ -733,10 +741,6 @@
           [
             "OT.TAMARBUTA.UNAMBIGUOUS",
             30
-          ],
-          [
-            "OH.HAMZA.QAT.PRONOUN_ANTA",
-            27
           ]
         ],
         "top_fp_rules": [
@@ -761,6 +765,10 @@
             2
           ],
           [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            2
+          ],
+          [
             "OH.HAMZA.PROPER_NOUN",
             2
           ],
@@ -774,10 +782,6 @@
           ],
           [
             "OR.DAD_ZAA.UNAMBIGUOUS",
-            1
-          ],
-          [
-            "OT.TAMARBUTA.UNAMBIGUOUS",
             1
           ]
         ]
@@ -788,18 +792,18 @@
         "sentences": 920,
         "words": 45241,
         "gold_edits": 9104,
-        "elapsed_s": 23.44,
-        "tp_span": 3327,
-        "tp_exact": 2339,
-        "fp": 143,
-        "fn_span": 5777,
-        "precision_span": 0.9588,
-        "recall_span": 0.3654,
-        "f0_5_span": 0.7238,
-        "precision_exact": 0.6741,
-        "recall_exact": 0.2569,
-        "f0_5_exact": 0.5088,
-        "fp_per_1k_words": 3.161,
+        "elapsed_s": 23.41,
+        "tp_span": 3580,
+        "tp_exact": 2586,
+        "fp": 145,
+        "fn_span": 5524,
+        "precision_span": 0.9611,
+        "recall_span": 0.3932,
+        "f0_5_span": 0.7457,
+        "precision_exact": 0.6942,
+        "recall_exact": 0.2841,
+        "f0_5_exact": 0.5387,
+        "fp_per_1k_words": 3.205,
         "top_tp_rules": [
           [
             "OOV.UNKNOWN_WORD",
@@ -812,6 +816,10 @@
           [
             "OH.HAMZA.PROPER_NOUN",
             495
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            247
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_ILA",
@@ -836,10 +844,6 @@
           [
             "OT.TAMARBUTA.UNAMBIGUOUS",
             30
-          ],
-          [
-            "OH.HAMZA.QAT.PRONOUN_ANTA",
-            27
           ]
         ],
         "top_fp_rules": [
@@ -864,6 +868,10 @@
             2
           ],
           [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            2
+          ],
+          [
             "OH.HAMZA.PROPER_NOUN",
             2
           ],
@@ -877,10 +885,6 @@
           ],
           [
             "OR.DAD_ZAA.UNAMBIGUOUS",
-            1
-          ],
-          [
-            "OT.TAMARBUTA.UNAMBIGUOUS",
             1
           ]
         ]
@@ -893,17 +897,17 @@
         "sentences": 158,
         "words": 20497,
         "gold_edits": 4445,
-        "elapsed_s": 5.26,
-        "tp_span": 559,
-        "tp_exact": 405,
+        "elapsed_s": 5.59,
+        "tp_span": 598,
+        "tp_exact": 439,
         "fp": 13,
-        "fn_span": 3886,
-        "precision_span": 0.9773,
-        "recall_span": 0.1258,
-        "f0_5_span": 0.4151,
-        "precision_exact": 0.708,
-        "recall_exact": 0.0911,
-        "f0_5_exact": 0.3008,
+        "fn_span": 3847,
+        "precision_span": 0.9787,
+        "recall_span": 0.1345,
+        "f0_5_span": 0.434,
+        "precision_exact": 0.7185,
+        "recall_exact": 0.0988,
+        "f0_5_exact": 0.3186,
         "fp_per_1k_words": 0.634,
         "top_tp_rules": [
           [
@@ -919,6 +923,10 @@
             57
           ],
           [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            38
+          ],
+          [
             "OH.HAMZA.QAT.PARTICLE_ILA",
             35
           ],
@@ -935,15 +943,11 @@
             8
           ],
           [
-            "MG.INSHAA_ALLAH",
-            5
-          ],
-          [
-            "OH.HAMZA.QAT.NOUN_AYDAN",
-            5
-          ],
-          [
             "OM.ALEF.SILENT_EXTRA",
+            6
+          ],
+          [
+            "MG.INSHAA_ALLAH",
             5
           ]
         ],
@@ -968,17 +972,17 @@
         "sentences": 158,
         "words": 20497,
         "gold_edits": 4445,
-        "elapsed_s": 8.61,
-        "tp_span": 955,
-        "tp_exact": 537,
+        "elapsed_s": 9.31,
+        "tp_span": 994,
+        "tp_exact": 571,
         "fp": 50,
-        "fn_span": 3490,
-        "precision_span": 0.9502,
-        "recall_span": 0.2148,
-        "f0_5_span": 0.5641,
-        "precision_exact": 0.5343,
-        "recall_exact": 0.1208,
-        "f0_5_exact": 0.3172,
+        "fn_span": 3451,
+        "precision_span": 0.9521,
+        "recall_span": 0.2236,
+        "f0_5_span": 0.5765,
+        "precision_exact": 0.5469,
+        "recall_exact": 0.1285,
+        "f0_5_exact": 0.3312,
         "fp_per_1k_words": 2.439,
         "top_tp_rules": [
           [
@@ -1002,6 +1006,10 @@
             47
           ],
           [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            38
+          ],
+          [
             "OH.HAMZA.QAT.PARTICLE_ILA",
             35
           ],
@@ -1016,10 +1024,6 @@
           [
             "OH.HAMZA.QAT.PARTICLE_IDHA",
             8
-          ],
-          [
-            "MG.INSHAA_ALLAH",
-            5
           ]
         ],
         "top_fp_rules": [
@@ -1055,17 +1059,17 @@
         "sentences": 158,
         "words": 20497,
         "gold_edits": 4445,
-        "elapsed_s": 9.09,
-        "tp_span": 955,
-        "tp_exact": 537,
+        "elapsed_s": 9.23,
+        "tp_span": 994,
+        "tp_exact": 571,
         "fp": 50,
-        "fn_span": 3490,
-        "precision_span": 0.9502,
-        "recall_span": 0.2148,
-        "f0_5_span": 0.5641,
-        "precision_exact": 0.5343,
-        "recall_exact": 0.1208,
-        "f0_5_exact": 0.3172,
+        "fn_span": 3451,
+        "precision_span": 0.9521,
+        "recall_span": 0.2236,
+        "f0_5_span": 0.5765,
+        "precision_exact": 0.5469,
+        "recall_exact": 0.1285,
+        "f0_5_exact": 0.3312,
         "fp_per_1k_words": 2.439,
         "top_tp_rules": [
           [
@@ -1089,6 +1093,10 @@
             47
           ],
           [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            38
+          ],
+          [
             "OH.HAMZA.QAT.PARTICLE_ILA",
             35
           ],
@@ -1103,10 +1111,6 @@
           [
             "OH.HAMZA.QAT.PARTICLE_IDHA",
             8
-          ],
-          [
-            "MG.INSHAA_ALLAH",
-            5
           ]
         ],
         "top_fp_rules": [
@@ -1144,22 +1148,26 @@
         "sentences": 33,
         "words": 4951,
         "gold_edits": 1114,
-        "elapsed_s": 1.46,
-        "tp_span": 299,
-        "tp_exact": 231,
+        "elapsed_s": 1.43,
+        "tp_span": 351,
+        "tp_exact": 281,
         "fp": 0,
-        "fn_span": 815,
+        "fn_span": 763,
         "precision_span": 1.0,
-        "recall_span": 0.2684,
-        "f0_5_span": 0.6472,
-        "precision_exact": 0.7726,
-        "recall_exact": 0.2074,
-        "f0_5_exact": 0.5,
+        "recall_span": 0.3151,
+        "f0_5_span": 0.697,
+        "precision_exact": 0.8006,
+        "recall_exact": 0.2522,
+        "f0_5_exact": 0.558,
         "fp_per_1k_words": 0.0,
         "top_tp_rules": [
           [
             "SP.WAW.DETACHED",
             225
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            48
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_AW",
@@ -1179,7 +1187,7 @@
           ],
           [
             "OM.ALEF.SILENT_EXTRA",
-            3
+            7
           ],
           [
             "OM.LAM_DOUBLED.RELATIVE",
@@ -1192,10 +1200,6 @@
           [
             "OH.HAMZA.WASL.TEN_NOUNS",
             1
-          ],
-          [
-            "OA.ALEF_MAQSURA.EXTENDED",
-            1
           ]
         ],
         "top_fp_rules": []
@@ -1206,17 +1210,17 @@
         "sentences": 33,
         "words": 4951,
         "gold_edits": 1114,
-        "elapsed_s": 2.39,
-        "tp_span": 469,
-        "tp_exact": 322,
+        "elapsed_s": 2.69,
+        "tp_span": 521,
+        "tp_exact": 372,
         "fp": 4,
-        "fn_span": 645,
-        "precision_span": 0.9915,
-        "recall_span": 0.421,
-        "f0_5_span": 0.7801,
-        "precision_exact": 0.6808,
-        "recall_exact": 0.289,
-        "f0_5_exact": 0.5356,
+        "fn_span": 593,
+        "precision_span": 0.9924,
+        "recall_span": 0.4677,
+        "f0_5_span": 0.8105,
+        "precision_exact": 0.7086,
+        "recall_exact": 0.3339,
+        "f0_5_exact": 0.5787,
         "fp_per_1k_words": 0.808,
         "top_tp_rules": [
           [
@@ -1226,6 +1230,10 @@
           [
             "OOV.UNKNOWN_WORD",
             141
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            48
           ],
           [
             "OH.HAMZA.PROPER_NOUN",
@@ -1249,14 +1257,10 @@
           ],
           [
             "OM.ALEF.SILENT_EXTRA",
-            3
+            7
           ],
           [
             "GR.PREP.MISSING_HAMZA_NOUN",
-            2
-          ],
-          [
-            "GR.SUBJUNCTIVE.AFAL_KHAMSA",
             2
           ]
         ],
@@ -1273,17 +1277,17 @@
         "sentences": 33,
         "words": 4951,
         "gold_edits": 1114,
-        "elapsed_s": 2.57,
-        "tp_span": 469,
-        "tp_exact": 322,
+        "elapsed_s": 2.77,
+        "tp_span": 521,
+        "tp_exact": 372,
         "fp": 4,
-        "fn_span": 645,
-        "precision_span": 0.9915,
-        "recall_span": 0.421,
-        "f0_5_span": 0.7801,
-        "precision_exact": 0.6808,
-        "recall_exact": 0.289,
-        "f0_5_exact": 0.5356,
+        "fn_span": 593,
+        "precision_span": 0.9924,
+        "recall_span": 0.4677,
+        "f0_5_span": 0.8105,
+        "precision_exact": 0.7086,
+        "recall_exact": 0.3339,
+        "f0_5_exact": 0.5787,
         "fp_per_1k_words": 0.808,
         "top_tp_rules": [
           [
@@ -1293,6 +1297,10 @@
           [
             "OOV.UNKNOWN_WORD",
             141
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            48
           ],
           [
             "OH.HAMZA.PROPER_NOUN",
@@ -1316,14 +1324,10 @@
           ],
           [
             "OM.ALEF.SILENT_EXTRA",
-            3
+            7
           ],
           [
             "GR.PREP.MISSING_HAMZA_NOUN",
-            2
-          ],
-          [
-            "GR.SUBJUNCTIVE.AFAL_KHAMSA",
             2
           ]
         ],
@@ -1342,22 +1346,26 @@
         "sentences": 31,
         "words": 4797,
         "gold_edits": 1170,
-        "elapsed_s": 1.64,
-        "tp_span": 259,
-        "tp_exact": 189,
+        "elapsed_s": 1.62,
+        "tp_span": 303,
+        "tp_exact": 229,
         "fp": 1,
-        "fn_span": 911,
-        "precision_span": 0.9962,
-        "recall_span": 0.2214,
-        "f0_5_span": 0.586,
-        "precision_exact": 0.7269,
-        "recall_exact": 0.1615,
-        "f0_5_exact": 0.4276,
+        "fn_span": 867,
+        "precision_span": 0.9967,
+        "recall_span": 0.259,
+        "f0_5_span": 0.635,
+        "precision_exact": 0.7533,
+        "recall_exact": 0.1957,
+        "f0_5_exact": 0.4799,
         "fp_per_1k_words": 0.208,
         "top_tp_rules": [
           [
             "SP.WAW.DETACHED",
             181
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            44
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_AW",
@@ -1390,10 +1398,6 @@
           [
             "OM.LAM_DOUBLED.RELATIVE",
             2
-          ],
-          [
-            "OH.HAMZA.WASL.FORM8_10",
-            2
           ]
         ],
         "top_fp_rules": [
@@ -1409,17 +1413,17 @@
         "sentences": 31,
         "words": 4797,
         "gold_edits": 1170,
-        "elapsed_s": 2.36,
-        "tp_span": 418,
-        "tp_exact": 271,
+        "elapsed_s": 2.4,
+        "tp_span": 462,
+        "tp_exact": 311,
         "fp": 3,
-        "fn_span": 752,
-        "precision_span": 0.9929,
-        "recall_span": 0.3573,
-        "f0_5_span": 0.7323,
-        "precision_exact": 0.6437,
-        "recall_exact": 0.2316,
-        "f0_5_exact": 0.4748,
+        "fn_span": 708,
+        "precision_span": 0.9935,
+        "recall_span": 0.3949,
+        "f0_5_span": 0.7624,
+        "precision_exact": 0.6688,
+        "recall_exact": 0.2658,
+        "f0_5_exact": 0.5132,
         "fp_per_1k_words": 0.625,
         "top_tp_rules": [
           [
@@ -1429,6 +1433,10 @@
           [
             "OOV.UNKNOWN_WORD",
             114
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            44
           ],
           [
             "OH.HAMZA.PROPER_NOUN",
@@ -1457,10 +1465,6 @@
           [
             "GR.VALENCY.HAYTHU_INNA",
             5
-          ],
-          [
-            "OA.ALEF_MAQSURA.EXTENDED",
-            2
           ]
         ],
         "top_fp_rules": [
@@ -1480,17 +1484,17 @@
         "sentences": 31,
         "words": 4797,
         "gold_edits": 1170,
-        "elapsed_s": 2.36,
-        "tp_span": 418,
-        "tp_exact": 271,
+        "elapsed_s": 2.41,
+        "tp_span": 462,
+        "tp_exact": 311,
         "fp": 3,
-        "fn_span": 752,
-        "precision_span": 0.9929,
-        "recall_span": 0.3573,
-        "f0_5_span": 0.7323,
-        "precision_exact": 0.6437,
-        "recall_exact": 0.2316,
-        "f0_5_exact": 0.4748,
+        "fn_span": 708,
+        "precision_span": 0.9935,
+        "recall_span": 0.3949,
+        "f0_5_span": 0.7624,
+        "precision_exact": 0.6688,
+        "recall_exact": 0.2658,
+        "f0_5_exact": 0.5132,
         "fp_per_1k_words": 0.625,
         "top_tp_rules": [
           [
@@ -1500,6 +1504,10 @@
           [
             "OOV.UNKNOWN_WORD",
             114
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            44
           ],
           [
             "OH.HAMZA.PROPER_NOUN",
@@ -1528,10 +1536,6 @@
           [
             "GR.VALENCY.HAYTHU_INNA",
             5
-          ],
-          [
-            "OA.ALEF_MAQSURA.EXTENDED",
-            2
           ]
         ],
         "top_fp_rules": [
@@ -1553,17 +1557,17 @@
         "sentences": 31,
         "words": 5118,
         "gold_edits": 1350,
-        "elapsed_s": 1.64,
-        "tp_span": 327,
-        "tp_exact": 189,
+        "elapsed_s": 1.65,
+        "tp_span": 371,
+        "tp_exact": 229,
         "fp": 220,
-        "fn_span": 1023,
-        "precision_span": 0.5978,
-        "recall_span": 0.2422,
-        "f0_5_span": 0.4621,
-        "precision_exact": 0.3455,
-        "recall_exact": 0.14,
-        "f0_5_exact": 0.2671,
+        "fn_span": 979,
+        "precision_span": 0.6277,
+        "recall_span": 0.2748,
+        "f0_5_span": 0.4995,
+        "precision_exact": 0.3875,
+        "recall_exact": 0.1696,
+        "f0_5_exact": 0.3083,
         "fp_per_1k_words": 42.986,
         "top_tp_rules": [
           [
@@ -1573,6 +1577,10 @@
           [
             "PC.SCRIPT_MISMATCH",
             55
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            44
           ],
           [
             "OH.HAMZA.QAT.PARTICLE_AW",
@@ -1601,10 +1609,6 @@
           [
             "OA.ALEF_MAQSURA.EXTENDED",
             2
-          ],
-          [
-            "OH.HAMZA.QAT.PARTICLE_IDHA",
-            2
           ]
         ],
         "top_fp_rules": [
@@ -1628,17 +1632,17 @@
         "sentences": 31,
         "words": 5118,
         "gold_edits": 1350,
-        "elapsed_s": 2.39,
-        "tp_span": 486,
-        "tp_exact": 271,
+        "elapsed_s": 2.57,
+        "tp_span": 530,
+        "tp_exact": 311,
         "fp": 222,
-        "fn_span": 864,
-        "precision_span": 0.6864,
-        "recall_span": 0.36,
-        "f0_5_span": 0.5811,
-        "precision_exact": 0.3828,
-        "recall_exact": 0.2007,
-        "f0_5_exact": 0.324,
+        "fn_span": 820,
+        "precision_span": 0.7048,
+        "recall_span": 0.3926,
+        "f0_5_span": 0.6081,
+        "precision_exact": 0.4136,
+        "recall_exact": 0.2304,
+        "f0_5_exact": 0.3568,
         "fp_per_1k_words": 43.376,
         "top_tp_rules": [
           [
@@ -1652,6 +1656,10 @@
           [
             "PC.SCRIPT_MISMATCH",
             55
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            44
           ],
           [
             "OH.HAMZA.PROPER_NOUN",
@@ -1676,10 +1684,6 @@
           [
             "OT.TAMARBUTA.UNAMBIGUOUS",
             8
-          ],
-          [
-            "OM.ALEF.SILENT_EXTRA",
-            6
           ]
         ],
         "top_fp_rules": [
@@ -1707,17 +1711,17 @@
         "sentences": 31,
         "words": 5118,
         "gold_edits": 1350,
-        "elapsed_s": 2.53,
-        "tp_span": 486,
-        "tp_exact": 271,
+        "elapsed_s": 2.61,
+        "tp_span": 530,
+        "tp_exact": 311,
         "fp": 222,
-        "fn_span": 864,
-        "precision_span": 0.6864,
-        "recall_span": 0.36,
-        "f0_5_span": 0.5811,
-        "precision_exact": 0.3828,
-        "recall_exact": 0.2007,
-        "f0_5_exact": 0.324,
+        "fn_span": 820,
+        "precision_span": 0.7048,
+        "recall_span": 0.3926,
+        "f0_5_span": 0.6081,
+        "precision_exact": 0.4136,
+        "recall_exact": 0.2304,
+        "f0_5_exact": 0.3568,
         "fp_per_1k_words": 43.376,
         "top_tp_rules": [
           [
@@ -1731,6 +1735,10 @@
           [
             "PC.SCRIPT_MISMATCH",
             55
+          ],
+          [
+            "OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE",
+            44
           ],
           [
             "OH.HAMZA.PROPER_NOUN",
@@ -1755,10 +1763,6 @@
           [
             "OT.TAMARBUTA.UNAMBIGUOUS",
             8
-          ],
-          [
-            "OM.ALEF.SILENT_EXTRA",
-            6
           ]
         ],
         "top_fp_rules": [

@@ -6,7 +6,7 @@
     {
       "case": "kashida_tatweel",
       "ok": true,
-      "ms": 8.1,
+      "ms": 7.6,
       "findings": 1,
       "detail": [
         [
@@ -19,14 +19,14 @@
     {
       "case": "stacked_corrupt_diacritics",
       "ok": true,
-      "ms": 2.7,
+      "ms": 2.6,
       "findings": 0,
       "detail": []
     },
     {
       "case": "hidden_bidi_zero_width",
       "ok": true,
-      "ms": 4.3,
+      "ms": 4.2,
       "findings": 1,
       "detail": [
         [
@@ -39,7 +39,7 @@
     {
       "case": "mixed_ar_en_protected_spans",
       "ok": true,
-      "ms": 3.3,
+      "ms": 3.2,
       "findings": 1,
       "detail": [
         [
@@ -52,14 +52,14 @@
     {
       "case": "unbracketed_quran",
       "ok": true,
-      "ms": 7.3,
+      "ms": 7.6,
       "findings": 0,
       "detail": []
     },
     {
       "case": "huge_60kb_paragraph",
       "ok": true,
-      "ms": 1360.0,
+      "ms": 1371.1,
       "findings": 0,
       "detail": "utf8_bytes=72450, fps=0"
     },
@@ -80,7 +80,7 @@
     {
       "case": "extreme_lone_harakat",
       "ok": true,
-      "ms": 0.5,
+      "ms": 0.4,
       "findings": 0,
       "detail": []
     },

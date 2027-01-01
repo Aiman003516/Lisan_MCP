@@ -1,0 +1,80 @@
+{
+  "crc_ok": true,
+  "all_xml_ok": true,
+  "header_intact": true,
+  "footnotes_intact": true,
+  "has_table": true,
+  "has_quran_untouched": true,
+  "has_footnote_ref": true,
+  "has_del_ins": true,
+  "api_safe": true,
+  "validation_gate": "PASSED (ZIP CRC, all XML/RELS, paragraph parity, comment IDs)",
+  "tracked_revisions": 7,
+  "comment_only_reviews": 0,
+  "samples": [
+    {
+      "para": 1,
+      "mode": "track_change",
+      "rule_id": "OT.TAMARBUTA.UNAMBIGUOUS",
+      "original": "المدرسه",
+      "suggestion": "المدرسة",
+      "morph_summary": "",
+      "citation": "قواعد Lisan_MCP الإملائية والأسلوبية (clean-room) — قواعد الإملاء القياسية — التاء المربوطة والهاء (مُستثناة الكلمات الملتبسة مثل عينه/مساعده/مكتبه بدون ال)"
+    },
+    {
+      "para": 1,
+      "mode": "track_change",
+      "rule_id": "OH.HAMZA.QAT.PARTICLE_ILA",
+      "original": "الى",
+      "suggestion": "إلى",
+      "morph_summary": "",
+      "citation": "قواعد Lisan_MCP الإملائية والأسلوبية (clean-room) — قواعد الإملاء القياسية — همزة القطع في الحروف (مجمعا القاهرة ودمشق)"
+    },
+    {
+      "para": 1,
+      "mode": "track_change",
+      "rule_id": "SP.WAW.DETACHED",
+      "original": "و الحديث",
+      "suggestion": "والحديث",
+      "morph_summary": "",
+      "citation": "قواعد Lisan_MCP الإملائية والأسلوبية (clean-room) — ضوابط الكتابة العربية — وصل الحروف الأحادية"
+    },
+    {
+      "para": 2,
+      "mode": "track_change",
+      "rule_id": "OH.HAMZA.QAT.PARTICLE_ILA",
+      "original": "الى",
+      "suggestion": "إلى",
+      "morph_summary": "",
+      "citation": "قواعد Lisan_MCP الإملائية والأسلوبية (clean-room) — قواعد الإملاء القياسية — همزة القطع في الحروف (مجمعا القاهرة ودمشق)"
+    },
+    {
+      "para": 3,
+      "mode": "track_change",
+      "rule_id": "GR.NUM.ALF_PLURAL",
+      "original": "ألف",
+      "suggestion": "آلاف",
+      "morph_summary": "الأصل (الجذر): (أ ل ف) | الوزن: (@َ2ْ3) | الجذع: (أَلْف) | سابقة مضافة: (لا يوجد) | لاحقة/ضمير مضاف: (ُ)",
+      "citation": "قواعد Lisan_MCP النحوية الحتمية (Layer 4 + ALMOR) — قواعد العدد والمعدود — تمييز الأعداد المفردة (3–10)"
+    },
+    {
+      "para": 5,
+      "mode": "track_change",
+      "rule_id": "GR.JUSSIVE.DEFECTIVE",
+      "original": "تنتهي",
+      "suggestion": "تنتهِ",
+      "morph_summary": "الأصل (الجذر): (ن ه ي) | الوزن: (1ْتَ2) | الجذع: (نْتَهِي) | سابقة مضافة: (تَ) | لاحقة/ضمير مضاف: (لا يوجد)",
+      "citation": "قواعد Lisan_MCP النحوية الحتمية (Layer 4 + ALMOR) — جزم الفعل المضارع المعتل الآخر — حذف حرف العلة"
+    },
+    {
+      "para": 5,
+      "mode": "track_change",
+      "rule_id": "PC.QMARK_PERIOD",
+      "original": "؟.",
+      "suggestion": "؟",
+      "morph_summary": "",
+      "citation": "قواعد Lisan_MCP الإملائية والأسلوبية (clean-room) — قواعد الترقيم العربية — علامات نهاية الجملة"
+    }
+  ],
+  "all_passed": true
+}
