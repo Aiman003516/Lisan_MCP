@@ -1,0 +1,1785 @@
+{
+  "max_sents": 0,
+  "benchmarks": {
+    "qalb14_dev": {
+      "L1_strict": {
+        "file": "qalb14_dev.nopnx.m2",
+        "mode": "L1_strict",
+        "sentences": 1017,
+        "words": 49859,
+        "gold_edits": 10090,
+        "elapsed_s": 10.18,
+        "tp_span": 1484,
+        "tp_exact": 1298,
+        "fp": 18,
+        "fn_span": 8606,
+        "precision_span": 0.988,
+        "recall_span": 0.1471,
+        "f0_5_span": 0.4609,
+        "precision_exact": 0.8642,
+        "recall_exact": 0.1286,
+        "f0_5_exact": 0.4032,
+        "fp_per_1k_words": 0.361,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            761
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            231
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            101
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            101
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANTA",
+            55
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            48
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            44
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            29
+          ],
+          [
+            "OH.HAMZA.FINAL.ON_LINE",
+            24
+          ],
+          [
+            "OH.HAMZA.QAT.MASDAR_FORM4",
+            20
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            11
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            2
+          ],
+          [
+            "XT.SAWFA_LAN",
+            1
+          ],
+          [
+            "OW.ALIF_FARIQA.FIRST_PERSON",
+            1
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            1
+          ],
+          [
+            "OR.DAD_ZAA.UNAMBIGUOUS",
+            1
+          ],
+          [
+            "OH.HAMZA.FINAL.ON_LINE",
+            1
+          ]
+        ]
+      },
+      "L1_L2_full": {
+        "file": "qalb14_dev.nopnx.m2",
+        "mode": "L1_L2_full",
+        "sentences": 1017,
+        "words": 49859,
+        "gold_edits": 10090,
+        "elapsed_s": 22.64,
+        "tp_span": 3476,
+        "tp_exact": 2252,
+        "fp": 216,
+        "fn_span": 6614,
+        "precision_span": 0.9415,
+        "recall_span": 0.3445,
+        "f0_5_span": 0.6992,
+        "precision_exact": 0.61,
+        "recall_exact": 0.2232,
+        "f0_5_exact": 0.453,
+        "fp_per_1k_words": 4.332,
+        "top_tp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            1504
+          ],
+          [
+            "SP.WAW.DETACHED",
+            761
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            467
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            231
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            101
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            101
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANTA",
+            55
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            48
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            44
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            29
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            193
+          ],
+          [
+            "SP.WAW.DETACHED",
+            11
+          ],
+          [
+            "GR.JUSSIVE.DEFECTIVE",
+            2
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            2
+          ],
+          [
+            "XT.SAWFA_LAN",
+            1
+          ],
+          [
+            "GR.HAMZA.CASE_PRONOUN",
+            1
+          ],
+          [
+            "OW.ALIF_FARIQA.FIRST_PERSON",
+            1
+          ],
+          [
+            "GR.VALENCY.HAYTHU_INNA",
+            1
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            1
+          ],
+          [
+            "OR.DAD_ZAA.UNAMBIGUOUS",
+            1
+          ]
+        ]
+      },
+      "L1_L2_brain_b": {
+        "file": "qalb14_dev.nopnx.m2",
+        "mode": "L1_L2_brain_b",
+        "sentences": 1017,
+        "words": 49859,
+        "gold_edits": 10090,
+        "elapsed_s": 26.19,
+        "tp_span": 3476,
+        "tp_exact": 2252,
+        "fp": 216,
+        "fn_span": 6614,
+        "precision_span": 0.9415,
+        "recall_span": 0.3445,
+        "f0_5_span": 0.6992,
+        "precision_exact": 0.61,
+        "recall_exact": 0.2232,
+        "f0_5_exact": 0.453,
+        "fp_per_1k_words": 4.332,
+        "top_tp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            1504
+          ],
+          [
+            "SP.WAW.DETACHED",
+            761
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            467
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            231
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            101
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            101
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANTA",
+            55
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            48
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            44
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            29
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            193
+          ],
+          [
+            "SP.WAW.DETACHED",
+            11
+          ],
+          [
+            "GR.JUSSIVE.DEFECTIVE",
+            2
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            2
+          ],
+          [
+            "XT.SAWFA_LAN",
+            1
+          ],
+          [
+            "GR.HAMZA.CASE_PRONOUN",
+            1
+          ],
+          [
+            "OW.ALIF_FARIQA.FIRST_PERSON",
+            1
+          ],
+          [
+            "GR.VALENCY.HAYTHU_INNA",
+            1
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            1
+          ],
+          [
+            "OR.DAD_ZAA.UNAMBIGUOUS",
+            1
+          ]
+        ]
+      }
+    },
+    "qalb14_test": {
+      "L1_strict": {
+        "file": "qalb14_test.nopnx.m2",
+        "mode": "L1_strict",
+        "sentences": 968,
+        "words": 47455,
+        "gold_edits": 9558,
+        "elapsed_s": 15.82,
+        "tp_span": 1516,
+        "tp_exact": 1305,
+        "fp": 8,
+        "fn_span": 8042,
+        "precision_span": 0.9948,
+        "recall_span": 0.1586,
+        "f0_5_span": 0.4842,
+        "precision_exact": 0.8563,
+        "recall_exact": 0.1365,
+        "f0_5_exact": 0.4168,
+        "fp_per_1k_words": 0.169,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            820
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            214
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            115
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANTA",
+            65
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            57
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            42
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            38
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            34
+          ],
+          [
+            "OR.UNICODE_HOMOGLYPH",
+            26
+          ],
+          [
+            "OH.HAMZA.QAT.MASDAR_FORM4",
+            18
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            3
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            2
+          ],
+          [
+            "OA.ALEF_MAQSURA.EXTENDED",
+            1
+          ],
+          [
+            "OH.HAMZA.FINAL.ON_LINE",
+            1
+          ],
+          [
+            "OW.ALIF_FARIQA.FIRST_PERSON",
+            1
+          ]
+        ]
+      },
+      "L1_L2_full": {
+        "file": "qalb14_test.nopnx.m2",
+        "mode": "L1_L2_full",
+        "sentences": 968,
+        "words": 47455,
+        "gold_edits": 9558,
+        "elapsed_s": 24.26,
+        "tp_span": 3357,
+        "tp_exact": 2176,
+        "fp": 172,
+        "fn_span": 6201,
+        "precision_span": 0.9513,
+        "recall_span": 0.3512,
+        "f0_5_span": 0.709,
+        "precision_exact": 0.6166,
+        "recall_exact": 0.2277,
+        "f0_5_exact": 0.4596,
+        "fp_per_1k_words": 3.624,
+        "top_tp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            1364
+          ],
+          [
+            "SP.WAW.DETACHED",
+            820
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            446
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            214
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            115
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANTA",
+            65
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            57
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            42
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            38
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            34
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            153
+          ],
+          [
+            "GR.JUSSIVE.DEFECTIVE",
+            5
+          ],
+          [
+            "SP.WAW.DETACHED",
+            3
+          ],
+          [
+            "GR.VALENCY.HAYTHU_INNA",
+            2
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            2
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            2
+          ],
+          [
+            "GR.SUBJUNCTIVE.AFAL_KHAMSA",
+            1
+          ],
+          [
+            "OA.ALEF_MAQSURA.EXTENDED",
+            1
+          ],
+          [
+            "OH.HAMZA.FINAL.ON_LINE",
+            1
+          ],
+          [
+            "GR.JUSSIVE.AFAL_KHAMSA",
+            1
+          ]
+        ]
+      },
+      "L1_L2_brain_b": {
+        "file": "qalb14_test.nopnx.m2",
+        "mode": "L1_L2_brain_b",
+        "sentences": 968,
+        "words": 47455,
+        "gold_edits": 9558,
+        "elapsed_s": 26.47,
+        "tp_span": 3357,
+        "tp_exact": 2176,
+        "fp": 172,
+        "fn_span": 6201,
+        "precision_span": 0.9513,
+        "recall_span": 0.3512,
+        "f0_5_span": 0.709,
+        "precision_exact": 0.6166,
+        "recall_exact": 0.2277,
+        "f0_5_exact": 0.4596,
+        "fp_per_1k_words": 3.624,
+        "top_tp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            1364
+          ],
+          [
+            "SP.WAW.DETACHED",
+            820
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            446
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            214
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            115
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANTA",
+            65
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            57
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            42
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            38
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            34
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            153
+          ],
+          [
+            "GR.JUSSIVE.DEFECTIVE",
+            5
+          ],
+          [
+            "SP.WAW.DETACHED",
+            3
+          ],
+          [
+            "GR.VALENCY.HAYTHU_INNA",
+            2
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            2
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            2
+          ],
+          [
+            "GR.SUBJUNCTIVE.AFAL_KHAMSA",
+            1
+          ],
+          [
+            "OA.ALEF_MAQSURA.EXTENDED",
+            1
+          ],
+          [
+            "OH.HAMZA.FINAL.ON_LINE",
+            1
+          ],
+          [
+            "GR.JUSSIVE.AFAL_KHAMSA",
+            1
+          ]
+        ]
+      }
+    },
+    "qalb15_L1_test": {
+      "L1_strict": {
+        "file": "qalb15_L1-test.nopnx.m2",
+        "mode": "L1_strict",
+        "sentences": 920,
+        "words": 45241,
+        "gold_edits": 9104,
+        "elapsed_s": 16.71,
+        "tp_span": 1467,
+        "tp_exact": 1281,
+        "fp": 10,
+        "fn_span": 7637,
+        "precision_span": 0.9932,
+        "recall_span": 0.1611,
+        "f0_5_span": 0.4886,
+        "precision_exact": 0.8673,
+        "recall_exact": 0.1407,
+        "f0_5_exact": 0.4267,
+        "fp_per_1k_words": 0.221,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            704
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            183
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            165
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            106
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            49
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            37
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            30
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANTA",
+            27
+          ],
+          [
+            "OH.HAMZA.QAT.MASDAR_FORM4",
+            27
+          ],
+          [
+            "OH.HAMZA.FINAL.ON_LINE",
+            26
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            3
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            2
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            2
+          ],
+          [
+            "OR.DAD_ZAA.UNAMBIGUOUS",
+            1
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            1
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            1
+          ]
+        ]
+      },
+      "L1_L2_full": {
+        "file": "qalb15_L1-test.nopnx.m2",
+        "mode": "L1_L2_full",
+        "sentences": 920,
+        "words": 45241,
+        "gold_edits": 9104,
+        "elapsed_s": 23.2,
+        "tp_span": 3327,
+        "tp_exact": 2339,
+        "fp": 143,
+        "fn_span": 5777,
+        "precision_span": 0.9588,
+        "recall_span": 0.3654,
+        "f0_5_span": 0.7238,
+        "precision_exact": 0.6741,
+        "recall_exact": 0.2569,
+        "f0_5_exact": 0.5088,
+        "fp_per_1k_words": 3.161,
+        "top_tp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            1334
+          ],
+          [
+            "SP.WAW.DETACHED",
+            704
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            495
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            183
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            165
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            106
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            49
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            37
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            30
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANTA",
+            27
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            121
+          ],
+          [
+            "GR.VALENCY.HAYTHU_INNA",
+            3
+          ],
+          [
+            "SP.WAW.DETACHED",
+            3
+          ],
+          [
+            "GR.JUSSIVE.DEFECTIVE",
+            3
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            2
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            2
+          ],
+          [
+            "GR.FIVE_NOUNS.CASE",
+            2
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            2
+          ],
+          [
+            "OR.DAD_ZAA.UNAMBIGUOUS",
+            1
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            1
+          ]
+        ]
+      },
+      "L1_L2_brain_b": {
+        "file": "qalb15_L1-test.nopnx.m2",
+        "mode": "L1_L2_brain_b",
+        "sentences": 920,
+        "words": 45241,
+        "gold_edits": 9104,
+        "elapsed_s": 23.44,
+        "tp_span": 3327,
+        "tp_exact": 2339,
+        "fp": 143,
+        "fn_span": 5777,
+        "precision_span": 0.9588,
+        "recall_span": 0.3654,
+        "f0_5_span": 0.7238,
+        "precision_exact": 0.6741,
+        "recall_exact": 0.2569,
+        "f0_5_exact": 0.5088,
+        "fp_per_1k_words": 3.161,
+        "top_tp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            1334
+          ],
+          [
+            "SP.WAW.DETACHED",
+            704
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            495
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            183
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            165
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            106
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            49
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            37
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            30
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANTA",
+            27
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            121
+          ],
+          [
+            "GR.VALENCY.HAYTHU_INNA",
+            3
+          ],
+          [
+            "SP.WAW.DETACHED",
+            3
+          ],
+          [
+            "GR.JUSSIVE.DEFECTIVE",
+            3
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            2
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            2
+          ],
+          [
+            "GR.FIVE_NOUNS.CASE",
+            2
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            2
+          ],
+          [
+            "OR.DAD_ZAA.UNAMBIGUOUS",
+            1
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            1
+          ]
+        ]
+      }
+    },
+    "qalb15_L2_test": {
+      "L1_strict": {
+        "file": "qalb15_L2-test.nopnx.m2",
+        "mode": "L1_strict",
+        "sentences": 158,
+        "words": 20497,
+        "gold_edits": 4445,
+        "elapsed_s": 5.26,
+        "tp_span": 559,
+        "tp_exact": 405,
+        "fp": 13,
+        "fn_span": 3886,
+        "precision_span": 0.9773,
+        "recall_span": 0.1258,
+        "f0_5_span": 0.4151,
+        "precision_exact": 0.708,
+        "recall_exact": 0.0911,
+        "f0_5_exact": 0.3008,
+        "fp_per_1k_words": 0.634,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            227
+          ],
+          [
+            "OR.UNICODE_HOMOGLYPH",
+            167
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            57
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            35
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            22
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            8
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            8
+          ],
+          [
+            "MG.INSHAA_ALLAH",
+            5
+          ],
+          [
+            "OH.HAMZA.QAT.NOUN_AYDAN",
+            5
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            5
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OR.UNICODE_HOMOGLYPH",
+            5
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            4
+          ],
+          [
+            "SP.WAW.DETACHED",
+            4
+          ]
+        ]
+      },
+      "L1_L2_full": {
+        "file": "qalb15_L2-test.nopnx.m2",
+        "mode": "L1_L2_full",
+        "sentences": 158,
+        "words": 20497,
+        "gold_edits": 4445,
+        "elapsed_s": 8.61,
+        "tp_span": 955,
+        "tp_exact": 537,
+        "fp": 50,
+        "fn_span": 3490,
+        "precision_span": 0.9502,
+        "recall_span": 0.2148,
+        "f0_5_span": 0.5641,
+        "precision_exact": 0.5343,
+        "recall_exact": 0.1208,
+        "f0_5_exact": 0.3172,
+        "fp_per_1k_words": 2.439,
+        "top_tp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            348
+          ],
+          [
+            "SP.WAW.DETACHED",
+            227
+          ],
+          [
+            "OR.UNICODE_HOMOGLYPH",
+            167
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            57
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            47
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            35
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            22
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            8
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            8
+          ],
+          [
+            "MG.INSHAA_ALLAH",
+            5
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            35
+          ],
+          [
+            "OR.UNICODE_HOMOGLYPH",
+            5
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            4
+          ],
+          [
+            "SP.WAW.DETACHED",
+            4
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            1
+          ],
+          [
+            "GR.JUSSIVE.DEFECTIVE",
+            1
+          ]
+        ]
+      },
+      "L1_L2_brain_b": {
+        "file": "qalb15_L2-test.nopnx.m2",
+        "mode": "L1_L2_brain_b",
+        "sentences": 158,
+        "words": 20497,
+        "gold_edits": 4445,
+        "elapsed_s": 9.09,
+        "tp_span": 955,
+        "tp_exact": 537,
+        "fp": 50,
+        "fn_span": 3490,
+        "precision_span": 0.9502,
+        "recall_span": 0.2148,
+        "f0_5_span": 0.5641,
+        "precision_exact": 0.5343,
+        "recall_exact": 0.1208,
+        "f0_5_exact": 0.3172,
+        "fp_per_1k_words": 2.439,
+        "top_tp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            348
+          ],
+          [
+            "SP.WAW.DETACHED",
+            227
+          ],
+          [
+            "OR.UNICODE_HOMOGLYPH",
+            167
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            57
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            47
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            35
+          ],
+          [
+            "OH.HAMZA.QAT.PRONOUN_ANA",
+            22
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            8
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            8
+          ],
+          [
+            "MG.INSHAA_ALLAH",
+            5
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            35
+          ],
+          [
+            "OR.UNICODE_HOMOGLYPH",
+            5
+          ],
+          [
+            "OA.YEH.FUNCTION_WORDS",
+            4
+          ],
+          [
+            "SP.WAW.DETACHED",
+            4
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            1
+          ],
+          [
+            "GR.JUSSIVE.DEFECTIVE",
+            1
+          ]
+        ]
+      }
+    },
+    "zaebuc_dev_nopnx": {
+      "L1_strict": {
+        "file": "zaebuc_dev.nopnx.m2",
+        "mode": "L1_strict",
+        "sentences": 33,
+        "words": 4951,
+        "gold_edits": 1114,
+        "elapsed_s": 1.46,
+        "tp_span": 299,
+        "tp_exact": 231,
+        "fp": 0,
+        "fn_span": 815,
+        "precision_span": 1.0,
+        "recall_span": 0.2684,
+        "f0_5_span": 0.6472,
+        "precision_exact": 0.7726,
+        "recall_exact": 0.2074,
+        "f0_5_exact": 0.5,
+        "fp_per_1k_words": 0.0,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            225
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            19
+          ],
+          [
+            "OH.HAMZA.QAT.NOUN_AYDAN",
+            17
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            15
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            9
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            3
+          ],
+          [
+            "OM.LAM_DOUBLED.RELATIVE",
+            2
+          ],
+          [
+            "OH.HAMZA.FINAL.ON_LINE",
+            2
+          ],
+          [
+            "OH.HAMZA.WASL.TEN_NOUNS",
+            1
+          ],
+          [
+            "OA.ALEF_MAQSURA.EXTENDED",
+            1
+          ]
+        ],
+        "top_fp_rules": []
+      },
+      "L1_L2_full": {
+        "file": "zaebuc_dev.nopnx.m2",
+        "mode": "L1_L2_full",
+        "sentences": 33,
+        "words": 4951,
+        "gold_edits": 1114,
+        "elapsed_s": 2.39,
+        "tp_span": 469,
+        "tp_exact": 322,
+        "fp": 4,
+        "fn_span": 645,
+        "precision_span": 0.9915,
+        "recall_span": 0.421,
+        "f0_5_span": 0.7801,
+        "precision_exact": 0.6808,
+        "recall_exact": 0.289,
+        "f0_5_exact": 0.5356,
+        "fp_per_1k_words": 0.808,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            225
+          ],
+          [
+            "OOV.UNKNOWN_WORD",
+            141
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            25
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            19
+          ],
+          [
+            "OH.HAMZA.QAT.NOUN_AYDAN",
+            17
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            15
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            9
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            3
+          ],
+          [
+            "GR.PREP.MISSING_HAMZA_NOUN",
+            2
+          ],
+          [
+            "GR.SUBJUNCTIVE.AFAL_KHAMSA",
+            2
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            4
+          ]
+        ]
+      },
+      "L1_L2_brain_b": {
+        "file": "zaebuc_dev.nopnx.m2",
+        "mode": "L1_L2_brain_b",
+        "sentences": 33,
+        "words": 4951,
+        "gold_edits": 1114,
+        "elapsed_s": 2.57,
+        "tp_span": 469,
+        "tp_exact": 322,
+        "fp": 4,
+        "fn_span": 645,
+        "precision_span": 0.9915,
+        "recall_span": 0.421,
+        "f0_5_span": 0.7801,
+        "precision_exact": 0.6808,
+        "recall_exact": 0.289,
+        "f0_5_exact": 0.5356,
+        "fp_per_1k_words": 0.808,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            225
+          ],
+          [
+            "OOV.UNKNOWN_WORD",
+            141
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            25
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            19
+          ],
+          [
+            "OH.HAMZA.QAT.NOUN_AYDAN",
+            17
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            15
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            9
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            3
+          ],
+          [
+            "GR.PREP.MISSING_HAMZA_NOUN",
+            2
+          ],
+          [
+            "GR.SUBJUNCTIVE.AFAL_KHAMSA",
+            2
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            4
+          ]
+        ]
+      }
+    },
+    "zaebuc_test_nopnx": {
+      "L1_strict": {
+        "file": "zaebuc_test.nopnx.m2",
+        "mode": "L1_strict",
+        "sentences": 31,
+        "words": 4797,
+        "gold_edits": 1170,
+        "elapsed_s": 1.64,
+        "tp_span": 259,
+        "tp_exact": 189,
+        "fp": 1,
+        "fn_span": 911,
+        "precision_span": 0.9962,
+        "recall_span": 0.2214,
+        "f0_5_span": 0.586,
+        "precision_exact": 0.7269,
+        "recall_exact": 0.1615,
+        "f0_5_exact": 0.4276,
+        "fp_per_1k_words": 0.208,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            181
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            22
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            17
+          ],
+          [
+            "OH.HAMZA.QAT.NOUN_AYDAN",
+            14
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            8
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            6
+          ],
+          [
+            "OA.ALEF_MAQSURA.EXTENDED",
+            2
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            2
+          ],
+          [
+            "OM.LAM_DOUBLED.RELATIVE",
+            2
+          ],
+          [
+            "OH.HAMZA.WASL.FORM8_10",
+            2
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OH.HAMZA.FINAL.TANWEEN_AFTER_ALEF",
+            1
+          ]
+        ]
+      },
+      "L1_L2_full": {
+        "file": "zaebuc_test.nopnx.m2",
+        "mode": "L1_L2_full",
+        "sentences": 31,
+        "words": 4797,
+        "gold_edits": 1170,
+        "elapsed_s": 2.36,
+        "tp_span": 418,
+        "tp_exact": 271,
+        "fp": 3,
+        "fn_span": 752,
+        "precision_span": 0.9929,
+        "recall_span": 0.3573,
+        "f0_5_span": 0.7323,
+        "precision_exact": 0.6437,
+        "recall_exact": 0.2316,
+        "f0_5_exact": 0.4748,
+        "fp_per_1k_words": 0.625,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            181
+          ],
+          [
+            "OOV.UNKNOWN_WORD",
+            114
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            38
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            22
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            17
+          ],
+          [
+            "OH.HAMZA.QAT.NOUN_AYDAN",
+            14
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            8
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            6
+          ],
+          [
+            "GR.VALENCY.HAYTHU_INNA",
+            5
+          ],
+          [
+            "OA.ALEF_MAQSURA.EXTENDED",
+            2
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            2
+          ],
+          [
+            "OH.HAMZA.FINAL.TANWEEN_AFTER_ALEF",
+            1
+          ]
+        ]
+      },
+      "L1_L2_brain_b": {
+        "file": "zaebuc_test.nopnx.m2",
+        "mode": "L1_L2_brain_b",
+        "sentences": 31,
+        "words": 4797,
+        "gold_edits": 1170,
+        "elapsed_s": 2.36,
+        "tp_span": 418,
+        "tp_exact": 271,
+        "fp": 3,
+        "fn_span": 752,
+        "precision_span": 0.9929,
+        "recall_span": 0.3573,
+        "f0_5_span": 0.7323,
+        "precision_exact": 0.6437,
+        "recall_exact": 0.2316,
+        "f0_5_exact": 0.4748,
+        "fp_per_1k_words": 0.625,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            181
+          ],
+          [
+            "OOV.UNKNOWN_WORD",
+            114
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            38
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            22
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            17
+          ],
+          [
+            "OH.HAMZA.QAT.NOUN_AYDAN",
+            14
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            8
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            6
+          ],
+          [
+            "GR.VALENCY.HAYTHU_INNA",
+            5
+          ],
+          [
+            "OA.ALEF_MAQSURA.EXTENDED",
+            2
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "OOV.UNKNOWN_WORD",
+            2
+          ],
+          [
+            "OH.HAMZA.FINAL.TANWEEN_AFTER_ALEF",
+            1
+          ]
+        ]
+      }
+    },
+    "zaebuc_test_pnx": {
+      "L1_strict": {
+        "file": "zaebuc_test.m2",
+        "mode": "L1_strict",
+        "sentences": 31,
+        "words": 5118,
+        "gold_edits": 1350,
+        "elapsed_s": 1.64,
+        "tp_span": 327,
+        "tp_exact": 189,
+        "fp": 220,
+        "fn_span": 1023,
+        "precision_span": 0.5978,
+        "recall_span": 0.2422,
+        "f0_5_span": 0.4621,
+        "precision_exact": 0.3455,
+        "recall_exact": 0.14,
+        "f0_5_exact": 0.2671,
+        "fp_per_1k_words": 42.986,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            181
+          ],
+          [
+            "PC.SCRIPT_MISMATCH",
+            55
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            22
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            17
+          ],
+          [
+            "OH.HAMZA.QAT.NOUN_AYDAN",
+            14
+          ],
+          [
+            "PC.SPACE_BEFORE_PUNCT",
+            13
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            8
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            6
+          ],
+          [
+            "OA.ALEF_MAQSURA.EXTENDED",
+            2
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_IDHA",
+            2
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "PC.SCRIPT_MISMATCH",
+            111
+          ],
+          [
+            "PC.SPACE_BEFORE_PUNCT",
+            108
+          ],
+          [
+            "OH.HAMZA.FINAL.TANWEEN_AFTER_ALEF",
+            1
+          ]
+        ]
+      },
+      "L1_L2_full": {
+        "file": "zaebuc_test.m2",
+        "mode": "L1_L2_full",
+        "sentences": 31,
+        "words": 5118,
+        "gold_edits": 1350,
+        "elapsed_s": 2.39,
+        "tp_span": 486,
+        "tp_exact": 271,
+        "fp": 222,
+        "fn_span": 864,
+        "precision_span": 0.6864,
+        "recall_span": 0.36,
+        "f0_5_span": 0.5811,
+        "precision_exact": 0.3828,
+        "recall_exact": 0.2007,
+        "f0_5_exact": 0.324,
+        "fp_per_1k_words": 43.376,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            181
+          ],
+          [
+            "OOV.UNKNOWN_WORD",
+            114
+          ],
+          [
+            "PC.SCRIPT_MISMATCH",
+            55
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            38
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            22
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            17
+          ],
+          [
+            "OH.HAMZA.QAT.NOUN_AYDAN",
+            14
+          ],
+          [
+            "PC.SPACE_BEFORE_PUNCT",
+            13
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            8
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            6
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "PC.SCRIPT_MISMATCH",
+            111
+          ],
+          [
+            "PC.SPACE_BEFORE_PUNCT",
+            108
+          ],
+          [
+            "OOV.UNKNOWN_WORD",
+            2
+          ],
+          [
+            "OH.HAMZA.FINAL.TANWEEN_AFTER_ALEF",
+            1
+          ]
+        ]
+      },
+      "L1_L2_brain_b": {
+        "file": "zaebuc_test.m2",
+        "mode": "L1_L2_brain_b",
+        "sentences": 31,
+        "words": 5118,
+        "gold_edits": 1350,
+        "elapsed_s": 2.53,
+        "tp_span": 486,
+        "tp_exact": 271,
+        "fp": 222,
+        "fn_span": 864,
+        "precision_span": 0.6864,
+        "recall_span": 0.36,
+        "f0_5_span": 0.5811,
+        "precision_exact": 0.3828,
+        "recall_exact": 0.2007,
+        "f0_5_exact": 0.324,
+        "fp_per_1k_words": 43.376,
+        "top_tp_rules": [
+          [
+            "SP.WAW.DETACHED",
+            181
+          ],
+          [
+            "OOV.UNKNOWN_WORD",
+            114
+          ],
+          [
+            "PC.SCRIPT_MISMATCH",
+            55
+          ],
+          [
+            "OH.HAMZA.PROPER_NOUN",
+            38
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_AW",
+            22
+          ],
+          [
+            "OH.HAMZA.QAT.PARTICLE_ILA",
+            17
+          ],
+          [
+            "OH.HAMZA.QAT.NOUN_AYDAN",
+            14
+          ],
+          [
+            "PC.SPACE_BEFORE_PUNCT",
+            13
+          ],
+          [
+            "OT.TAMARBUTA.UNAMBIGUOUS",
+            8
+          ],
+          [
+            "OM.ALEF.SILENT_EXTRA",
+            6
+          ]
+        ],
+        "top_fp_rules": [
+          [
+            "PC.SCRIPT_MISMATCH",
+            111
+          ],
+          [
+            "PC.SPACE_BEFORE_PUNCT",
+            108
+          ],
+          [
+            "OOV.UNKNOWN_WORD",
+            2
+          ],
+          [
+            "OH.HAMZA.FINAL.TANWEEN_AFTER_ALEF",
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

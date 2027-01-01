@@ -31,6 +31,15 @@
 - [x] Knowledge Base Expansion: **`pack_wikidata_ar.db`** (`1.74M` entities, `277K` aliases, `CC0-1.0`, zero-RAM indexed SQLite sidecar) + `OH.HAMZA.PROPER_NOUN` (`ALMOR`-guarded) + Wave 1 packs (`GeoNames`, `CAMeL Freq`, `ConceptNet`, `BAREC-TB`, `MAQAM` full CSVs, `Nahw` benchmark suite, `calima-glf-01` cache)
 - [x] Multi-Corpus Stress Test (`115,438` words, `--no-nc`, 7 corpora): caught & fixed 4 real defects (`OH.HAMZA.PROPER_NOUN` canonical-entity collision `-83.3%` on `cca_classic_stories_10`, `GR.NUM.3_10_GENITIVE` on `11–19` compound numbers `-100%` + `وإحدى عشرة`, `GR.HAMZA.CASE_PRONOUN` explicit-vocalization guard `-50%`, and bogus `الـ` splits in `suggest_oov_fix`). `cargo test` **`13/13`**, `Nahw-Passage` **`P=86.27%, F0.5=0.3077`**, `MAQAM` **`0`** bracketed violations, `arabic_big_corpus` (unbracketed Quran `26,465` words) **`0`** findings at `51K w/s`.
 - [x] `v0.2.1` Open-Source Polish & Feature Freeze: added [CONTRIBUTING.md](CONTRIBUTING.md), [.github/workflows/ci.yml](.github/workflows/ci.yml), [docs/DEMO.md](docs/DEMO.md), [docs/EVAL_PLAN.md](docs/EVAL_PLAN.md), and Dual-Brain audit of unvocalized `GR.HAMZA.CASE_PRONOUN` (`explicit_prep`: `4/4` `100%`; `Brain B Medium` blocked `10/14` `Brain A` solo FPs — see `BENCHMARKS.md` §7.1).
+- [x] **Full External Eval Suite (`docs/EVAL_PLAN.md` #1–#5 + Adversarial — see `BENCHMARKS.md` §8):**
+  - `QALB-2014 test` (`nopnx`): **`L1_strict` `P=99.48%` (`0.169 FP/1k`)** | `L1_L2_full` **`P=95.13%, F0.5=0.7090`**
+  - `QALB-2015 L1 test` (`nopnx`): **`L1_strict` `P=99.32%` (`0.221 FP/1k`)** | `L1_L2_full` **`P=95.88%, F0.5=0.7238`**
+  - `QALB-2015 L2 test` (`nopnx`): **`L1_strict` `P=97.73%` (`0.634 FP/1k`)** | `L1_L2_full` **`P=95.02%, F0.5=0.5641`**
+  - `ZAEBUC dev / test` (`nopnx`): **`L1_strict` `P=100.00% / 99.62%`** | `L1_L2_full` **`F0.5=0.7801 / 0.7323` (`P=99.15% / 99.29%`)**
+  - `Nahw-MCQ` (`5,000` Qs): `clean_gold=98.10%`, `flagged_any=4.50%`, conceptual grounded `63.29%` (weakest 10 topics logged)
+  - `GR.HAMZA.CASE_PRONOUN` (`100` balanced sents): **`Dual-Brain A + B Medium` `P=96.00%` (`51/51` clean controls)** vs `A` solo `64.86%` vs `B` solo `86.49%`
+  - `SadeedDiac-25` (`100` sents): **`tashkeel_nano_1p1m` `DER=3.11%, 0% corrupt, 23.29 ms/sent`**; **`catt_ed_int8` raw dropped digits/pnx on `96/100` sents** (caught & blocked by fail-closed guard!)
+  - Adversarial suite: **`eval/test_adversarial.py` `11/11 PASSED`**, `cargo test` **`14/14`**, `clippy` **`0` warnings**
 
 ---
 

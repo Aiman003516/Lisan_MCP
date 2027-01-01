@@ -288,3 +288,78 @@ Audited every `GR.HAMZA.CASE_PRONOUN` finding from the stress test (`18` `brain_
 | **`explicit_prep` / `explicit_inna`** (`Nahw-Passage` pids `13, 22, 26, 92`) | `4` | **`4 / 4` (`100%`) true positives** (`Brain B` agrees at `0.9994–1.0000`) | Kept at **`L2`** (high-confidence rule) |
 | **`brain_a_case` solo** (stress corpora, unvocalized) | `18` | **High FP rate solo** (`Brain A` misread overt subjects/objects like `عاد أصدقاؤه`, `شكرت أصدقاءها`, `يساق أبناؤه`, `فهب أبناؤه`, `أريد شراءه`, `تذكر لقاءها`) | Strictly kept at **`L3` (`style_advisory`) — NEVER auto-edited** |
 | **`Brain A + Brain B Medium` consensus** | `18` | **`Brain B` blocked `10/14` `Brain A` FPs** (mostly at `0.889–0.9985` conf.) while keeping **`3/3` real genitive errors** (`حضور وزراءه`, `الملك ووزراءه`, `أهله ونساءه` at `0.909–0.9995`) | Auto Track Change requires **Dual-Brain agreement** (`export_track_changes_docx.py`) |
+
+---
+
+## 8. Full Official External Evaluation Suite (`docs/EVAL_PLAN.md` #1–#5 + Adversarial)
+
+All Non-Commercial datasets (`QALB`, `ZAEBUC`) were downloaded strictly into gitignored `eval/datasets/gec_eval_nc/` for **evaluation only** (zero training leakage, zero test-split tuning). Every run used `lisan-mcp.exe --no-nc`.
+
+### 8.1 Official Arabic GEC M2 Benchmarks (`eval/eval_gec_m2.py` — `173,000+` Words)
+
+| Benchmark Split | Mode | `TP` (`exact`) | `FP` | `FN` | Precision | Recall | **`F0.5`** | `FP / 1k` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`QALB-2014 dev`** (`1,017` sents / `49,859` w) | `L1_strict` | `1,484` (`1,298`) | `18` | `8,606` | **`0.9880`** | `0.1471` | `0.4609` | **`0.361`** |
+| **`QALB-2014 dev`** | `L1_L2_full` | `3,476` (`2,252`) | `216` | `6,614` | **`0.9415`** | `0.3445` | **`0.6992`** | `4.332` |
+| **`QALB-2014 test`** (`968` sents / `47,455` w) | `L1_strict` | `1,516` (`1,305`) | **`8`** | `8,042` | **`0.9948`** | `0.1586` | `0.4842` | **`0.169`** |
+| **`QALB-2014 test`** | `L1_L2_full` | `3,357` (`2,176`) | `172` | `6,201` | **`0.9513`** | `0.3512` | **`0.7090`** | `3.624` |
+| **`QALB-2015 L1 test`** (`920` sents / `45,241` w) | `L1_strict` | `1,467` (`1,281`) | **`10`** | `7,637` | **`0.9932`** | `0.1611` | `0.4886` | **`0.221`** |
+| **`QALB-2015 L1 test`** | `L1_L2_full` | `3,327` (`2,339`) | `143` | `5,777` | **`0.9588`** | `0.3654` | **`0.7238`** | `3.161` |
+| **`QALB-2015 L2 test`** (`158` sents / `20,497` w) | `L1_strict` | `559` (`405`) | `13` | `3,886` | **`0.9773`** | `0.1258` | `0.4151` | **`0.634`** |
+| **`QALB-2015 L2 test`** | `L1_L2_full` | `955` (`537`) | `50` | `3,490` | **`0.9502`** | `0.2148` | `0.5641` | `2.439` |
+| **`ZAEBUC dev` (`.nopnx.m2`)** (`4,951` w) | `L1_strict` | `299` (`231`) | **`0`** | `815` | **`1.0000`** | `0.2684` | `0.6472` | **`0.000`** |
+| **`ZAEBUC dev` (`.nopnx.m2`)** | `L1_L2_full` | `469` (`322`) | **`4`** | `645` | **`0.9915`** | `0.4210` | **`0.7801`** | **`0.808`** |
+| **`ZAEBUC test` (`.nopnx.m2`)** (`4,797` w) | `L1_strict` | `259` (`189`) | **`1`** | `911` | **`0.9962`** | `0.2214` | `0.5860` | **`0.208`** |
+| **`ZAEBUC test` (`.nopnx.m2`)** | `L1_L2_full` | `418` (`271`) | **`3`** | `752` | **`0.9929`** | `0.3573` | **`0.7323`** | **`0.625`** |
+| **`ZAEBUC test` (`.m2` with pre-tok pnx)** | `L1_L2_full` | `486` (`271`) | `222` | `864` | `0.6864` | `0.3600` | `0.5811` | `43.376` |
+
+*Honest notes:*
+- `L1_strict` **exceeds** the `ROADMAP.md` `≥ 98.5%` precision gate on `QALB-2014 dev/test`, `QALB-2015 L1-test`, and `ZAEBUC dev/test` (`98.80%–100.00%`, `0.000–0.361 FP / 1k`).
+- `L1_L2_full` and `L1_L2_brain_b` produced identical scores because `GR.HAMZA.CASE_PRONOUN` (`brain_a_case`) is already isolated at `L3` (`style_advisory`).
+- `zaebuc_test_pnx` (`43.376 FP/1k`) reflects pre-tokenized M2 punctuation spacing (`كلمة .`, `كلمة ،`), triggering `PC.SPACE_BEFORE_PUNCT` — which is why Arabic GEC papers report `.nopnx.m2`.
+
+### 8.2 `Nahw-MCQ.csv` (`5,000` Questions, `78` Lessons — `Apache-2.0`, `eval/eval_nahw_mcq.py`)
+
+- **Elapsed:** `23.14 s`
+- **Fill-in-the-blank (`1,421` Qs):** `clean_gold = 1,394` (**`98.10%`**), `false_alarm_gold = 27` (`1.90%` — mostly morphological pattern names like `إفعال`, `فاعٍ`, `استفعل`, `مفعللون`, `يتفعلل`, spacing typos like `و نكسر`/`إلىضمير`, plus 1 genuine lexicon gap `مقوال`), `flagged_any_distractor = 64` (**`4.50%`**), `strict_eliminated_all3 = 1` (`0.07%`).
+- **Conceptual (`3,579` Qs):** `morph_lexicon_grounded = 2,265` (**`63.29%`**).
+- **Weakest 10 Fill-in-the-Blank Lessons (≥ 10 blank Qs, `0%–7.14%` distractor elimination):**
+  1. `جزم الفعل المضارع للمرحلة الثانوية` (`0/17 = 0.0%`)
+  2. `الاستثناء` (`0/14 = 0.0%`)
+  3. `إعراب المثنى والجموع بأنواعها` (`0/12 = 0.0%`)
+  4. `علامات إعراب الفاعل والمبتدأ والخبر` (`0/12 = 0.0%`)
+  5. `توكيد الأفعال` (`0/12 = 0.0%`)
+  6. `إعمال اسم الفاعل` (`0/11 = 0.0%`)
+  7. `نصب الفعل المضارع للمرحلة الثانوية` (`0/10 = 0.0%`)
+  8. `غير مصنف` (`48/1,028 = 4.67%`, `gold_fp = 20`)
+  9. `المصادر` (`1/16 = 6.25%`)
+  10. `التمييز` (`1/14 = 7.14%`)
+  *(Top gold-FP lesson: `همزة القطع، وألف الوصل`, `2/10 = 20%` gold FP, `4/10 = 40%` distractor flagged.)*
+
+### 8.3 Balanced 100-Sentence Unvocalized `GR.HAMZA.CASE_PRONOUN` Audit (`eval/eval_hamza_100.py`)
+
+`34` nominative (`n`) / `33` accusative (`a`) / `33` genitive (`g`) — `49` corrupted + `51` clean negative controls:
+
+| System | `TP / FP / FN / TN` | Precision | Recall | **`F0.5`** | Accuracy |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`Brain A v2` solo** | `24 / 13 / 17 / 46` | `0.6486` | `0.5854` | `0.6349` | `0.70` |
+| **`Brain B v2 Medium` solo** | `32 / 5 / 15 / 48` | `0.8649` | **`0.6809`** | **`0.8205`** | **`0.80`** |
+| **`Dual-Brain A + B Medium`** | **`24 / 1 / 24 / 51`** | **`0.9600`** | `0.5000` | `0.8108` | `0.75` |
+
+*Key proof:* Dual-Brain agreement hit **`96.00%` Precision** with **`51 / 51` clean negative controls (0 false alarms!)**.
+
+### 8.4 Layer 6 Diacritizer Showdown on `Misraj/SadeedDiac-25` (`100` Sentences, `eval/eval_tashkeel.py`)
+
+| Model | Size | Letter Preservation | `DER` | `DER (no case)` | `WER` | CPU `ms / sent` | Guards Triggered |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`tashkeel_nano_1p1m` (guarded)** | `4.8 MB` | **`100.0%` (`0` corrupt)** | **`0.0311` (`3.11%`)** | **`0.0261` (`2.61%`)** | **`0.1002`** | **`23.29 ms`** | `1` |
+| **`catt_ed_int8` (raw)** | `26.7 MB` | **`4.0%` (`96/100` stripped!)** | `0.0112` *(4 sents)* | `0.0078` *(4 sents)* | `0.0200` *(4 sents)* | `2,234.85 ms` | — |
+| **`catt_ed_int8` (guarded)** | `26.7 MB` | **`100.0%` (`0` corrupt)** | `0.8177` *(fail-closed)* | `0.8250` | `0.9670` | `2,234.85 ms` | `96` |
+
+*Honest defect discovered:* `CATTEncoderDecoder`'s tokenizer silently deletes digits (`464`, `(2 / 192)`), hyphens, parentheses, and punctuation from raw output (`96/100` sentences!). Our fail-closed guard properly rejected all `96` corrupted outputs (`100%` letter preservation), proving `catt_ed_int8` must **NOT** be enabled directly without a separate mark-projection layer onto the untouched original string. Also note the `SadeedDiac-25` first 100 rows are predominantly classical prose (`Fadel_test.txt`), which favors `tashkeel_nano_1p1m`'s training domain.
+
+### 8.5 Adversarial & Edge-Case Suite (`eval/test_adversarial.py` + `cargo test`)
+
+- **`eval/test_adversarial.py`:** **`11 / 11 PASSED (`100%`)`** — kashida (`الــمــدرســه → المدرسة`), stacked/conflicting diacritics, hidden BiDi/zero-width marks (`'المانيا' → 'ألمانيا'`), mixed AR/EN + Markdown code fences + inline code + URLs + emails (`0` leaks), unbracketed Quran (Al-Fatiha + Al-Ikhlas, `0` L1/L2 findings), huge **`72.4 KB`** single paragraph (`0` panics, `0` FPs), empty/whitespace/lone-harakat/emoji-surrogate `UTF-16` offsets, and full synthetic **`Word Track Changes DOCX`** roundtrip (`PASSED` ZIP CRC + `<w:del>/<w:ins>` + Quran untouched).
+- **`cargo test`:** **`14 passed; 0 failed`** (includes new CI-safe adversarial test in `src/spans.rs`; commit `7aa928c` `has_morph` guard preserved).
+- **`cargo clippy --all-targets -- -D warnings`:** **`0` warnings**.

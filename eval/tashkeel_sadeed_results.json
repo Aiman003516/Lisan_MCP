@@ -1,0 +1,48 @@
+{
+  "dataset": "Misraj/SadeedDiac-25",
+  "count": 100,
+  "models": {
+    "tashkeel_nano_1p1m_guarded": {
+      "samples": 100,
+      "letter_corrupt_sentences": 0,
+      "letter_preservation_rate": 1.0,
+      "total_ar_letters": 7071,
+      "der": 0.0311,
+      "der_no_case": 0.0261,
+      "wer_diac": 0.1002,
+      "ms_per_sent": 23.29,
+      "guards_triggered": 1,
+      "sample_0": {
+        "input": "فروع: لو ألقت بدنين ولو ملتصقين فغرتان، إذ الواحد لا يكون له بدنان، فالبدنان حقيقة يلتزمان رأسين، فل",
+        "gold": "فُرُوعٌ: لَوْ أَلْقَتْ بَدَنَيْنِ وَلَوْ مُلْتَصِقَيْنِ فَغُرَّتَانِ، إِذْ الْوَاحِدُ لَا يَكُونُ لَ",
+        "pred": "فُرُوعٌ: لَوْ أَلْقَتْ بَدَنَيْنِ وَلَوْ مُلْتَصِقَيْنِ فَغُرَّتَانِ، إذْ الْوَاحِدُ لَا يَكُونُ لَه"
+      }
+    },
+    "catt_ed_int8_raw": {
+      "samples": 100,
+      "letter_corrupt_sentences": 96,
+      "letter_preservation_rate": 0.04,
+      "total_ar_letters": 179,
+      "der": 0.0112,
+      "der_no_case": 0.0078,
+      "wer_diac": 0.02,
+      "ms_per_sent": 2234.85
+    },
+    "catt_ed_int8_guarded": {
+      "samples": 100,
+      "letter_corrupt_sentences": 0,
+      "letter_preservation_rate": 1.0,
+      "total_ar_letters": 7071,
+      "der": 0.8177,
+      "der_no_case": 0.825,
+      "wer_diac": 0.967,
+      "ms_per_sent": 2234.85,
+      "guards_triggered": 96,
+      "sample_0": {
+        "input": "فروع: لو ألقت بدنين ولو ملتصقين فغرتان، إذ الواحد لا يكون له بدنان، فالبدنان حقيقة يلتزمان رأسين، فل",
+        "gold": "فُرُوعٌ: لَوْ أَلْقَتْ بَدَنَيْنِ وَلَوْ مُلْتَصِقَيْنِ فَغُرَّتَانِ، إِذْ الْوَاحِدُ لَا يَكُونُ لَ",
+        "pred": "فروع: لو ألقت بدنين ولو ملتصقين فغرتان، إذ الواحد لا يكون له بدنان، فالبدنان حقيقة يلتزمان رأسين، فل"
+      }
+    }
+  }
+}

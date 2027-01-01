@@ -1,0 +1,222 @@
+{
+  "total_sentences": 100,
+  "positive_errors": 49,
+  "negative_controls": 51,
+  "brain_a_solo": {
+    "tp": 24,
+    "fp": 13,
+    "fn": 17,
+    "tn": 46,
+    "precision": 0.6486,
+    "recall": 0.5854,
+    "f0_5": 0.6349,
+    "accuracy": 0.7
+  },
+  "brain_b_solo": {
+    "tp": 32,
+    "fp": 5,
+    "fn": 15,
+    "tn": 48,
+    "precision": 0.8649,
+    "recall": 0.6809,
+    "f0_5": 0.8205,
+    "accuracy": 0.8
+  },
+  "dual_ab_agree": {
+    "tp": 24,
+    "fp": 1,
+    "fn": 24,
+    "tn": 51,
+    "precision": 0.96,
+    "recall": 0.5,
+    "f0_5": 0.8108,
+    "accuracy": 0.75
+  },
+  "by_case": {
+    "n": {
+      "total": 34,
+      "a_ok": 25,
+      "b_ok": 17,
+      "dual_ok": 25
+    },
+    "a": {
+      "total": 33,
+      "a_ok": 12,
+      "b_ok": 24,
+      "dual_ok": 17
+    },
+    "g": {
+      "total": 33,
+      "a_ok": 33,
+      "b_ok": 31,
+      "dual_ok": 33
+    }
+  },
+  "sample_disagreements": [
+    {
+      "id": 4,
+      "case": "n",
+      "is_error": true,
+      "shown": "وزرائه",
+      "gold": "وزراؤه",
+      "a_sug": null,
+      "b_cas": "n",
+      "b_conf": 0.883,
+      "sent": "يشهد وزرائه على أهمية التعاون المشترك."
+    },
+    {
+      "id": 8,
+      "case": "n",
+      "is_error": true,
+      "shown": "بنائه",
+      "gold": "بناؤه",
+      "a_sug": null,
+      "b_cas": "u",
+      "b_conf": 0.9264,
+      "sent": "يشهد بنائه على أهمية التعاون المشترك."
+    },
+    {
+      "id": 12,
+      "case": "n",
+      "is_error": true,
+      "shown": "رؤسائكم",
+      "gold": "رؤساؤكم",
+      "a_sug": "رؤساءكم",
+      "b_cas": "u",
+      "b_conf": 0.7787,
+      "sent": "يشهد رؤسائكم على أهمية التعاون المشترك."
+    },
+    {
+      "id": 16,
+      "case": "n",
+      "is_error": true,
+      "shown": "علمائنا",
+      "gold": "علماؤنا",
+      "a_sug": "علماءنا",
+      "b_cas": "a",
+      "b_conf": 0.9225,
+      "sent": "يشهد علمائنا على أهمية التعاون المشترك."
+    },
+    {
+      "id": 18,
+      "case": "n",
+      "is_error": true,
+      "shown": "بناءه",
+      "gold": "بناؤه",
+      "a_sug": "بنائه",
+      "b_cas": "n",
+      "b_conf": 0.9845,
+      "sent": "نجح بناءه في تحقيق الهدف المنشود."
+    },
+    {
+      "id": 20,
+      "case": "n",
+      "is_error": true,
+      "shown": "أطبائنا",
+      "gold": "أطباؤنا",
+      "a_sug": null,
+      "b_cas": "a",
+      "b_conf": 0.9939,
+      "sent": "يشهد أطبائنا على أهمية التعاون المشترك."
+    },
+    {
+      "id": 24,
+      "case": "n",
+      "is_error": true,
+      "shown": "وزرائه",
+      "gold": "وزراؤه",
+      "a_sug": null,
+      "b_cas": "n",
+      "b_conf": 0.883,
+      "sent": "يشهد وزرائه على أهمية التعاون المشترك."
+    },
+    {
+      "id": 28,
+      "case": "n",
+      "is_error": true,
+      "shown": "بنائه",
+      "gold": "بناؤه",
+      "a_sug": null,
+      "b_cas": "u",
+      "b_conf": 0.9264,
+      "sent": "يشهد بنائه على أهمية التعاون المشترك."
+    },
+    {
+      "id": 32,
+      "case": "n",
+      "is_error": true,
+      "shown": "رؤسائكم",
+      "gold": "رؤساؤكم",
+      "a_sug": "رؤساءكم",
+      "b_cas": "u",
+      "b_conf": 0.7787,
+      "sent": "يشهد رؤسائكم على أهمية التعاون المشترك."
+    },
+    {
+      "id": 35,
+      "case": "a",
+      "is_error": false,
+      "shown": "بناءه",
+      "gold": "بناءه",
+      "a_sug": "بنائه",
+      "b_cas": "a",
+      "b_conf": 0.9988,
+      "sent": "شكرت الإدارة بناءه على جهودهم الكبيرة."
+    },
+    {
+      "id": 36,
+      "case": "a",
+      "is_error": true,
+      "shown": "وزراؤه",
+      "gold": "وزراءه",
+      "a_sug": "وزرائه",
+      "b_cas": "na",
+      "b_conf": 0.9998,
+      "sent": "رأى المدير وزراؤه داخل القاعة الرئيسية."
+    },
+    {
+      "id": 38,
+      "case": "a",
+      "is_error": true,
+      "shown": "علمائنا",
+      "gold": "علماءنا",
+      "a_sug": null,
+      "b_cas": "a",
+      "b_conf": 0.9977,
+      "sent": "أكرمت الجامعة علمائنا في الحفل الختامي."
+    },
+    {
+      "id": 39,
+      "case": "a",
+      "is_error": false,
+      "shown": "رؤساءكم",
+      "gold": "رؤساءكم",
+      "a_sug": null,
+      "b_cas": "a",
+      "b_conf": 0.9942,
+      "sent": "شكرت الإدارة رؤساءكم على جهودهم الكبيرة."
+    },
+    {
+      "id": 40,
+      "case": "a",
+      "is_error": true,
+      "shown": "بناؤه",
+      "gold": "بناءه",
+      "a_sug": "بنائه",
+      "b_cas": "na",
+      "b_conf": 0.7117,
+      "sent": "رأى المدير بناؤه داخل القاعة الرئيسية."
+    },
+    {
+      "id": 42,
+      "case": "a",
+      "is_error": true,
+      "shown": "أطبائنا",
+      "gold": "أطباءنا",
+      "a_sug": null,
+      "b_cas": "a",
+      "b_conf": 0.9832,
+      "sent": "أكرمت الجامعة أطبائنا في الحفل الختامي."
+    }
+  ]
+}

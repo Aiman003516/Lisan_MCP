@@ -402,4 +402,23 @@ mod tests {
         assert_eq!(span.start_utf16, 3);
         assert_eq!(span.end_utf16, 6);
     }
+
+    #[test]
+    fn adversarial_bidi_kashida_stacked_diacritics_and_large_input() {
+        // Hidden BiDi + zero-width marks + stacked harakat + kashida must never panic or corrupt offsets.
+        let tricky = "\u{FEFF}\u{202B}ذهب\u{200E} \u{200F}إلى\u{200B} الــمــدرســه\u{200D} \u{064E}\u{064F}\u{0650}\u{0651} \u{2066}`الى`\u{2069} و https://example.com/الى";
+        let ranges = find_protected_ranges(tricky, true, true);
+        let idx = OffsetIndex::new(tricky);
+        let code_start = tricky.find("`الى`").unwrap();
+        assert!(is_protected(&ranges, code_start + 1, code_start + 1 + "الى".len()));
+        assert!(!is_protected(&ranges, tricky.find("الــمــدرســه").unwrap(), tricky.find("الــمــدرســه").unwrap() + "الــمــدرســه".len()));
+        assert_eq!(idx.char_count(), tricky.chars().count());
+
+        // Huge 60KB+ paragraph with mixed quotes and code must finish quickly with zero panics.
+        let chunk = "قال الكاتب: «هذا نص عربي سليم» مع `code_span` ورابط https://example.org/test.\n";
+        let huge = chunk.repeat(600);
+        assert!(huge.len() > 60_000);
+        let big_ranges = find_protected_ranges(&huge, true, true);
+        assert!(big_ranges.len() >= 1800);
+    }
 }

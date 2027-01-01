@@ -1,0 +1,1778 @@
+{
+  "dataset": "Nahw-MCQ.csv",
+  "license_spdx": "Apache-2.0",
+  "total_questions": 5000,
+  "unique_lessons": 78,
+  "elapsed_seconds": 23.14,
+  "fill_in_blank": {
+    "count": 1421,
+    "clean_gold": 1394,
+    "clean_gold_rate": 0.981,
+    "false_alarm_gold": 27,
+    "false_alarm_gold_rate": 0.019,
+    "flagged_any_distractor_clean_gold": 64,
+    "flagged_any_rate": 0.045,
+    "strict_eliminated_all3": 1,
+    "strict_all3_rate": 0.0007,
+    "gold_fp_by_rule": [
+      [
+        "OOV.UNKNOWN_WORD",
+        15
+      ],
+      [
+        "PC.SPACE_BEFORE_PUNCT",
+        9
+      ],
+      [
+        "SP.WAW.DETACHED",
+        3
+      ],
+      [
+        "OH.HAMZA.WASL.FORM8_10",
+        1
+      ]
+    ],
+    "distractor_tp_by_rule": [
+      [
+        "OOV.UNKNOWN_WORD",
+        70
+      ],
+      [
+        "PC.SPACE_BEFORE_PUNCT",
+        20
+      ],
+      [
+        "SP.WAW.DETACHED",
+        16
+      ],
+      [
+        "OH.HAMZA.WASL.TEN_NOUNS",
+        7
+      ],
+      [
+        "GR.FIVE_NOUNS.CASE",
+        6
+      ],
+      [
+        "GR.NUM.3_10_GENITIVE",
+        5
+      ],
+      [
+        "OH.HAMZA.WASL.FORM8_10",
+        3
+      ],
+      [
+        "GR.INNA.PLURAL_CASE",
+        2
+      ],
+      [
+        "OH.HAMZA.QAT.MASDAR_FORM4",
+        2
+      ],
+      [
+        "GR.NUM.HUNDRED_THOUSAND_GENITIVE",
+        2
+      ],
+      [
+        "GR.JUSSIVE.DEFECTIVE",
+        2
+      ],
+      [
+        "GR.JUSSIVE.AFAL_KHAMSA",
+        2
+      ],
+      [
+        "GR.NUM.TAMYIZ_11_99",
+        2
+      ],
+      [
+        "OH.HAMZA.WASL.TRILITERAL_IMP",
+        1
+      ],
+      [
+        "OW.ALIF_FARIQA.FIRST_PERSON",
+        1
+      ]
+    ]
+  },
+  "conceptual_questions": {
+    "count": 3579,
+    "morph_lexicon_grounded": 2265,
+    "grounded_rate": 0.6329
+  },
+  "weakest_10_blank_topics": [
+    {
+      "lesson": "جزم الفعل المضارع للمرحلة الثانوية",
+      "total": 81,
+      "blank_total": 17,
+      "blank_clean_gold": 17,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 64,
+      "concept_grounded": 40,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الاستثناء",
+      "total": 47,
+      "blank_total": 14,
+      "blank_clean_gold": 14,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 33,
+      "concept_grounded": 19,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "إعراب المثنى والجموع بأنواعها",
+      "total": 41,
+      "blank_total": 12,
+      "blank_clean_gold": 12,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 29,
+      "concept_grounded": 20,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "علامات إعراب الفاعل والمبتدأ والخبر",
+      "total": 28,
+      "blank_total": 12,
+      "blank_clean_gold": 12,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 16,
+      "concept_grounded": 6,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "توكيد الأفعال",
+      "total": 54,
+      "blank_total": 12,
+      "blank_clean_gold": 12,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 42,
+      "concept_grounded": 20,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "إعمال اسم الفاعل",
+      "total": 57,
+      "blank_total": 11,
+      "blank_clean_gold": 11,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 46,
+      "concept_grounded": 30,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "نصب الفعل المضارع للمرحلة الثانوية",
+      "total": 41,
+      "blank_total": 10,
+      "blank_clean_gold": 10,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 31,
+      "concept_grounded": 20,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "غير مصنف",
+      "total": 2765,
+      "blank_total": 1028,
+      "blank_clean_gold": 1008,
+      "blank_flagged_any": 48,
+      "blank_strict_all3": 1,
+      "blank_false_alarm_gold": 20,
+      "concept_total": 1737,
+      "concept_grounded": 1207,
+      "blank_clean_gold_rate": 0.9805,
+      "blank_flagged_any_rate": 0.0467,
+      "blank_gold_fp_rate": 0.0195
+    },
+    {
+      "lesson": "المصادر",
+      "total": 107,
+      "blank_total": 16,
+      "blank_clean_gold": 16,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 91,
+      "concept_grounded": 52,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0625,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "التمييز",
+      "total": 28,
+      "blank_total": 14,
+      "blank_clean_gold": 14,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 14,
+      "concept_grounded": 10,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0714,
+      "blank_gold_fp_rate": 0.0
+    }
+  ],
+  "highest_gold_fp_10_topics": [
+    {
+      "lesson": "همزة القطع، وألف الوصل",
+      "total": 26,
+      "blank_total": 10,
+      "blank_clean_gold": 8,
+      "blank_flagged_any": 4,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 2,
+      "concept_total": 16,
+      "concept_grounded": 4,
+      "blank_clean_gold_rate": 0.8,
+      "blank_flagged_any_rate": 0.4,
+      "blank_gold_fp_rate": 0.2
+    },
+    {
+      "lesson": "غير مصنف",
+      "total": 2765,
+      "blank_total": 1028,
+      "blank_clean_gold": 1008,
+      "blank_flagged_any": 48,
+      "blank_strict_all3": 1,
+      "blank_false_alarm_gold": 20,
+      "concept_total": 1737,
+      "concept_grounded": 1207,
+      "blank_clean_gold_rate": 0.9805,
+      "blank_flagged_any_rate": 0.0467,
+      "blank_gold_fp_rate": 0.0195
+    }
+  ],
+  "strongest_10_blank_topics": [
+    {
+      "lesson": "همزة القطع، وألف الوصل",
+      "total": 26,
+      "blank_total": 10,
+      "blank_clean_gold": 8,
+      "blank_flagged_any": 4,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 2,
+      "concept_total": 16,
+      "concept_grounded": 4,
+      "blank_clean_gold_rate": 0.8,
+      "blank_flagged_any_rate": 0.4,
+      "blank_gold_fp_rate": 0.2
+    },
+    {
+      "lesson": "إن وأخواتها",
+      "total": 34,
+      "blank_total": 11,
+      "blank_clean_gold": 11,
+      "blank_flagged_any": 2,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 23,
+      "concept_grounded": 16,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.1818,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "البدل",
+      "total": 53,
+      "blank_total": 12,
+      "blank_clean_gold": 12,
+      "blank_flagged_any": 2,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 41,
+      "concept_grounded": 26,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.1667,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الأسماء الخمسة",
+      "total": 25,
+      "blank_total": 11,
+      "blank_clean_gold": 11,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 14,
+      "concept_grounded": 5,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0909,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "التمييز",
+      "total": 28,
+      "blank_total": 14,
+      "blank_clean_gold": 14,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 14,
+      "concept_grounded": 10,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0714,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "المصادر",
+      "total": 107,
+      "blank_total": 16,
+      "blank_clean_gold": 16,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 91,
+      "concept_grounded": 52,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0625,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "غير مصنف",
+      "total": 2765,
+      "blank_total": 1028,
+      "blank_clean_gold": 1008,
+      "blank_flagged_any": 48,
+      "blank_strict_all3": 1,
+      "blank_false_alarm_gold": 20,
+      "concept_total": 1737,
+      "concept_grounded": 1207,
+      "blank_clean_gold_rate": 0.9805,
+      "blank_flagged_any_rate": 0.0467,
+      "blank_gold_fp_rate": 0.0195
+    },
+    {
+      "lesson": "إعراب المثنى والجموع بأنواعها",
+      "total": 41,
+      "blank_total": 12,
+      "blank_clean_gold": 12,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 29,
+      "concept_grounded": 20,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "علامات إعراب الفاعل والمبتدأ والخبر",
+      "total": 28,
+      "blank_total": 12,
+      "blank_clean_gold": 12,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 16,
+      "concept_grounded": 6,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الاستثناء",
+      "total": 47,
+      "blank_total": 14,
+      "blank_clean_gold": 14,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 33,
+      "concept_grounded": 19,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    }
+  ],
+  "gold_fp_samples": [
+    {
+      "id": "6197",
+      "lesson": "أسماء الإشارة والضمائر المنفصلة",
+      "q": "الضمير (أنا) يُستخدَم لـ.......",
+      "gold": "المفرد المتكلِّم",
+      "flagged": [
+        [
+          "OOV.UNKNOWN_WORD",
+          "لـالمفرد",
+          "لال مفرد"
+        ]
+      ]
+    },
+    {
+      "id": "6209",
+      "lesson": "أسماء الإشارة والضمائر المنفصلة",
+      "q": "ضمير الغائب (هم) يُستخدَم لـ.......",
+      "gold": "الجمع المذكَّر",
+      "flagged": [
+        [
+          "OOV.UNKNOWN_WORD",
+          "لـالجمع",
+          "لال جمع"
+        ]
+      ]
+    },
+    {
+      "id": "6437",
+      "lesson": "همزة القطع، وألف الوصل",
+      "q": "و ...... الله لأنصرن الحق. التكملة المناسبة:",
+      "gold": "ايم (بألف الوصل)",
+      "flagged": [
+        [
+          "SP.WAW.DETACHED",
+          "و ايم",
+          "وايم"
+        ]
+      ]
+    },
+    {
+      "id": "6458",
+      "lesson": "همزة القطع، وألف الوصل",
+      "q": "...... تلميذة متفوقة – ...... المؤمن على الله لا يخيب.",
+      "gold": "إعتماد - اعتماد",
+      "flagged": [
+        [
+          "OH.HAMZA.WASL.FORM8_10",
+          "إعتماد",
+          "اعتماد"
+        ]
+      ]
+    },
+    {
+      "id": "6503",
+      "lesson": "التوكيد",
+      "q": "إن الضعيف والجاهل... لا يبني أمة قوية.",
+      "gold": "كلاهما",
+      "flagged": [
+        [
+          "OOV.UNKNOWN_WORD",
+          "والجاهلكلاهما",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "6706",
+      "lesson": "الميزان الصرفي",
+      "q": "كلمة (إنجاز) على وزن .......",
+      "gold": "إفعال",
+      "flagged": [
+        [
+          "OOV.UNKNOWN_WORD",
+          "إفعال",
+          "افعال"
+        ]
+      ]
+    },
+    {
+      "id": "8189",
+      "lesson": "غير مصنف",
+      "q": "الإسلام داعٍ إلى السلام. كلمة (داعٍ) على وزن .......",
+      "gold": "فاعٍ",
+      "flagged": [
+        [
+          "OOV.UNKNOWN_WORD",
+          "فاعٍ",
+          "فأع"
+        ]
+      ]
+    },
+    {
+      "id": "8351",
+      "lesson": "غير مصنف",
+      "q": "أفعال الشروع .......",
+      "gold": "يمتنع اقتران خبرها بـ (أن) .",
+      "flagged": [
+        [
+          "PC.SPACE_BEFORE_PUNCT",
+          " .",
+          "."
+        ]
+      ]
+    },
+    {
+      "id": "8352",
+      "lesson": "غير مصنف",
+      "q": "لن ....... المجتمعات إلا بالعمل.",
+      "gold": "تتقدَّمَ (بفتح الميم) .",
+      "flagged": [
+        [
+          "PC.SPACE_BEFORE_PUNCT",
+          " .",
+          "."
+        ]
+      ]
+    },
+    {
+      "id": "8715",
+      "lesson": "غير مصنف",
+      "q": "الفعل الماضي (استحقَّ) على وزن .......",
+      "gold": "استفعل",
+      "flagged": [
+        [
+          "OOV.UNKNOWN_WORD",
+          "استفعل",
+          "است فعل"
+        ]
+      ]
+    },
+    {
+      "id": "8846",
+      "lesson": "غير مصنف",
+      "q": "عند بناء الفعل الماضي للمجهول نضمُّ الحرف الأول، و ....... ما قبل الآخر.",
+      "gold": "نكسر",
+      "flagged": [
+        [
+          "SP.WAW.DETACHED",
+          "و نكسر",
+          "ونكسر"
+        ]
+      ]
+    },
+    {
+      "id": "9090",
+      "lesson": "غير مصنف",
+      "q": "كلمة (مهندسون) وزنها .......",
+      "gold": "مفعللون",
+      "flagged": [
+        [
+          "OOV.UNKNOWN_WORD",
+          "مفعللون",
+          "مفعل لون"
+        ]
+      ]
+    },
+    {
+      "id": "9132",
+      "lesson": "غير مصنف",
+      "q": "كلمة (إنجاز) على وزن .......",
+      "gold": "إفعال",
+      "flagged": [
+        [
+          "OOV.UNKNOWN_WORD",
+          "إفعال",
+          "افعال"
+        ]
+      ]
+    },
+    {
+      "id": "9155",
+      "lesson": "غير مصنف",
+      "q": "أنفقتُ مائة .......",
+      "gold": "جنيهٍ (بكسر الهاء) .",
+      "flagged": [
+        [
+          "PC.SPACE_BEFORE_PUNCT",
+          " .",
+          "."
+        ]
+      ]
+    },
+    {
+      "id": "9195",
+      "lesson": "غير مصنف",
+      "q": "يجب أن نقيم .......",
+      "gold": "المشروعاتِ (بكسر التاء) .",
+      "flagged": [
+        [
+          "PC.SPACE_BEFORE_PUNCT",
+          " .",
+          "."
+        ]
+      ]
+    },
+    {
+      "id": "9277",
+      "lesson": "غير مصنف",
+      "q": "الفعل المضارع (يتدحرج) على وزن .......",
+      "gold": "يتفعلل",
+      "flagged": [
+        [
+          "OOV.UNKNOWN_WORD",
+          "يتفعلل",
+          "يتف علل"
+        ]
+      ]
+    },
+    {
+      "id": "9350",
+      "lesson": "غير مصنف",
+      "q": "عاد الجنود ....... جنديَّين.",
+      "gold": "(إلا) ، أو (سوى) ، أو (ما عدا)",
+      "flagged": [
+        [
+          "PC.SPACE_BEFORE_PUNCT",
+          " ،",
+          "،"
+        ],
+        [
+          "PC.SPACE_BEFORE_PUNCT",
+          " ،",
+          "،"
+        ]
+      ]
+    },
+    {
+      "id": "9537",
+      "lesson": "غير مصنف",
+      "q": "يجب أن تكون الأسماء الخمسة مضافةً إلى....... ، أو اسم ظاهر.",
+      "gold": "ضمير",
+      "flagged": [
+        [
+          "OOV.UNKNOWN_WORD",
+          "إلىضمير",
+          "إلى ضمير"
+        ]
+      ]
+    },
+    {
+      "id": "9621",
+      "lesson": "غير مصنف",
+      "q": "المجتهد أكثر من المقصر .......",
+      "gold": "مذاكرةً (بفتح التاء المربوطة) .",
+      "flagged": [
+        [
+          "PC.SPACE_BEFORE_PUNCT",
+          " .",
+          "."
+        ]
+      ]
+    },
+    {
+      "id": "9667",
+      "lesson": "غير مصنف",
+      "q": "صيغة المبالغة من الفعل الماضي (قال) هي .......",
+      "gold": "مقوال",
+      "flagged": [
+        [
+          "OOV.UNKNOWN_WORD",
+          "مقوال",
+          "مقاول"
+        ]
+      ]
+    }
+  ],
+  "all_lessons": [
+    {
+      "lesson": "غير مصنف",
+      "total": 2765,
+      "blank_total": 1028,
+      "blank_clean_gold": 1008,
+      "blank_flagged_any": 48,
+      "blank_strict_all3": 1,
+      "blank_false_alarm_gold": 20,
+      "concept_total": 1737,
+      "concept_grounded": 1207,
+      "blank_clean_gold_rate": 0.9805,
+      "blank_flagged_any_rate": 0.0467,
+      "blank_gold_fp_rate": 0.0195
+    },
+    {
+      "lesson": "المصادر",
+      "total": 107,
+      "blank_total": 16,
+      "blank_clean_gold": 16,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 91,
+      "concept_grounded": 52,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0625,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "جزم الفعل المضارع للمرحلة الثانوية",
+      "total": 81,
+      "blank_total": 17,
+      "blank_clean_gold": 17,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 64,
+      "concept_grounded": 40,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الممنوع من الصرف",
+      "total": 73,
+      "blank_total": 8,
+      "blank_clean_gold": 8,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 65,
+      "concept_grounded": 41,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "لا النافية للجنس",
+      "total": 63,
+      "blank_total": 8,
+      "blank_clean_gold": 8,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 55,
+      "concept_grounded": 36,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "إعمال اسم الفاعل",
+      "total": 57,
+      "blank_total": 11,
+      "blank_clean_gold": 11,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 46,
+      "concept_grounded": 30,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الجمل التي لها (وليس لها) محل من الإعراب",
+      "total": 57,
+      "blank_total": 9,
+      "blank_clean_gold": 9,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 48,
+      "concept_grounded": 18,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "اسم التفضيل",
+      "total": 56,
+      "blank_total": 4,
+      "blank_clean_gold": 4,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 52,
+      "concept_grounded": 15,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "المعرب والمبني من الأفعال",
+      "total": 55,
+      "blank_total": 6,
+      "blank_clean_gold": 6,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 49,
+      "concept_grounded": 30,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.1667,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "أسلوب التعجب",
+      "total": 55,
+      "blank_total": 2,
+      "blank_clean_gold": 2,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 53,
+      "concept_grounded": 27,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الكشف في المعجم",
+      "total": 54,
+      "blank_total": 2,
+      "blank_clean_gold": 2,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 52,
+      "concept_grounded": 35,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "توكيد الأفعال",
+      "total": 54,
+      "blank_total": 12,
+      "blank_clean_gold": 12,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 42,
+      "concept_grounded": 20,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "البدل",
+      "total": 53,
+      "blank_total": 12,
+      "blank_clean_gold": 12,
+      "blank_flagged_any": 2,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 41,
+      "concept_grounded": 26,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.1667,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الاستثناء",
+      "total": 47,
+      "blank_total": 14,
+      "blank_clean_gold": 14,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 33,
+      "concept_grounded": 19,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "المنادى",
+      "total": 46,
+      "blank_total": 6,
+      "blank_clean_gold": 6,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 40,
+      "concept_grounded": 17,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.1667,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "كاد وأخواتها",
+      "total": 42,
+      "blank_total": 6,
+      "blank_clean_gold": 6,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 36,
+      "concept_grounded": 20,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "إعراب المثنى والجموع بأنواعها",
+      "total": 41,
+      "blank_total": 12,
+      "blank_clean_gold": 12,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 29,
+      "concept_grounded": 20,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "نصب الفعل المضارع للمرحلة الثانوية",
+      "total": 41,
+      "blank_total": 10,
+      "blank_clean_gold": 10,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 31,
+      "concept_grounded": 20,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "أنواع الخبر",
+      "total": 40,
+      "blank_total": 9,
+      "blank_clean_gold": 9,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 31,
+      "concept_grounded": 20,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الفعل التام، والفعل الناقص",
+      "total": 38,
+      "blank_total": 3,
+      "blank_clean_gold": 3,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 35,
+      "concept_grounded": 24,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "المصدر الميمي والمصدر الصناعي",
+      "total": 35,
+      "blank_total": 7,
+      "blank_clean_gold": 7,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 28,
+      "concept_grounded": 21,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "إسناد الأفعال إلى الضمائر",
+      "total": 35,
+      "blank_total": 2,
+      "blank_clean_gold": 2,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 33,
+      "concept_grounded": 14,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.5,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "إن وأخواتها",
+      "total": 34,
+      "blank_total": 11,
+      "blank_clean_gold": 11,
+      "blank_flagged_any": 2,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 23,
+      "concept_grounded": 16,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.1818,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "التوكيد",
+      "total": 31,
+      "blank_total": 5,
+      "blank_clean_gold": 4,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 1,
+      "concept_total": 26,
+      "concept_grounded": 14,
+      "blank_clean_gold_rate": 0.8,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.2
+    },
+    {
+      "lesson": "تثنية المنقوص وجمعه",
+      "total": 31,
+      "blank_total": 8,
+      "blank_clean_gold": 8,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 23,
+      "concept_grounded": 9,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "أحوال المبتدأ والخبر",
+      "total": 31,
+      "blank_total": 2,
+      "blank_clean_gold": 2,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 29,
+      "concept_grounded": 12,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "اسم الفاعل",
+      "total": 29,
+      "blank_total": 3,
+      "blank_clean_gold": 3,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 26,
+      "concept_grounded": 17,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.3333,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "علامات إعراب الفاعل والمبتدأ والخبر",
+      "total": 28,
+      "blank_total": 12,
+      "blank_clean_gold": 12,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 16,
+      "concept_grounded": 6,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "كان وأخواتها",
+      "total": 28,
+      "blank_total": 9,
+      "blank_clean_gold": 9,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 19,
+      "concept_grounded": 15,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "التمييز",
+      "total": 28,
+      "blank_total": 14,
+      "blank_clean_gold": 14,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 14,
+      "concept_grounded": 10,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0714,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "اسم المفعول",
+      "total": 28,
+      "blank_total": 0,
+      "blank_clean_gold": 0,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 28,
+      "concept_grounded": 19,
+      "blank_clean_gold_rate": null,
+      "blank_flagged_any_rate": null,
+      "blank_gold_fp_rate": null
+    },
+    {
+      "lesson": "اسما الزمان والمكان",
+      "total": 28,
+      "blank_total": 2,
+      "blank_clean_gold": 2,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 26,
+      "concept_grounded": 17,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "إعمال اسم المفعول",
+      "total": 28,
+      "blank_total": 3,
+      "blank_clean_gold": 3,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 25,
+      "concept_grounded": 13,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "بناء الفعل للمجهول",
+      "total": 27,
+      "blank_total": 3,
+      "blank_clean_gold": 3,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 24,
+      "concept_grounded": 5,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "همزة القطع، وألف الوصل",
+      "total": 26,
+      "blank_total": 10,
+      "blank_clean_gold": 8,
+      "blank_flagged_any": 4,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 2,
+      "concept_total": 16,
+      "concept_grounded": 4,
+      "blank_clean_gold_rate": 0.8,
+      "blank_flagged_any_rate": 0.4,
+      "blank_gold_fp_rate": 0.2
+    },
+    {
+      "lesson": "كم الاستفهامية والخبرية",
+      "total": 26,
+      "blank_total": 5,
+      "blank_clean_gold": 5,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 21,
+      "concept_grounded": 7,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "أسلوبا المدح والذم",
+      "total": 26,
+      "blank_total": 4,
+      "blank_clean_gold": 4,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 22,
+      "concept_grounded": 11,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الأسماء الخمسة",
+      "total": 25,
+      "blank_total": 11,
+      "blank_clean_gold": 11,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 14,
+      "concept_grounded": 5,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0909,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "إعمال صيغ المبالغة",
+      "total": 25,
+      "blank_total": 5,
+      "blank_clean_gold": 5,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 20,
+      "concept_grounded": 10,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "تثنية الممدود وجمعه",
+      "total": 25,
+      "blank_total": 1,
+      "blank_clean_gold": 1,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 24,
+      "concept_grounded": 17,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "اسم الآلة",
+      "total": 24,
+      "blank_total": 1,
+      "blank_clean_gold": 1,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 23,
+      "concept_grounded": 13,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الأفعال الخمسة",
+      "total": 23,
+      "blank_total": 7,
+      "blank_clean_gold": 7,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 16,
+      "concept_grounded": 7,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الضمائر المنفصلة والمتصلة",
+      "total": 23,
+      "blank_total": 3,
+      "blank_clean_gold": 3,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 20,
+      "concept_grounded": 7,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الحال المفردة، والحال غير المفردة",
+      "total": 23,
+      "blank_total": 1,
+      "blank_clean_gold": 1,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 22,
+      "concept_grounded": 14,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "النعت المفرد، وغير المفرد",
+      "total": 23,
+      "blank_total": 7,
+      "blank_clean_gold": 7,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 16,
+      "concept_grounded": 11,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "أسلوب الاختصاص",
+      "total": 23,
+      "blank_total": 7,
+      "blank_clean_gold": 7,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 16,
+      "concept_grounded": 13,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "أسلوب الشرط",
+      "total": 22,
+      "blank_total": 4,
+      "blank_clean_gold": 4,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 18,
+      "concept_grounded": 10,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الأدوات",
+      "total": 22,
+      "blank_total": 1,
+      "blank_clean_gold": 1,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 21,
+      "concept_grounded": 19,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "أسماء الإشارة والضمائر المنفصلة",
+      "total": 21,
+      "blank_total": 5,
+      "blank_clean_gold": 3,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 2,
+      "concept_total": 16,
+      "concept_grounded": 12,
+      "blank_clean_gold_rate": 0.6,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.4
+    },
+    {
+      "lesson": "المفعول لأجله",
+      "total": 20,
+      "blank_total": 3,
+      "blank_clean_gold": 3,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 17,
+      "concept_grounded": 8,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "المعرب والمبني من الأسماء",
+      "total": 20,
+      "blank_total": 2,
+      "blank_clean_gold": 2,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 18,
+      "concept_grounded": 11,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "صيغ المبالغة",
+      "total": 20,
+      "blank_total": 4,
+      "blank_clean_gold": 4,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 16,
+      "concept_grounded": 6,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الصحيح والمعتل من الأفعال",
+      "total": 19,
+      "blank_total": 4,
+      "blank_clean_gold": 4,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 15,
+      "concept_grounded": 5,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الملحق بجمع المذكر السالم",
+      "total": 19,
+      "blank_total": 9,
+      "blank_clean_gold": 9,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 10,
+      "concept_grounded": 6,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "أدوات النفي وأدوات الاستفهام",
+      "total": 18,
+      "blank_total": 5,
+      "blank_clean_gold": 5,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 13,
+      "concept_grounded": 11,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الميزان الصرفي",
+      "total": 18,
+      "blank_total": 3,
+      "blank_clean_gold": 2,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 1,
+      "concept_total": 15,
+      "concept_grounded": 9,
+      "blank_clean_gold_rate": 0.6667,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.3333
+    },
+    {
+      "lesson": "أسماء الأفعال",
+      "total": 18,
+      "blank_total": 1,
+      "blank_clean_gold": 1,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 17,
+      "concept_grounded": 11,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "المفعول معه وحروف الجر الزائدة",
+      "total": 18,
+      "blank_total": 0,
+      "blank_clean_gold": 0,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 18,
+      "concept_grounded": 15,
+      "blank_clean_gold_rate": null,
+      "blank_flagged_any_rate": null,
+      "blank_gold_fp_rate": null
+    },
+    {
+      "lesson": "الملحق بجمع المؤنث السالم",
+      "total": 17,
+      "blank_total": 4,
+      "blank_clean_gold": 4,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 13,
+      "concept_grounded": 12,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "علامات إعراب المضاف إليه",
+      "total": 16,
+      "blank_total": 6,
+      "blank_clean_gold": 6,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 10,
+      "concept_grounded": 6,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "المجرد والمزيد",
+      "total": 16,
+      "blank_total": 1,
+      "blank_clean_gold": 1,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 15,
+      "concept_grounded": 11,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "المفعول المطلق",
+      "total": 15,
+      "blank_total": 3,
+      "blank_clean_gold": 3,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 12,
+      "concept_grounded": 5,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "علامات إعراب المفعول به",
+      "total": 15,
+      "blank_total": 7,
+      "blank_clean_gold": 7,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 8,
+      "concept_grounded": 4,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "اسم المرة واسم الهيئة",
+      "total": 15,
+      "blank_total": 4,
+      "blank_clean_gold": 4,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 11,
+      "concept_grounded": 11,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "أسلوبا الإغراء والتحذير",
+      "total": 15,
+      "blank_total": 1,
+      "blank_clean_gold": 1,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 14,
+      "concept_grounded": 6,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "أنواع ما",
+      "total": 15,
+      "blank_total": 0,
+      "blank_clean_gold": 0,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 15,
+      "concept_grounded": 9,
+      "blank_clean_gold_rate": null,
+      "blank_flagged_any_rate": null,
+      "blank_gold_fp_rate": null
+    },
+    {
+      "lesson": "تثنية المقصور وجمعه",
+      "total": 14,
+      "blank_total": 2,
+      "blank_clean_gold": 2,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 12,
+      "concept_grounded": 6,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "العطف",
+      "total": 13,
+      "blank_total": 5,
+      "blank_clean_gold": 5,
+      "blank_flagged_any": 1,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 8,
+      "concept_grounded": 6,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.2,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "النائب عن المفعول المطلق",
+      "total": 13,
+      "blank_total": 2,
+      "blank_clean_gold": 2,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 11,
+      "concept_grounded": 7,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الملحق بالمثنى",
+      "total": 11,
+      "blank_total": 3,
+      "blank_clean_gold": 3,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 8,
+      "concept_grounded": 7,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "الظرف",
+      "total": 10,
+      "blank_total": 2,
+      "blank_clean_gold": 2,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 8,
+      "concept_grounded": 8,
+      "blank_clean_gold_rate": 1.0,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.0
+    },
+    {
+      "lesson": "التوابع",
+      "total": 10,
+      "blank_total": 2,
+      "blank_clean_gold": 1,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 1,
+      "concept_total": 8,
+      "concept_grounded": 7,
+      "blank_clean_gold_rate": 0.5,
+      "blank_flagged_any_rate": 0.0,
+      "blank_gold_fp_rate": 0.5
+    },
+    {
+      "lesson": "النواسخ",
+      "total": 10,
+      "blank_total": 0,
+      "blank_clean_gold": 0,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 10,
+      "concept_grounded": 7,
+      "blank_clean_gold_rate": null,
+      "blank_flagged_any_rate": null,
+      "blank_gold_fp_rate": null
+    },
+    {
+      "lesson": "أنواع من",
+      "total": 7,
+      "blank_total": 0,
+      "blank_clean_gold": 0,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 7,
+      "concept_grounded": 1,
+      "blank_clean_gold_rate": null,
+      "blank_flagged_any_rate": null,
+      "blank_gold_fp_rate": null
+    },
+    {
+      "lesson": "الإعراب والبناء",
+      "total": 7,
+      "blank_total": 0,
+      "blank_clean_gold": 0,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 7,
+      "concept_grounded": 1,
+      "blank_clean_gold_rate": null,
+      "blank_flagged_any_rate": null,
+      "blank_gold_fp_rate": null
+    },
+    {
+      "lesson": "المشتقَّات",
+      "total": 6,
+      "blank_total": 0,
+      "blank_clean_gold": 0,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 6,
+      "concept_grounded": 4,
+      "blank_clean_gold_rate": null,
+      "blank_flagged_any_rate": null,
+      "blank_gold_fp_rate": null
+    },
+    {
+      "lesson": "المرفوعات",
+      "total": 1,
+      "blank_total": 0,
+      "blank_clean_gold": 0,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 1,
+      "concept_grounded": 0,
+      "blank_clean_gold_rate": null,
+      "blank_flagged_any_rate": null,
+      "blank_gold_fp_rate": null
+    },
+    {
+      "lesson": "المنصوبات",
+      "total": 1,
+      "blank_total": 0,
+      "blank_clean_gold": 0,
+      "blank_flagged_any": 0,
+      "blank_strict_all3": 0,
+      "blank_false_alarm_gold": 0,
+      "concept_total": 1,
+      "concept_grounded": 0,
+      "blank_clean_gold_rate": null,
+      "blank_flagged_any_rate": null,
+      "blank_gold_fp_rate": null
+    }
+  ]
+}

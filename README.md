@@ -1,9 +1,23 @@
 # Lisan_MCP
 
+[![CI](https://github.com/Aiman003516/Lisan_MCP/actions/workflows/ci.yml/badge.svg)](https://github.com/Aiman003516/Lisan_MCP/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-14%20tests%20%7C%200%20clippy%20warnings-orange.svg)](.github/workflows/ci.yml)
+[![Adversarial](https://img.shields.io/badge/Adversarial%20Suite-11%2F11%20PASSED-brightgreen.svg)](eval/test_adversarial.py)
+
 An offline, deterministic, license-firewalled **Arabic Verification MCP Server** (Rust `rmcp` + bundled `SQLite/FTS5` + `ALMOR` morphology + Dual-Brain `Brain A/B v2` + `Wikidata AR`) and **AI Agent Skill** (`SKILL.md`). Built to prevent LLM hallucinations in Arabic orthography, grammar, morphology, punctuation, and lexicon lookup — and to proofread full-length Arabic books and novels with native **Word Track Changes** export.
 
-> **Current Status (`v0.2.1` — Feature Freeze):** **Layers 0, 2 & 3 complete**, **Layer 1 at ~92%**, **Layer 4 & 5 at ~70%**, **Layer 6 prototype**, **Layer 7 planned**.
-> See [docs/DEMO.md](docs/DEMO.md) for a 10-second before/after walkthrough, [STATUS.md](STATUS.md) for the completed-vs-remaining tracker, [docs/EVAL_PLAN.md](docs/EVAL_PLAN.md) for the 5 queued benchmarks, [ROADMAP.md](ROADMAP.md) for the full 8-layer design, [BENCHMARKS.md](BENCHMARKS.md) for reproducible metrics, [CONTRIBUTING.md](CONTRIBUTING.md) to add rules without Rust, and [DATA_LICENSES.json](DATA_LICENSES.json) for strict SPDX license isolation.
+> **Current Release (`v0.2.2` — Feature Freeze & Verified Evaluation Suite):** **Layers 0, 2 & 3 complete**, **Layer 1 at ~92%**, **Layer 4 & 5 at ~70%**, **Layer 6 prototype benchmarked**, **Layer 7 planned**.
+
+### Documentation & Verification Hub
+
+| What to Inspect | Direct Link |
+| :--- | :--- |
+| **10-Second Before / After Walkthrough** | [docs/DEMO.md](docs/DEMO.md) — synthetic manuscript example + Word Track Changes flow |
+| **Full Reproducible Benchmark Report** | [BENCHMARKS.md](BENCHMARKS.md) — `QALB-14/15`, `ZAEBUC`, `Nahw-MCQ`, `MAQAM`, `SadeedDiac-25`, `115K`-word stress test & `11/11` adversarial tests |
+| **Implementation Status & Roadmap** | [STATUS.md](STATUS.md) · [ROADMAP.md](ROADMAP.md) · [docs/EVAL_PLAN.md](docs/EVAL_PLAN.md) |
+| **Contributor Guide (No Rust Needed)** | [CONTRIBUTING.md](CONTRIBUTING.md) — add deterministic `rules/*.toml` checks in 5 minutes |
+| **Commercial License Firewall** | [DATA_LICENSES.json](DATA_LICENSES.json) — strict SPDX separation (`--no-nc` commercial-safe mode) |
 
 ---
 
@@ -21,17 +35,23 @@ An offline, deterministic, license-firewalled **Arabic Verification MCP Server**
 
 ## Verified External Benchmarks
 
-*(Full audit trail & reproduction commands in [BENCHMARKS.md](BENCHMARKS.md) and `eval/benchmark_results.json`.)*
+*(Full audit trail, honest limitations & reproduction scripts in [BENCHMARKS.md](BENCHMARKS.md), `eval/benchmark_results.json`, and `eval/*_results.json`.)*
 
-| Benchmark | License | Metric | Result |
-| :--- | :---: | :--- | :---: |
+| Benchmark | License | Metric | Verified Result |
+| :--- | :---: | :--- | :--- |
+| **`QALB-2014 test`** (`47,455` w, `eval/eval_gec_m2.py`) | `eval-only` | `L1_strict` Precision / `L1+L2` Precision & `F0.5` | **`99.48%`** (`8 FP`, `0.169/1k`) / **`95.13%`**, **`F0.5 = 0.7090`** |
+| **`QALB-2015 L1 test`** (`45,241` w, `eval/eval_gec_m2.py`) | `eval-only` | `L1_strict` Precision / `L1+L2` Precision & `F0.5` | **`99.32%`** (`10 FP`, `0.221/1k`) / **`95.88%`**, **`F0.5 = 0.7238`** |
+| **`ZAEBUC dev / test`** (`.nopnx.m2`, `9,748` w total) | `CC-BY-NC-4.0` | `L1_strict` Precision / `L1+L2` `F0.5` | **`100.00%` / `99.62%`** / **`0.7801` / `0.7323`** |
 | **`Nahw-Passage.json`** (`511` gold errors, QCRI) | `Apache-2.0` | Detection Precision / `F0.5` | **`86.27%`** (`TP=44, FP=7, R=8.61%, F0.5=0.3077`) |
+| **`Nahw-MCQ.csv`** (`5,000` questions, `78` lessons) | `Apache-2.0` | Clean Gold Answers (`1,421` fill-in Qs) | **`98.10%`** (`1,394 / 1,421`, `23.14 s` total) |
+| **`GR.HAMZA.CASE_PRONOUN`** (`100` balanced unvocalized) | Internal Gold | `Dual-Brain A+B Medium` Precision / Clean TN | **`96.00%`** (`51 / 51` clean controls, `0` FAs) |
 | **`MAQAM` Uthmani** (`5,866` Quranic verses) | `CC-BY-4.0` | Bracketed `﴿...﴾` violations / Unbracketed | **`0`** / `54` (`0.712 / 1k` words) |
 | **`MAQAM` Imla'i** (`5,866` Quranic verses) | `CC-BY-4.0` | Bracketed `﴿...﴾` violations / Unbracketed | **`0`** / `20` (`0.262 / 1k` words) |
 | **`UD_Arabic-PUD`** (`1,500` tokens) | `CC-BY-SA-4.0` | Morph Coverage / POS / Lemma `Recall@any` | **`97.5%`** / **`93.1%`** / **`91.5%`** |
 | **`root-extraction-validation-data`** (`2,064` words) | `CC-BY-4.0` | Top-1 / Oracle Any-Analysis Root Accuracy | **`81.3%`** / **`86.2%`** |
 | **Dual-Brain `A + Medium` Agreement** (`BAREC-TB` test) | `MIT` | `POS` / `Case` / `Mood` / `Aspect` | **`97.98%`** / **`97.52%`** / **`99.50%`** / **`99.62%`** |
-| **Layer 6 Prototype (`tashkeel_nano_1p1m`)** | `Apache-2.0` | Letter Distortion / CPU Speed | **`0%`** / `34.4 ms / paragraph` |
+| **`Misraj/SadeedDiac-25`** (`tashkeel_nano_1p1m`, `4.8 MB`) | `Apache-2.0` | Letter Preservation / `DER` / CPU Speed | **`100.0%`** / **`3.11%`** / `23.29 ms / sent` |
+| **Adversarial & CI Test Suite** (`eval/test_adversarial.py`) | `Apache-2.0` | Adversarial / Rust / Python / Clippy | **`11/11`** / **`14/14`** / **`4/4`** / **`0` warnings** |
 
 ---
 

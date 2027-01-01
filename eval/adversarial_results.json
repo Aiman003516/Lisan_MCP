@@ -1,0 +1,146 @@
+{
+  "passed": 11,
+  "total": 11,
+  "all_ok": true,
+  "checks": [
+    {
+      "case": "kashida_tatweel",
+      "ok": true,
+      "ms": 8.1,
+      "findings": 1,
+      "detail": [
+        [
+          "OT.TAMARBUTA.UNAMBIGUOUS",
+          "الــمــدرســه",
+          "المدرسة"
+        ]
+      ]
+    },
+    {
+      "case": "stacked_corrupt_diacritics",
+      "ok": true,
+      "ms": 2.7,
+      "findings": 0,
+      "detail": []
+    },
+    {
+      "case": "hidden_bidi_zero_width",
+      "ok": true,
+      "ms": 4.3,
+      "findings": 1,
+      "detail": [
+        [
+          "OH.HAMZA.PROPER_NOUN",
+          "'المانيا'",
+          "ألمانيا"
+        ]
+      ]
+    },
+    {
+      "case": "mixed_ar_en_protected_spans",
+      "ok": true,
+      "ms": 3.3,
+      "findings": 1,
+      "detail": [
+        [
+          "OH.HAMZA.QAT.PARTICLE_ILA",
+          "الى",
+          198
+        ]
+      ]
+    },
+    {
+      "case": "unbracketed_quran",
+      "ok": true,
+      "ms": 7.3,
+      "findings": 0,
+      "detail": []
+    },
+    {
+      "case": "huge_60kb_paragraph",
+      "ok": true,
+      "ms": 1360.0,
+      "findings": 0,
+      "detail": "utf8_bytes=72450, fps=0"
+    },
+    {
+      "case": "extreme_empty",
+      "ok": true,
+      "ms": 0.5,
+      "findings": 0,
+      "detail": []
+    },
+    {
+      "case": "extreme_whitespace",
+      "ok": true,
+      "ms": 0.4,
+      "findings": 0,
+      "detail": []
+    },
+    {
+      "case": "extreme_lone_harakat",
+      "ok": true,
+      "ms": 0.5,
+      "findings": 0,
+      "detail": []
+    },
+    {
+      "case": "extreme_emoji_surrogates",
+      "ok": true,
+      "ms": 1.1,
+      "findings": 3,
+      "detail": [
+        [
+          "OH.HAMZA.QAT.PARTICLE_ILA",
+          "الى",
+          {
+            "start_char": 14,
+            "end_char": 17,
+            "start_utf16": 17,
+            "end_utf16": 20,
+            "line": 1,
+            "col": 15
+          }
+        ],
+        [
+          "OT.TAMARBUTA.UNAMBIGUOUS",
+          "المدرسه",
+          {
+            "start_char": 18,
+            "end_char": 25,
+            "start_utf16": 21,
+            "end_utf16": 28,
+            "line": 1,
+            "col": 19
+          }
+        ],
+        [
+          "SP.WAW.DETACHED",
+          "و عاد",
+          {
+            "start_char": 28,
+            "end_char": 33,
+            "start_utf16": 32,
+            "end_utf16": 37,
+            "line": 1,
+            "col": 29
+          }
+        ]
+      ]
+    },
+    {
+      "case": "track_changes_docx_roundtrip",
+      "ok": true,
+      "ms": 0,
+      "findings": 7,
+      "detail": {
+        "tracked": 7,
+        "comments": 0,
+        "crc_ok": true,
+        "has_rev": true,
+        "quran_untouched": true,
+        "gate": "PASSED (ZIP CRC, all XML/RELS, paragraph parity, comment IDs)"
+      }
+    }
+  ]
+}
