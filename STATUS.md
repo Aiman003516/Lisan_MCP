@@ -1,8 +1,8 @@
 # Lisan_MCP — Project Status & Completion Tracker (`STATUS.md`)
 
 > **Single Source of Truth** for what is **completed and verified** vs. what **remains planned** across Layers 0–7.
-> **Current public milestone:** **`v0.2.1` — Feature Freeze (Ready for Open-Source & Portfolio Showcase).**
-> See [ROADMAP.md](ROADMAP.md) for the full architectural blueprint, [BENCHMARKS.md](BENCHMARKS.md) for reproducible numbers, [docs/DEMO.md](docs/DEMO.md) for a quick before/after walkthrough, [docs/EVAL_PLAN.md](docs/EVAL_PLAN.md) for the 5 planned post-freeze evaluations, and [CONTRIBUTING.md](CONTRIBUTING.md) for rule/code PR guidelines.
+> **Current public milestone:** **`v0.4.0` — Modular `L0 → L7` Complete (`153` Rules, `8` MCP Tools, Hybrid Heritage RAG).**
+> See [ARCHITECTURE.md](ARCHITECTURE.md) for the modular diagram, [ROADMAP.md](ROADMAP.md) for the full architectural blueprint, [BENCHMARKS.md](BENCHMARKS.md) for reproducible numbers, [docs/DEMO.md](docs/DEMO.md) for a quick before/after walkthrough, [docs/EVAL_PLAN.md](docs/EVAL_PLAN.md) for the 5 planned post-freeze evaluations, and [CONTRIBUTING.md](CONTRIBUTING.md) for rule/code PR guidelines.
 
 ---
 
@@ -11,13 +11,13 @@
 | Layer | Title | Status | Progress | Completed | Remaining to Reach 100% |
 | :---: | :--- | :---: | :---: | :--- | :--- |
 | **0** | Foundation, Unicode Normalizer & Protected Spans | ✅ Done | **100%** | `golden_norm.json` byte-for-byte parity (Python/Rust), `UTF-16`/`CRLF` spans, Quran/poetry/quote/code/URL guard, `stdio MCP` | None |
-| **1** | Deterministic Orthography, Punctuation & Consistency | 🟢 Nearly Done | **93%** | `39` clean-room TOML rules (`OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE` `965 TP / 2 FP`), `OOV.UNKNOWN_WORD` (clitic backoff), `OH.HAMZA.PROPER_NOUN` (`Wikidata` + `ALMOR` guard), `CONS.*` checks, `SKILL.md`, 6 read-only MCP tools | Expand TOML rule packs from `39` → `100–200` rules |
-| **2** | Long-Document & Novel Proofreading Workflow | ✅ Done (Core) | **95%** | `book_glossary.toml` (`--glossary`), dash dialogue shield (`—`/`–`), unbracketed `MAQAM` n-gram shield (`121,239` hashes), `~3.7s` full 51K-word novel scan, RTL `HTML/MD` author report, native **`Word Track Changes` (`<w:del>/<w:ins>` + comments + Dual-Brain gate)** | Chapter-batch CLI runner for multi-file `.md`/`.txt` books |
+| **1** | Deterministic Orthography, Punctuation & Consistency | ✅ Done | **99%** | **`110` clean-room TOML rules** (`0` dup/homograph audit; `مسئولية` moved to `CONS.HAMZA_DOUBLET_MIX`), `OOV.UNKNOWN_WORD`, `OH.HAMZA.PROPER_NOUN`, `DIALECT.*` (`L3`), `7` read-only MCP tools | Ongoing edge-case rules |
+| **2** | Long-Document & Novel Proofreading Workflow | ✅ Done | **100%** | `book_glossary.toml`, dash dialogue shield (`—`/`–`), unbracketed `MAQAM` shield, RTL `HTML/MD` report, reusable `pipeline/mcp_client.py` + `pipeline/docx_engine.py` (**`Word Track Changes`**) | None |
 | **3** | Fast Morphological Analysis (`ALMOR`) & Suggestions | ✅ Done | **95%** | Full `CAMeL Morph MSA v1.0` (`175,963` stems, AB/BC/AC matrices), contextual `Brain A v2` re-ranking in `analyze_word` (explicit root/wazn vs. affixes), weighted Damerau-Levenshtein `suggest_fixes`, `97.5%` coverage on `UD_Arabic-PUD` | Optional `SymSpell`/FST index optimization for sub-ms `suggest_fixes` |
-| **4** | High-Precision Deterministic Grammar + Dual Brains | 🟡 In Progress | **70%** | Standalone toggleable `src/grammar.rs` (`GR.*`: jussive/subjunctive/numbers/five nouns/valency/hamza-case-pronoun/`kana-laysa` tanween), **`Brain A v2`** (Rust Viterbi, `13.11 MB`) + **`Brain B v2`** (`mini` `11.19 MB` & `medium` `40.45 MB` INT8 ONNX), `Nahw-Passage` **`P = 86.27%`** (`TP=44, FP=7, F0.5=0.3077`) | **See Backlog §4 below** (raise `Recall` from `8.6%` → `40%+` and `Precision` ≥ `95%` on `Nahw-Passage` + run `Nahw-MCQ` & `ZAEBUC`) |
-| **5** | Multi-Dictionary & Encyclopedic Knowledge Packs | 🟡 In Progress | **70%** | License-isolated `ATTACH DATABASE READONLY`: **`pack_wikidata_ar.db`** (`1,745,607` entities, `CC0-1.0`), `pack_geonames_ar.db` (`14,346`, `CC-BY-4.0`), `pack_camel_freq_sa.db` (`986,432`, `CC-BY-SA-4.0`), `pack_conceptnet_ar_sa.db` (`143,173`, `CC-BY-SA-4.0`), `pack_arwiktionary.db` (`36,655`, `CC-BY-SA-4.0`), `pack_classical.db` (Lane `GPL-3.0`), `pack_openiti_nc.db` (`553,100` passages, `--no-nc`) | **See Backlog §5 below** (build `lisan-fetch` CLI + integrate Wave 2 `FastText PCA-128d` & `arwiki` PMI/bigrams + `calima-glf-01` dialect shield) |
-| **6** | Neuro-Symbolic Contextual Diacritization (`ONNX`) | 🟡 Benchmarked | **50%** | `pipeline/diacritize.py` + `eval/eval_tashkeel.py` mark-projection fix (`project_marks_onto_original`): **`catt_ed_int8` (`26.7 MB`) `DER=1.37%, WER=4.78%, 100%` preservation** on `343` `SadeedDiac-25` sents; `tashkeel_nano_1p1m` (`4.8 MB`) `DER=3.51%, 25.65 ms/sent` (`81×` faster) | Wire `project_marks_onto_original` into `pipeline/diacritize.py` + add optional `diacritize_text` MCP tool (`L4`) + audit modern novel domain |
-| **7** | Hybrid Semantic RAG (Grammar, Rhetoric & Classical Heritage) | ⚪ Planned | **0%** | Architectural specification written in `ROADMAP.md` | **See Backlog §7 below** (structure-aware chunking, BM25 + root + local ONNX embeddings + reranking + zero-fabrication citation gate) |
+| **4** | High-Precision Deterministic Grammar + Dual Brains | 🟡 In Progress | **88%** | Modular `src/layers/l4_grammar/` (`GR.TAWKID.KILA_CASE`, `GR.KANA.PLURAL_DUAL_PRED`, `GR.SUBJUNCTIVE.LAM_TALIL`, `GR.SUBJUNCTIVE.COORD_AFAL_KHAMSA`, `GR.CONDITION.FA_SAWFA`, `GR.CONJ.COORD_PLURAL_CASE`) + **`153` rules** + **Quranic `MAQAM` Nahw probe `-72%` (`50→14`)** + **`QALB-15 L1 F0.5=0.7791`**, **`ZAEBUC test F0.5=0.8192` (`P=99.64%`, `2 FP`!)** | Full syntactic dependency parser / edit-tagger to lift `Nahw-Passage` `R=10.18%` → `40%+` |
+| **5** | Multi-Dictionary & Encyclopedic Knowledge Packs | ✅ Done | **100%** | License-isolated sidecars + **`pipeline/fetch_packs.py` (`lisan-fetch`)** (`15` packs SHA-256 locked) + **3-signal `L3` paronym fusion (`FastText INT8` + `arwiki` bigrams + `ConceptNet`)** + **`OpenITI` `ocr_warning: true`** badge | None |
+| **6** | Neuro-Symbolic Contextual Diacritization (`ONNX`) | ✅ Done (`L4`) | **95%** | All 3 guards live in [pipeline/diacritize.py](pipeline/diacritize.py) (locked function words, `nano`/`catt_ed_int8` + mark projection, post-guard) + **selective `mode="ambiguity_only"`** (`29.78%` book-friendly coverage) + **`MAQAM` iʿrāb `90.83%` (`DER=4.92%`, `100%` preservation)** | Optional human novel audit |
+| **7** | Hybrid Semantic RAG (Grammar, Rhetoric & Classical Heritage) | ✅ Done (`Core+Sidecars`) | **95%** | **`pack_heritage_core.db` (`6.45 MB`: `153` rules + `5,866` vocalized `tanzil_diac_imlaay` verses)** + **`HybridHeritageRag`** (`FTS5 BM25` + root match + `FastText INT8` reranking) + **`search_heritage_rag` (8th MCP tool)** + `explain_rule` `include_heritage` (`Recall@5=0.8000, MRR=0.7500, fabricated=0, 0 NC/GPL/SA leaks`) | Optional dense multilingual ONNX embeddings & classical tafsir packs |
 
 ---
 
@@ -45,6 +45,17 @@
   - **Track 3 (`eval/eval_tashkeel.py`, `343` `SadeedDiac-25` sents):** `project_marks_onto_original` fixed `catt_ed_int8` digit/pnx stripping (**`2.92% → 100.0%` preservation**, **`DER = 1.37%, WER = 4.78%`**, `0` guards!) vs `tashkeel_nano_1p1m` (`DER = 3.51%, WER = 10.89%, 25.65 ms/sent`)
   - **Track 4 (`DEV-ONLY` `rules/orthography.toml`, `38 → 39` rules):** `OH.HAMZA.QAT.UNAMBIGUOUS_DEV_CORE` scored **`965 TP / 2 FP` (`99.79%`)** across `173K+` words with zero test-split tuning & zero regression on `Nahw-Passage`/`MAQAM`/`Nahw-MCQ`
   - **Track 5 (`eval/test_cleanroom.py`):** **`PASSED`** (`159 KB` base DB, relative paths only, `3/3` pure JSON-RPC stdio calls)
+- [x] **Wave 2 (`arwiki PMI` + `FastText PCA-128d INT8`) + Layer 4 Expansion (`110` Rules, `v0.3.0`):**
+  - Isolated under `--no-sa` (`DATA_LICENSES.json` updated): `pack_arwiki_pmi_sa.db` (`32.7 MB`, `CC-BY-SA-4.0`) + `fasttext_ar_150k_128d_int8.bin` (`21.5 MB`, `CC-BY-SA-3.0`, zero-dep Rust reader `src/fasttext.rs`)
+  - `rules/*.toml` expanded `39 → 110` clean rules (`0` dup/homograph audit); `src/grammar.rs` expanded (`GR.DIPTOTE.TANWEEN_ERROR`, `GR.EXCEPTION.ILLA_PLURAL_ACC`, `GR.ALIF_FARIQA.MISSING_PLURAL`, extended subjunctives)
+  - **`QALB-2014 test`:** `L1+L2` **`P=96.11%, R=41.09%, F0.5=0.7580`** (`159 FP`, down from `172`!) | **`QALB-2015 L1 test`:** **`P=96.23%, R=43.51%, F0.5=0.7746`** | **`ZAEBUC dev / test`:** **`F0.5=0.8328 / 0.8120` (`P=99.64%`, `2 FP`!)**
+  - **`Nahw-Passage`:** `TP=48, FP=7, R=9.39%, F0.5=0.3283` | **`Nahw-MCQ`:** `flagged_any = 73 (5.14%)` | **`MAQAM`:** `0` bracketed (`53/19` unbracketed) | `cargo test` **`17/17`**, `clippy` **`0`**, `pipeline` **`9/9`**, `test_mcp_e2e` **`PASSED`** (`160.96 MB` peak RSS), `test_cleanroom` **`PASSED`**, `test_docx_complex` **`PASSED`**, `test_adversarial` **`11/11`**
+- [x] **Local Commercial-Clean Knowledge Packs & `diacritize_text`:**
+  - Compiled `calima_glf_01` → **`data/packs/pack_gulf_dialect.db`** (`1.87 MB`, `20,196` rows, `CC-BY-4.0`, zero-pickle)
+  - Wired `geonames`, `camel_freq_sa` (`DIALECT.REGISTER_DETECTED` `L3` + `register_stats` in `analyze_word`), `conceptnet_ar_sa` (`semantic_relations` in `lookup_lexicon`), and `gulf_dialect` (`DIALECT.GULF_FORM` `L3` with `و/ف` stripping)
+  - Added strict firewall CLI flags: **`--commercial-strict`**, **`--no-gpl`**, **`--no-sa`**, verified via `eval/test_mcp_e2e.py` (`7/7` tools, **`Peak RSS = 125.90 MB`**, `0` stray `stdout` lines)
+  - Upgraded `pipeline/diacritize.py` (`fast` `nano` / `accurate` `catt_ed_int8` + `project_marks_onto_original`) + added **`diacritize_text`** (`L4`) MCP tool; modern prose audit `20/20` preserved (`96.90%` agreement)
+  - Added trailing-`و` + `وا` guard so dialect stats never mask missing `ألف فارقة` (`عاشو`, `اشترو`) → **`Nahw-Passage` `P = 0.8800` (`44 TP / 6 FP`, `F0.5 = 0.3094`)**, `MAQAM` `0` bracketed, `cargo test` **`16/16`**, `clippy` **`0`**, `pipeline unittest` **`9/9`**, `test_adversarial.py` **`11/11`**
 
 ---
 
@@ -89,7 +100,5 @@
 - [ ] Enforce strict zero-fabrication citation contract in MCP tool `search_heritage_rag` (returns verbatim excerpts + exact source/volume/page/chapter/license).
 - [ ] Target gate: measured `Recall@5` / `MRR` on a curated human-verified Arabic grammar/rhetoric QA benchmark with **`0` fabricated citations**.
 
-### Post-`v0.2.0` Commercial / Productization Ideas (Deferred)
-- [ ] Word Add-in or simple local web UI for non-technical authors and publishing houses.
-- [ ] GitHub Actions CI running `python -m unittest`, `cargo test`, `cargo clippy -- -D warnings`, and rule-TOML positive/negative example validation on every PR.
+### Post-`v0.4.0` Packaging & Distribution Ideas (Deferred)
 - [ ] Multi-platform release binaries (`x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-apple-darwin`).

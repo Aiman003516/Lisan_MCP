@@ -1,4 +1,4 @@
-//! Official `rmcp` MCP Server exposing all 6 read-only, offline Arabic verification tools.
+//! Official `rmcp` MCP Server exposing all 7 read-only, offline Arabic verification tools.
 
 use std::sync::Arc;
 
@@ -11,11 +11,14 @@ use rmcp::{
 use serde::{Deserialize, Serialize};
 
 use crate::brain_a::{BrainA, TokenMorphTag};
-use crate::db::{LexiconEntry, LisanDb, RuleRecord};
+use crate::db::{GulfMatch, LexiconEntry, LisanDb, RegisterStats, RuleRecord};
+use crate::engine::{CheckOptions, LayerPipeline};
+use crate::layers::l5_lexicon;
+use crate::layers::l6_diacritize::{DiacritizeBackend, DiacritizeRequest, PythonOnnxDiacritizer};
+use crate::layers::l7_rag::{HeritageEvidence, HeritageRagProvider, HybridHeritageRag};
 use crate::morph::{MorphAnalysis, MorphAnalyzer};
 use crate::normalize::{normalize_plain, normalize_search};
 use crate::oov::suggest_oov_fix;
-use crate::rules::{CheckOptions, RuleEngine};
 use crate::suggest::{rank_candidates, FixCandidate};
 
 #[derive(Clone)]
@@ -23,7 +26,9 @@ pub struct LisanServer {
     db: Arc<LisanDb>,
     morph: Arc<MorphAnalyzer>,
     brain_a: Arc<BrainA>,
-    engine: Arc<RuleEngine>,
+    pipeline: Arc<LayerPipeline>,
+    diacritizer: Arc<dyn DiacritizeBackend>,
+    heritage_rag: Arc<dyn HeritageRagProvider>,
     #[allow(dead_code)]
     tool_router: ToolRouter<Self>,
 }
@@ -68,6 +73,16 @@ pub struct AnalyzeWordArgs {
 pub struct ExplainRuleArgs {
     /// Exact rule_id (e.g. OH.HAMZA.WASL.FORM8_10).
     pub rule_id: String,
+    /// Optionally attach verified Layer 7 heritage evidence citations (default: false).
+    pub include_heritage: Option<bool>,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct SearchHeritageArgs {
+    /// Arabic grammar, rhetoric, lexical, or Quranic verse query.
+    pub query: String,
+    /// Maximum verbatim cited results to return (1..25, default: 5).
+    pub limit: Option<usize>,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
@@ -80,16 +95,14 @@ pub struct SuggestFixesArgs {
     pub limit: Option<usize>,
 }
 
-#[derive(Debug, Serialize)]
-struct LexiconResponse {
-    query: String,
-    normalized_plain: String,
-    normalized_search: String,
-    mode: String,
-    lexicon_entries_installed: u64,
-    found: bool,
-    entries: Vec<LexiconEntry>,
-    note: Option<String>,
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct DiacritizeArgs {
+    /// Arabic text to vocalize (Quran `﴿...﴾`, code, and URLs remain strictly untouched).
+    pub text: String,
+    /// Backend mode: "fast" (tashkeel_nano_1p1m, ~25 ms/sent), "accurate" (catt_ed_int8 + mark projection, DER=1.37%), or "ambiguity_only" (selective book-friendly vocalization of homographs only).
+    pub mode: Option<String>,
+    /// Preserve author-supplied diacritics (default: true).
+    pub preserve_existing: Option<bool>,
 }
 
 #[derive(Debug, Serialize)]
@@ -111,6 +124,10 @@ struct AnalyzeResponse {
     morph_analyzer_enabled: bool,
     brain_a_enabled: bool,
     contextual_tag: Option<TokenMorphTag>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    register_stats: Option<RegisterStats>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    gulf_match: Option<GulfMatch>,
     morph_breakdown: Vec<MorphBreakdown>,
     morph_analyses: Vec<MorphAnalysis>,
     analyses: Vec<LexiconEntry>,
@@ -121,6 +138,19 @@ struct AnalyzeResponse {
 struct ExplainResponse {
     found: bool,
     rule: Option<RuleRecord>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    heritage_evidence: Vec<HeritageEvidence>,
+    note: Option<String>,
+}
+
+#[derive(Debug, Serialize)]
+struct SearchHeritageResponse {
+    query: String,
+    rag_provider: String,
+    rag_configured: bool,
+    commercial_strict_safe: bool,
+    results: Vec<HeritageEvidence>,
+    zero_fabrication_guarantee: bool,
     note: Option<String>,
 }
 
@@ -155,13 +185,51 @@ impl LisanServer {
         db: Arc<LisanDb>,
         morph: Arc<MorphAnalyzer>,
         brain_a: Arc<BrainA>,
-        engine: Arc<RuleEngine>,
+        pipeline: Arc<LayerPipeline>,
+    ) -> Self {
+        let rag = Arc::new(HybridHeritageRag::new(
+            Arc::clone(&db),
+            Arc::clone(&pipeline.fasttext_arc()),
+        ));
+        Self::with_backends(
+            db,
+            morph,
+            brain_a,
+            pipeline,
+            Arc::new(PythonOnnxDiacritizer),
+            rag,
+        )
+    }
+
+    pub fn with_diacritizer(
+        db: Arc<LisanDb>,
+        morph: Arc<MorphAnalyzer>,
+        brain_a: Arc<BrainA>,
+        pipeline: Arc<LayerPipeline>,
+        diacritizer: Arc<dyn DiacritizeBackend>,
+    ) -> Self {
+        let rag = Arc::new(HybridHeritageRag::new(
+            Arc::clone(&db),
+            Arc::clone(&pipeline.fasttext_arc()),
+        ));
+        Self::with_backends(db, morph, brain_a, pipeline, diacritizer, rag)
+    }
+
+    pub fn with_backends(
+        db: Arc<LisanDb>,
+        morph: Arc<MorphAnalyzer>,
+        brain_a: Arc<BrainA>,
+        pipeline: Arc<LayerPipeline>,
+        diacritizer: Arc<dyn DiacritizeBackend>,
+        heritage_rag: Arc<dyn HeritageRagProvider>,
     ) -> Self {
         Self {
             db,
             morph,
             brain_a,
-            engine,
+            pipeline,
+            diacritizer,
+            heritage_rag,
             tool_router: Self::tool_router(),
         }
     }
@@ -179,7 +247,7 @@ impl LisanServer {
         &self,
         Parameters(args): Parameters<CheckArgs>,
     ) -> Result<CallToolResult, McpError> {
-        let report = self.engine.check_spelling(&args.text, &build_opts(&args));
+        let report = self.pipeline.check_spelling(&args.text, &build_opts(&args));
         json_result(&report)
     }
 
@@ -196,7 +264,7 @@ impl LisanServer {
         &self,
         Parameters(args): Parameters<CheckArgs>,
     ) -> Result<CallToolResult, McpError> {
-        let report = self.engine.check_style(&args.text, &build_opts(&args));
+        let report = self.pipeline.check_style(&args.text, &build_opts(&args));
         json_result(&report)
     }
 
@@ -214,32 +282,10 @@ impl LisanServer {
         Parameters(args): Parameters<LookupLexiconArgs>,
     ) -> Result<CallToolResult, McpError> {
         let mode = args.mode.unwrap_or_else(|| "auto".to_string());
-        let limit = args.limit.unwrap_or(10).clamp(1, 50);
-        let installed = self
-            .db
-            .lexicon_entry_count()
+        let limit = args.limit.unwrap_or(10);
+        let resp = l5_lexicon::lookup_lexicon(&self.db, &args.query, &mode, limit)
             .map_err(|e| McpError::internal_error(e.to_string(), None))?;
-        let entries = self
-            .db
-            .lookup_lexicon(&args.query, &mode, limit)
-            .map_err(|e| McpError::internal_error(e.to_string(), None))?;
-        let note = if installed == 0 {
-            Some("No external lexicon pack ingested yet. Ingest verified permissive packs (e.g. CAMeL Morph MSA v1.0 CC-BY-4.0, Arabic WordNet 4.x CC-BY-4.0, Ayaspell MPL-1.1) via pipeline/build_db.py.".to_string())
-        } else if entries.is_empty() {
-            Some("No matching entry found in installed local lexicon packs.".to_string())
-        } else {
-            None
-        };
-        json_result(&LexiconResponse {
-            normalized_plain: normalize_plain(&args.query),
-            normalized_search: normalize_search(&args.query),
-            query: args.query,
-            mode,
-            lexicon_entries_installed: installed,
-            found: !entries.is_empty(),
-            entries,
-            note,
-        })
+        json_result(&resp)
     }
 
     #[tool(
@@ -263,7 +309,6 @@ impl LisanServer {
         let brain_a_enabled = self.brain_a.is_enabled();
         let target_plain = normalize_plain(&args.word);
 
-        // Optional contextual disambiguation via Brain A v2 when `context` is provided
         let contextual_tag = if brain_a_enabled {
             args.context.as_deref().and_then(|ctx| {
                 let words: Vec<&str> = ctx.split_whitespace().collect();
@@ -290,7 +335,6 @@ impl LisanServer {
             Vec::new()
         };
 
-        // Re-rank ALMOR analyses to put the contextually matching reading FIRST!
         if let Some(ref ct) = contextual_tag {
             morph_analyses.sort_by_key(|a| {
                 let mut score: i32 = 0;
@@ -313,13 +357,20 @@ impl LisanServer {
             });
         }
 
-        // Build explicit Arabic morphological breakdown (الأصل/الجذر vs المضاف/الزائد)
         let morph_breakdown: Vec<MorphBreakdown> = morph_analyses
             .iter()
             .take(5)
             .map(|a| {
-                let pre = a.proclitic.as_deref().filter(|s| !s.is_empty()).map(|s| s.replace('#', ""));
-                let enc = a.enclitic.as_deref().filter(|s| !s.is_empty()).map(str::to_string);
+                let pre = a
+                    .proclitic
+                    .as_deref()
+                    .filter(|s| !s.is_empty())
+                    .map(|s| s.replace('#', ""));
+                let enc = a
+                    .enclitic
+                    .as_deref()
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_string);
                 let root = a.root_spaced.clone();
                 let pre_txt = pre.as_deref().unwrap_or("لا يوجد");
                 let enc_txt = enc.as_deref().unwrap_or("لا يوجد");
@@ -334,7 +385,14 @@ impl LisanServer {
                     root_original: root,
                     stem_core: a.stem.clone(),
                     enclitic_added: enc,
-                    pattern_or_pos: format!("{}{}", a.pos, a.case_tag.as_deref().map(|c| format!("/cas={c}")).unwrap_or_default()),
+                    pattern_or_pos: format!(
+                        "{}{}",
+                        a.pos,
+                        a.case_tag
+                            .as_deref()
+                            .map(|c| format!("/cas={c}"))
+                            .unwrap_or_default()
+                    ),
                     summary_ar,
                 }
             })
@@ -351,6 +409,8 @@ impl LisanServer {
         } else {
             None
         };
+        let register_stats = self.db.query_register_stats(&target_plain);
+        let gulf_match = self.db.lookup_gulf_form(&target_plain);
         json_result(&AnalyzeResponse {
             normalized_plain: target_plain,
             normalized_search: normalize_search(&args.word),
@@ -359,6 +419,8 @@ impl LisanServer {
             morph_analyzer_enabled: morph_enabled,
             brain_a_enabled,
             contextual_tag,
+            register_stats,
+            gulf_match,
             morph_breakdown,
             morph_analyses,
             analyses,
@@ -383,6 +445,11 @@ impl LisanServer {
             .db
             .get_rule(&args.rule_id)
             .map_err(|e| McpError::internal_error(e.to_string(), None))?;
+        let heritage_evidence = if args.include_heritage.unwrap_or(false) && rule.is_some() {
+            self.heritage_rag.evidence_for_rule(&args.rule_id)
+        } else {
+            Vec::new()
+        };
         let note = if rule.is_none() {
             Some(format!("Unknown rule_id '{}'.", args.rule_id))
         } else {
@@ -391,6 +458,7 @@ impl LisanServer {
         json_result(&ExplainResponse {
             found: rule.is_some(),
             rule,
+            heritage_evidence,
             note,
         })
     }
@@ -410,10 +478,7 @@ impl LisanServer {
     ) -> Result<CallToolResult, McpError> {
         let max_dist = args.max_distance.unwrap_or(2.0).clamp(0.5, 4.0);
         let limit = args.limit.unwrap_or(5).clamp(1, 20);
-        let installed = self
-            .db
-            .lexicon_entry_count()
-            .unwrap_or(0);
+        let installed = self.db.lexicon_entry_count().unwrap_or(0);
 
         let mut dict: Vec<(String, String)> = Vec::new();
         if installed > 0 {
@@ -423,17 +488,14 @@ impl LisanServer {
                 }
             }
         }
-        // Supplement with canonical forms from our clean-room rule pack.
-        for (form, rule_id) in self.engine.known_right_forms() {
+        for (form, rule_id) in self.pipeline.known_right_forms() {
             dict.push((form, rule_id));
         }
-        // Supplement with canonical Wikidata hamza spelling if available (`ابراهيم` -> `إبراهيم`).
         let word_plain = normalize_plain(&args.word);
         if let Some(wd_sug) = self.db.suggest_wikidata_hamza(&word_plain) {
             dict.push((wd_sug, "wikidata_ar".to_string()));
         }
-        // Supplement with fast Layer 2/3 OOV single-edit / split suggestion if available.
-        let kf = self.engine.known_forms_set();
+        let kf = self.pipeline.known_forms_set();
         if !kf.is_empty() {
             if let Some(fast_sug) = suggest_oov_fix(&word_plain, kf) {
                 dict.push((fast_sug, "oov_single_edit_or_split".to_string()));
@@ -450,6 +512,67 @@ impl LisanServer {
             normalized_plain: normalize_plain(&args.word),
             word: args.word,
             candidates,
+            note,
+        })
+    }
+
+    #[tool(
+        description = "Optional Layer 6 offline Arabic diacritizer (L4 review-only advisory). Supports mode='fast' (tashkeel_nano_1p1m, 4.8 MB) and mode='accurate' (catt_ed_int8 + mark projection, 26.7 MB, DER=1.37%). Guarantees 100% preservation of letters, digits, punctuation, Quranic brackets, and code spans.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = false
+        )
+    )]
+    async fn diacritize_text(
+        &self,
+        Parameters(args): Parameters<DiacritizeArgs>,
+    ) -> Result<CallToolResult, McpError> {
+        let req = DiacritizeRequest {
+            text: args.text,
+            mode: args.mode.unwrap_or_else(|| "fast".to_string()),
+            preserve_existing: args.preserve_existing.unwrap_or(true),
+        };
+        let backend = Arc::clone(&self.diacritizer);
+        let stdout_txt = tokio::task::spawn_blocking(move || backend.diacritize(&req))
+            .await
+            .map_err(|e| McpError::internal_error(e.to_string(), None))?
+            .map_err(|e| McpError::internal_error(e, None))?;
+        Ok(CallToolResult::success(vec![ContentBlock::text(stdout_txt)]))
+    }
+
+    #[tool(
+        description = "Layer 7 Hybrid Heritage RAG (`FTS5 BM25` + root match + `FastText INT8` reranking). Respects `--commercial-strict`/`--no-sa` firewall (uses Apache-2.0 rules + CC-BY-4.0 MAQAM Imla'i verses in strict mode; attaches OpenITI OCR warning outside strict mode). Strict zero-fabrication: every hit includes verbatim excerpt, real source & SPDX license.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = false
+        )
+    )]
+    async fn search_heritage_rag(
+        &self,
+        Parameters(args): Parameters<SearchHeritageArgs>,
+    ) -> Result<CallToolResult, McpError> {
+        let limit = args.limit.unwrap_or(5).clamp(1, 25);
+        let configured = self.heritage_rag.is_configured();
+        let results = self.heritage_rag.search_evidence(&args.query, limit);
+        let policy = self.db.license_policy();
+        let note = if !configured {
+            Some("No heritage pack attached. Run `python -m pipeline.build_heritage_rag` to build `data/packs/pack_heritage_core.db`.".to_string())
+        } else if results.is_empty() {
+            Some("No verbatim cited passage matched this query (zero-fabrication gate prevented synthesizing citations).".to_string())
+        } else {
+            None
+        };
+        json_result(&SearchHeritageResponse {
+            query: args.query,
+            rag_provider: self.heritage_rag.id().to_string(),
+            rag_configured: configured,
+            commercial_strict_safe: policy.no_nc && policy.no_gpl,
+            results,
+            zero_fabrication_guarantee: true,
             note,
         })
     }

@@ -42,6 +42,10 @@ data/
 *.parquet
 eval/datasets/
 
+# === Private Local Modules (excluded from public repository) ===
+pro_studio/
+PRO_PLAN.md
+
 # === Private / Personal Manuscripts & Novel Excerpts (NEVER commit) ===
 *.docx
 book_glossary.toml

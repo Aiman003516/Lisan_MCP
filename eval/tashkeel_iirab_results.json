@@ -1,0 +1,24 @@
+{
+  "corpus": "MAQAM tanzil_words.csv tanzil_diac_imlaay (CC-BY-4.0, 120-verse deterministic sample)",
+  "verses": 120,
+  "fast_nano": {
+    "letter_preserved_pct": 100.0,
+    "der_pct": 7.4,
+    "iirab_ending_acc_pct": 87.31,
+    "words_scored": 654,
+    "ms_per_verse": 40.2
+  },
+  "accurate_catt_projected": {
+    "letter_preserved_pct": 100.0,
+    "der_pct": 4.92,
+    "iirab_ending_acc_pct": 90.83,
+    "words_scored": 654,
+    "ms_per_verse": 1051.15
+  },
+  "ambiguity_only_selective": {
+    "letter_preserved_pct": 100.0,
+    "words_vocalized_pct": 29.78,
+    "ambiguous_words_marked": 402,
+    "total_words": 1350
+  }
+}

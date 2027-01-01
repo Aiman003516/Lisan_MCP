@@ -1,0 +1,153 @@
+{
+  "corpus": "MAQAM Q_All_imlaay.csv (CC-BY-4.0)",
+  "verses": 5866,
+  "words": 76246,
+  "elapsed_s": 20.33,
+  "total_gr_hits": 14,
+  "hits_per_1k_words": 0.1836,
+  "by_rule": {
+    "GR.SUBJUNCTIVE.AFAL_KHAMSA": 6,
+    "GR.JUSSIVE.AFAL_KHAMSA": 4,
+    "GR.INNA.PLURAL_CASE": 2,
+    "GR.SUBJUNCTIVE.COORD_AFAL_KHAMSA": 1,
+    "GR.JUSSIVE.DEFECTIVE": 1
+  },
+  "samples": {
+    "GR.SUBJUNCTIVE.COORD_AFAL_KHAMSA": [
+      {
+        "surah": 4,
+        "ayah": 150,
+        "original": "ويقولون",
+        "suggestion": "ويقولوا",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "إن الذين يكفرون بالله ورسله ويريدون أن يفرقوا بين الله ورسله ويقولون نؤمن ببعض ونكفر ببعض ويريدون أن يتخذوا بين ذلك سبيلا"
+      }
+    ],
+    "GR.INNA.PLURAL_CASE": [
+      {
+        "surah": 4,
+        "ayah": 162,
+        "original": "الراسخون",
+        "suggestion": "الراسخين",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "لكن الراسخون في العلم منهم والمؤمنون يؤمنون بما أنزل إليك وما أنزل من قبلك والمقيمين الصلاة والمؤتون الزكاة والمؤمنون بالله واليوم الآخر أولئك سنؤتيهم أجرا عظيم"
+      },
+      {
+        "surah": 19,
+        "ayah": 38,
+        "original": "الظالمون",
+        "suggestion": "الظالمين",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "أسمع بهم وأبصر يوم يأتوننا لكن الظالمون اليوم في ضلال مبين"
+      }
+    ],
+    "GR.JUSSIVE.AFAL_KHAMSA": [
+      {
+        "surah": 7,
+        "ayah": 164,
+        "original": "تعظون",
+        "suggestion": "تعظوا",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "وإذ قالت أمة منهم لم تعظون قوما الله مهلكهم أو معذبهم عذابا شديدا قالوا معذرة إلى ربكم ولعلهم يتقون"
+      },
+      {
+        "surah": 23,
+        "ayah": 36,
+        "original": "توعدون",
+        "suggestion": "توعدوا",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "هيهات هيهات لما توعدون"
+      },
+      {
+        "surah": 68,
+        "ayah": 38,
+        "original": "تخيرون",
+        "suggestion": "تخيروا",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "إن لكم فيه لما تخيرون"
+      },
+      {
+        "surah": 68,
+        "ayah": 39,
+        "original": "تحكمون",
+        "suggestion": "تحكموا",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "أم لكم أيمان علينا بالغة إلى يوم القيامة إن لكم لما تحكمون"
+      }
+    ],
+    "GR.SUBJUNCTIVE.AFAL_KHAMSA": [
+      {
+        "surah": 12,
+        "ayah": 66,
+        "original": "تؤتون",
+        "suggestion": "تؤتوا",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "قال لن أرسله معكم حتى تؤتون موثقا من الله لتأتنني به إلا أن يحاط بكم فلما آتوه موثقهم قال الله على ما نقول وكيل"
+      },
+      {
+        "surah": 26,
+        "ayah": 14,
+        "original": "يقتلون",
+        "suggestion": "يقتلوا",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "ولهم علي ذنب فأخاف أن يقتلون"
+      },
+      {
+        "surah": 27,
+        "ayah": 32,
+        "original": "تشهدون",
+        "suggestion": "تشهدوا",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "قالت يا أيها الملأ أفتوني في أمري ما كنت قاطعة أمرا حتى تشهدون"
+      },
+      {
+        "surah": 28,
+        "ayah": 33,
+        "original": "يقتلون",
+        "suggestion": "يقتلوا",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "قال رب إني قتلت منهم نفسا فأخاف أن يقتلون"
+      },
+      {
+        "surah": 44,
+        "ayah": 20,
+        "original": "ترجمون",
+        "suggestion": "ترجموا",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "وإني عذت بربي وربكم أن ترجمون"
+      },
+      {
+        "surah": 51,
+        "ayah": 57,
+        "original": "يطعمون",
+        "suggestion": "يطعموا",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "ما أريد منهم من رزق وما أريد أن يطعمون"
+      }
+    ],
+    "GR.JUSSIVE.DEFECTIVE": [
+      {
+        "surah": 20,
+        "ayah": 13,
+        "original": "يوحى",
+        "suggestion": "يوحَ",
+        "level": "L2",
+        "origin": "deterministic_grammar",
+        "verse_excerpt": "وأنا اخترتك فاستمع لما يوحى"
+      }
+    ]
+  }
+}

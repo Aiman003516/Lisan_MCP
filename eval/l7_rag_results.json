@@ -1,0 +1,152 @@
+{
+  "commercial_strict": {
+    "mode": "commercial_strict",
+    "queries": 10,
+    "recall_at_5": 0.8,
+    "mrr": 0.75,
+    "total_returned": 50,
+    "fabricated_citations": 0,
+    "nc_leaks": 0,
+    "gpl_leaks": 0,
+    "sa_leaks": 0,
+    "explain_rule_heritage_linked": true,
+    "elapsed_s": 1.07,
+    "details": [
+      {
+        "query": "كسر همزة إن بعد حيث",
+        "count": 5,
+        "rr": 0.0,
+        "top_ref": "OH.HAMZA.FINAL.SHATI_HADII"
+      },
+      {
+        "query": "تمييز العدد تسعة آلاف",
+        "count": 5,
+        "rr": 0.0,
+        "top_ref": "OH.HAMZA.QAT.NUM_ARBA"
+      },
+      {
+        "query": "جزم الفعل المضارع المعتل حذف حرف العلة",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "OH.HAMZA.WASL.IMP_FORM1"
+      },
+      {
+        "query": "الله لا إله إلا هو الحي القيوم",
+        "count": 5,
+        "rr": 0.5,
+        "top_ref": "Q3:2"
+      },
+      {
+        "query": "من ذا الذي يقرض الله قرضا حسنا",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "Q57:11"
+      },
+      {
+        "query": "إياك نعبد وإياك نستعين",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "Q1:5"
+      },
+      {
+        "query": "أهل الكتاب لم تحاجون في إبراهيم",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "Q3:65"
+      },
+      {
+        "query": "الهمزة المتوسطة قبل الضمير المتصل",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "OH.HAMZA.MEDIAL.QAIMA_DAIMA"
+      },
+      {
+        "query": "الترقيم العربي الفاصلة والمنقوطة",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "PC.SCRIPT_MISMATCH"
+      },
+      {
+        "query": "ألف الوصل في المصدر الخماسي الاهتمام",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "OH.HAMZA.WASL.MASDAR_IHTIMAM"
+      }
+    ]
+  },
+  "commercial_strict_no_sa": {
+    "mode": "commercial_strict_no_sa",
+    "queries": 10,
+    "recall_at_5": 0.8,
+    "mrr": 0.75,
+    "total_returned": 50,
+    "fabricated_citations": 0,
+    "nc_leaks": 0,
+    "gpl_leaks": 0,
+    "sa_leaks": 0,
+    "explain_rule_heritage_linked": true,
+    "elapsed_s": 0.57,
+    "details": [
+      {
+        "query": "كسر همزة إن بعد حيث",
+        "count": 5,
+        "rr": 0.0,
+        "top_ref": "OH.HAMZA.FINAL.SHATI_HADII"
+      },
+      {
+        "query": "تمييز العدد تسعة آلاف",
+        "count": 5,
+        "rr": 0.0,
+        "top_ref": "OH.HAMZA.QAT.NUM_ARBA"
+      },
+      {
+        "query": "جزم الفعل المضارع المعتل حذف حرف العلة",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "OH.HAMZA.WASL.IMP_FORM1"
+      },
+      {
+        "query": "الله لا إله إلا هو الحي القيوم",
+        "count": 5,
+        "rr": 0.5,
+        "top_ref": "Q3:2"
+      },
+      {
+        "query": "من ذا الذي يقرض الله قرضا حسنا",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "Q57:11"
+      },
+      {
+        "query": "إياك نعبد وإياك نستعين",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "Q1:5"
+      },
+      {
+        "query": "أهل الكتاب لم تحاجون في إبراهيم",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "Q3:65"
+      },
+      {
+        "query": "الهمزة المتوسطة قبل الضمير المتصل",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "OH.HAMZA.MEDIAL.YULAIM"
+      },
+      {
+        "query": "الترقيم العربي الفاصلة والمنقوطة",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "PC.SCRIPT_MISMATCH"
+      },
+      {
+        "query": "ألف الوصل في المصدر الخماسي الاهتمام",
+        "count": 5,
+        "rr": 1.0,
+        "top_ref": "OH.HAMZA.WASL.MASDAR_IHTIMAM"
+      }
+    ]
+  }
+}

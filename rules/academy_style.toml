@@ -1,0 +1,180 @@
+# Lisan_MCP Clean-Room Academy & Editorial Style Advisories (Apache-2.0)
+# ALL rules in this file are strictly L3 (`style_advisory`) — never silently auto-edited.
+
+[[rule]]
+rule_id = "STYLE.AL_GHAYR_STANDALONE"
+category = "common_error"
+areta_tag = "XF"
+arabigee_path = "Style > Definiteness > BiNafsi"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "تفضيل (مُهمّة) على (هامّة) في غير معنى (المُهِمّ/الخطير)"
+rule_explanation_ar = "في الفصحى المعاصرة يُفضّل استعمال (مُهمّ/مُهمّة) بدلاً من (هامّ/هامّة) للدلالة على ما له شأن، لأن (هامّ) من (همّ/أهمّ) ويُرجّح مجمع اللغة العربية (مهمّة)."
+pattern_type = "exact_map"
+wrong = ["الهامة", "هامة"]
+right_map = { "الهامة" = "المهمة", "هامة" = "مهمة" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قرارات المجامع اللغوية — تفضيل (مهمّة) على (هامّة)"
+examples = [{ wrong = "هذه مسألة هامة", right = "هذه مسألة مهمة" }]
+negative_examples = ["مهمة", "المهمة"]
+
+[[rule]]
+rule_id = "STYLE.SAHAMA_AS_HAMA"
+category = "common_error"
+areta_tag = "SW"
+arabigee_path = "Style > Lexical > Sahama"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "الأفصح: (أسهم في) بدلاً من (ساهم في)"
+rule_explanation_ar = "(ساهم) تعني في الأصل المقارعة بالسهام، أما المشاركة والعون فأفصح ما يُقال فيها (أسهم في). أجاز المعاصرون (ساهم) مجازًا."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(ساهم في|تساهم في|يساهم في)(?:$|[\\s،؛:.!؟»\")])"
+capture_group = 1
+right = ""
+source_id = "lisan_rules_v1"
+source_ref_note = "معجم الصواب اللغوي — أسهم في مقابل ساهم في"
+examples = [{ wrong = "يساهم في تطوير التعليم", right = "يسهم في تطوير التعليم" }]
+negative_examples = ["أسهم في", "يسهم في"]
+
+[[rule]]
+rule_id = "STYLE.KAFA_MUDAAF"
+category = "common_error"
+areta_tag = "XF"
+arabigee_path = "Style > Syntax > Kafa"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "الأفصح: تأخير (كافّة) حالاً بدلاً من إضافتها (كافّة الناس)"
+rule_explanation_ar = "الأفصح أن تأتي (كافّةً) حالاً منصوبةً بعد الموصوف (الناس كافةً)، وقد أجاز مجمع القاهرة إضافتها في الاستعمال الحديث."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(كافة\\s+ال[\\u0621-\\u064A]{2,})(?:$|[\\s،؛:.!؟»\")])"
+capture_group = 1
+right = ""
+source_id = "lisan_rules_v1"
+source_ref_note = "قرارات مجمع اللغة العربية بالقاهرة — استعمال (كافة)"
+examples = [{ wrong = "حضر كافة الطلاب", right = "حضر الطلاب كافةً" }]
+negative_examples = ["الطلاب كافةً"]
+
+[[rule]]
+rule_id = "STYLE.TAMA_MASDAR"
+category = "common_error"
+areta_tag = "XT"
+arabigee_path = "Style > ActiveVoice > TammaMasdar"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "أسلوب ترجمة: تفضيل الفعل المباشر بدل (تمّ + مصدر)"
+rule_explanation_ar = "تكرار تركيب (تمّ توقيع / تمّ إنجاز / تمّ تنفيذ) أثر شائع للترجمة الحرفية عن الإنجليزية. يُستحسن في التحرير الأدبي والرسمي تحويله إلى فعل مبني للمعلوم أو للمجهول (وُقّع / أُنجز / نُفّذ)."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(تم\\s+(?:توقيع|إنجاز|انجاز|تنفيذ|إطلاق|اطلاق|تطوير|تعديل|اعتماد|إعداد|اعداد|إرسال|ارسال|إلغاء|الغاء|تحديد|تحقيق|بناء|إنشاء|انشاء|فتح|إغلاق|اغلاق|مناقشة|دراسة|مراجعة))(?:$|[\\s،؛:.!؟»\")])"
+capture_group = 1
+right = ""
+source_id = "lisan_rules_v1"
+source_ref_note = "أساليب الصياغة العربية الرصينة — تجنّب الركاكة في الترجمة"
+examples = [{ wrong = "تم تنفيذ المشروع", right = "نُفّذ المشروع" }]
+negative_examples = ["نُفّذ المشروع", "تم الاتفاق"]
+
+[[rule]]
+rule_id = "STYLE.BI_MATHABAT"
+category = "common_error"
+areta_tag = "SW"
+arabigee_path = "Style > Lexical > BiMathabat"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "أسلوب: (بمثابة) في موضع (بمنزلة)"
+rule_explanation_ar = "الأفصح استعمال (بمنزلة) أو (كـ) للدلالة على التشبيه والتمثيل؛ وتُعد (بمثابة) جائزة حديثًا لكن يُنصح بتنويعها في التحرير الأدبي."
+pattern_type = "exact_map"
+wrong = ["بمثابة"]
+right = "بمنزلة"
+source_id = "lisan_rules_v1"
+source_ref_note = "معجم الصواب اللغوي — بمثابة وبمنزلة"
+examples = [{ wrong = "هذا الكتاب بمثابة مرجع", right = "هذا الكتاب بمنزلة مرجع" }]
+negative_examples = ["بمنزلة"]
+
+[[rule]]
+rule_id = "STYLE.QAMA_BI"
+category = "common_error"
+areta_tag = "SW"
+arabigee_path = "Style > Lexical > QamaBi"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "تفضيل الفعل المباشر بدل (قام بـ / يقوم بـ + مصدر)"
+rule_explanation_ar = "تجنّب التكرار الرتيب لعبارة (يقوم بـ + مصدر) — يُستحسن الفعل المباشر (يكتب/يُعدّ/ينفّذ) لتعزيز رشاقة الجملة العربية."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(يقوم\\s+ب|تقوم\\s+ب|قام\\s+ب|قامت\\s+ب)"
+capture_group = 1
+right = ""
+source_id = "lisan_rules_v1"
+source_ref_note = "ضوابط الصياغة العربية الرصينة — تجنّب (قام بـ)"
+examples = [{ wrong = "قام بتطوير النظام", right = "طوّر النظام" }]
+negative_examples = ["طوّر النظام"]
+
+[[rule]]
+rule_id = "STYLE.AL_AMR_ALLADHI"
+category = "common_error"
+areta_tag = "SW"
+arabigee_path = "Style > Translation > AlShayAlladhi"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "أسلوب: (الأمر الذي / مما) بدلاً من (الشيء الذي)"
+rule_explanation_ar = "تكرار (الشيء الذي) من أثر الترجمة الحرفية لعبارة (the thing which)؛ يُستحسن استعمال (الأمر الذي) أو (ممّا) لرفع مستوى السبك العربي."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(الشيء الذي|الشيئ الذي)(?:$|[\\s،؛:.!؟»\")])"
+capture_group = 1
+right = "الأمر الذي"
+source_id = "lisan_rules_v1"
+source_ref_note = "أساليب الصياغة العربية المعاصرة"
+examples = [{ wrong = "تأخر كثيراً الشيء الذي أثار غضبهم", right = "تأخر كثيراً الأمر الذي أثار غضبهم" }]
+negative_examples = ["الأمر الذي", "ممّا"]
+
+[[rule]]
+rule_id = "STYLE.NAFS_TAWKID"
+category = "common_error"
+areta_tag = "SW"
+arabigee_path = "Style > Syntax > NafsTawkid"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "تأخير (نفس) في التوكيد المعنوي (الشيء نفسه)"
+rule_explanation_ar = "عبارة (نفس الشيء) أفصح منها في التقديم (الشيء نفسه / الأمر نفسه) لأن التوكيد المعنوي يتبع المؤكد."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(نفس الشيء|نفس الأمر|نفس الطريقة|نفس المكان|نفس الوقت)(?:$|[\\s،؛:.!؟»\")])"
+capture_group = 1
+right = ""
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد التوكيد المعنوي — تأخير (نفس)"
+examples = [{ wrong = "فعل نفس الشيء", right = "فعل الشيء نفسه" }]
+negative_examples = ["الشيء نفسه", "الأمر نفسه"]
+
+[[rule]]
+rule_id = "STYLE.KILLA_NO_MUDAAF"
+category = "common_error"
+areta_tag = "SW"
+arabigee_path = "Style > Lexical > Biraqm"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "الأفصح: (على الرغم من) مقابل (بالرغم من)"
+rule_explanation_ar = "الأكثر استعمالاً وأفصح في الفصحى الحديثة: (على الرغم من) بدلاً من (بالرغم من)، وكلاهما مقبول."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(بالرغم من)(?:$|[\\s،؛:.!؟»\")])"
+capture_group = 1
+right = "على الرغم من"
+source_id = "lisan_rules_v1"
+source_ref_note = "معجم الصواب اللغوي — على الرغم من"
+examples = [{ wrong = "حضر بالرغم من المطر", right = "حضر على الرغم من المطر" }]
+negative_examples = ["على الرغم من"]
+
+[[rule]]
+rule_id = "STYLE.TANWEEN_JIDDAN"
+category = "common_error"
+areta_tag = "OT"
+arabigee_path = "Orthography > Tanween > Jiddan"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "إثبات تنوين النصب على (جدًّا)"
+rule_explanation_ar = "يُستحسن في التحرير الأدبي والرسمي إثبات تنوين النصب على (جدًّا) بعد الصفات الشائعة."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(أكيد جدا|جيد جدا|رائع جدا)(?:$|[\\s،؛:.!؟»\")])"
+capture_group = 1
+right = ""
+source_id = "lisan_rules_v1"
+source_ref_note = "ضوابط التنوين في (جدًّا) في التحرير الأدبي"
+examples = [{ wrong = "الكتاب جيد جدا", right = "الكتاب جيد جدًّا" }]
+negative_examples = ["جيد جدًّا"]

@@ -1,0 +1,732 @@
+# Lisan_MCP Clean-Room Hamza/Masdar/Imperative Rules (Auto-Audited: 0 dups, 0 MAQAM homographs, Apache-2.0)
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_IHTIMAM"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (الاهتمام)"
+rule_explanation_ar = "مصادر الأفعال الخماسية المبدوءة بألف تُكتب بألف وصل بلا همزة: (اهتمام، الاهتمام، اهتمامًا)."
+pattern_type = "exact_map"
+wrong = ["إهتماما", "وإهتماما"]
+right_map = { "إهتماما" = "اهتماما", "وإهتماما" = "واهتماما" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "يجب الإهتمام بالتعليم", right = "يجب الاهتمام بالتعليم" }]
+negative_examples = ["الاهتمام", "اهتمام"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_INTILAQA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (انطلاق/انطلاقًا)"
+rule_explanation_ar = "المصدر من الفعل الخماسي (انطلق) يُكتب بألف وصل بلا همزة: (انطلاق، الانطلاق، انطلاقًا)."
+pattern_type = "exact_map"
+wrong = ["إنطلاق", "الإنطلاق", "إنطلاقا", "وإنطلاق", "وإنطلاقا", "فإنطلاق"]
+right_map = { "إنطلاق" = "انطلاق", "الإنطلاق" = "الانطلاق", "إنطلاقا" = "انطلاقا", "وإنطلاق" = "وانطلاق", "وإنطلاقا" = "وانطلاقا", "فإنطلاق" = "فانطلاق" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "وإنطلاقا من ذلك", right = "وانطلاقا من ذلك" }]
+negative_examples = ["انطلاق", "الانطلاق"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_IKHTILAF"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (اختلاف)"
+rule_explanation_ar = "مصدر الفعل الخماسي (اختلف) يُكتب بألف وصل بلا همزة: (اختلاف، الاختلاف)."
+pattern_type = "exact_map"
+wrong = ["إختلاف", "إختلافا", "وإختلاف", "بإختلاف"]
+right_map = { "إختلاف" = "اختلاف", "إختلافا" = "اختلافا", "وإختلاف" = "واختلاف", "بإختلاف" = "باختلاف" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "رغم الإختلاف في الرأي", right = "رغم الاختلاف في الرأي" }]
+negative_examples = ["اختلاف", "الاختلاف"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_INTISHAR"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (انتشار)"
+rule_explanation_ar = "مصدر الفعل الخماسي (انتشر) يُكتب بألف وصل بلا همزة: (انتشار، الانتشار)."
+pattern_type = "exact_map"
+wrong = ["إنتشارا"]
+right_map = { "إنتشارا" = "انتشارا" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "سرعة الإنتشار", right = "سرعة الانتشار" }]
+negative_examples = ["انتشار", "الانتشار"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_ISHTIDAD"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (اشتداد)"
+rule_explanation_ar = "مصدر الفعل الخماسي (اشتدّ) يُكتب بألف وصل بلا همزة: (اشتداد، الاشتداد، اشتدادًا)."
+pattern_type = "exact_map"
+wrong = ["إشتداد", "الإشتداد", "إشتدادا", "وإشتداد"]
+right_map = { "إشتداد" = "اشتداد", "الإشتداد" = "الاشتداد", "إشتدادا" = "اشتدادا", "وإشتداد" = "واشتداد" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "مع إشتداد الحر", right = "مع اشتداد الحر" }]
+negative_examples = ["اشتداد", "الاشتداد"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_IQTARAH"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (اقتراح)"
+rule_explanation_ar = "مصدر الفعل الخماسي (اقترح) يُكتب بألف وصل بلا همزة: (اقتراح، الاقتراح، اقتراحات)."
+pattern_type = "exact_map"
+wrong = ["إقتراحا", "إقتراحات", "الإقتراحات"]
+right_map = { "إقتراحا" = "اقتراحا", "إقتراحات" = "اقتراحات", "الإقتراحات" = "الاقتراحات" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "قدّم الإقتراح للجنة", right = "قدّم الاقتراح للجنة" }]
+negative_examples = ["اقتراح", "الاقتراح"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_INTISAR"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (انتصار)"
+rule_explanation_ar = "مصدر الفعل الخماسي (انتصر) يُكتب بألف وصل بلا همزة: (انتصار، الانتصار، انتصارات)."
+pattern_type = "exact_map"
+wrong = ["إنتصارا", "إنتصارات", "الإنتصارات"]
+right_map = { "إنتصارا" = "انتصارا", "إنتصارات" = "انتصارات", "الإنتصارات" = "الانتصارات" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "تحقيق الإنتصار", right = "تحقيق الانتصار" }]
+negative_examples = ["انتصار", "الانتصار"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_IKTISHAF"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (اكتشاف)"
+rule_explanation_ar = "مصدر الفعل الخماسي (اكتشف) يُكتب بألف وصل بلا همزة: (اكتشاف، الاكتشاف، اكتشافات)."
+pattern_type = "exact_map"
+wrong = ["إكتشافا", "إكتشافات", "الإكتشافات"]
+right_map = { "إكتشافا" = "اكتشافا", "إكتشافات" = "اكتشافات", "الإكتشافات" = "الاكتشافات" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "أهمية الإكتشاف العلمي", right = "أهمية الاكتشاف العلمي" }]
+negative_examples = ["اكتشاف", "الاكتشاف"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_IQTISAD"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (اقتصاد)"
+rule_explanation_ar = "مصدر الفعل الخماسي (اقتصد) يُكتب بألف وصل بلا همزة: (اقتصاد، الاقتصاد، اقتصادي)."
+pattern_type = "exact_map"
+wrong = ["الإقتصاد"]
+right_map = { "الإقتصاد" = "الاقتصاد" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "نمو الإقتصاد الوطني", right = "نمو الاقتصاد الوطني" }]
+negative_examples = ["اقتصاد", "الاقتصاد"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_IHTIRAM"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (احترام)"
+rule_explanation_ar = "مصدر الفعل الخماسي (احترم) يُكتب بألف وصل بلا همزة: (احترام، الاحترام)."
+pattern_type = "exact_map"
+wrong = ["إحتراما"]
+right_map = { "إحتراما" = "احتراما" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "الإحترام المتبادل", right = "الاحترام المتبادل" }]
+negative_examples = ["احترام", "الاحترام"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_ISTIFADA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar6"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر السداسي (استفادة)"
+rule_explanation_ar = "مصادر الأفعال السداسية تُكتب بألف وصل بلا همزة: (استفادة، الاستفادة)."
+pattern_type = "exact_map"
+wrong = ["إستفادة", "الإستفادة", "وإستفادة", "للإستفادة"]
+right_map = { "إستفادة" = "استفادة", "الإستفادة" = "الاستفادة", "وإستفادة" = "واستفادة", "للإستفادة" = "للاستفادة" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر السداسي"
+examples = [{ wrong = "للإستفادة من التجربة", right = "للاستفادة من التجربة" }]
+negative_examples = ["استفادة", "الاستفادة"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_ISTIQLAL"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar6"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر السداسي (استقلال)"
+rule_explanation_ar = "مصدر الفعل السداسي (استقلّ) يُكتب بألف وصل بلا همزة: (استقلال، الاستقلال، استقلالية)."
+pattern_type = "exact_map"
+wrong = ["إستقلالية", "الإستقلالية"]
+right_map = { "إستقلالية" = "استقلالية", "الإستقلالية" = "الاستقلالية" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر السداسي"
+examples = [{ wrong = "الإستقلال الكامل", right = "الاستقلال الكامل" }]
+negative_examples = ["استقلال", "الاستقلال"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_ISTITHMAR"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar6"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر السداسي (استثمار)"
+rule_explanation_ar = "مصدر الفعل السداسي (استثمر) يُكتب بألف وصل بلا همزة: (استثمار، الاستثمار، استثمارات)."
+pattern_type = "exact_map"
+wrong = ["إستثمارا", "إستثمارات", "الإستثمارات"]
+right_map = { "إستثمارا" = "استثمارا", "إستثمارات" = "استثمارات", "الإستثمارات" = "الاستثمارات" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر السداسي"
+examples = [{ wrong = "زيادة الإستثمار", right = "زيادة الاستثمار" }]
+negative_examples = ["استثمار", "الاستثمار"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_ISTIQRAR"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar6"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر السداسي (استقرار)"
+rule_explanation_ar = "مصدر الفعل السداسي (استقرّ) يُكتب بألف وصل بلا همزة: (استقرار، الاستقرار)."
+pattern_type = "exact_map"
+wrong = ["بالإستقرار"]
+right_map = { "بالإستقرار" = "بالاستقرار" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر السداسي"
+examples = [{ wrong = "الأمن والإستقرار", right = "الأمن والاستقرار" }]
+negative_examples = ["استقرار", "الاستقرار"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_ISTIDAD"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar6"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر السداسي (استعداد)"
+rule_explanation_ar = "مصدر الفعل السداسي (استعدّ) يُكتب بألف وصل بلا همزة: (استعداد، الاستعداد)."
+pattern_type = "exact_map"
+wrong = ["إستعداد", "إستعدادا", "وإستعداد"]
+right_map = { "إستعداد" = "استعداد", "إستعدادا" = "استعدادا", "وإستعداد" = "واستعداد" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر السداسي"
+examples = [{ wrong = "على إستعداد تام", right = "على استعداد تام" }]
+negative_examples = ["استعداد", "الاستعداد"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_ISTIMAA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (استماع)"
+rule_explanation_ar = "مصدر الفعل الخماسي (استمع) يُكتب بألف وصل بلا همزة: (استماع، الاستماع)."
+pattern_type = "exact_map"
+wrong = ["إستماع", "وإستماع", "للإستماع"]
+right_map = { "إستماع" = "استماع", "وإستماع" = "واستماع", "للإستماع" = "للاستماع" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "الإستماع الجيد", right = "الاستماع الجيد" }]
+negative_examples = ["استماع", "الاستماع"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_ITTIFAQ"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (اتفاق)"
+rule_explanation_ar = "مصدر الفعل الخماسي (اتّفق) يُكتب بألف وصل بلا همزة: (اتفاق، الاتفاق، اتفاقية)."
+pattern_type = "exact_map"
+wrong = ["إتفاق", "الإتفاق", "إتفاقا", "إتفاقية", "الإتفاقية"]
+right_map = { "إتفاق" = "اتفاق", "الإتفاق" = "الاتفاق", "إتفاقا" = "اتفاقا", "إتفاقية" = "اتفاقية", "الإتفاقية" = "الاتفاقية" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "توقيع الإتفاق", right = "توقيع الاتفاق" }]
+negative_examples = ["اتفاق", "الاتفاق"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MASDAR_IQTIRAB"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar5"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في المصدر الخماسي (اقتراب/اعتقاد/اعتبار/انتماء/انسجام)"
+rule_explanation_ar = "مصادر الأفعال الخماسية (اقترب، اعتقد، اعتبر، انتمى، انسجم) تُكتب بألف وصل بلا همزة."
+pattern_type = "exact_map"
+wrong = ["إقتراب", "الإقتراب", "إعتقاد", "إعتبار", "الإعتبار", "إنتماء", "الإنتماء", "إنسجام", "الإنسجام", "إحتفال"]
+right_map = { "إقتراب" = "اقتراب", "الإقتراب" = "الاقتراب", "إعتقاد" = "اعتقاد", "إعتبار" = "اعتبار", "الإعتبار" = "الاعتبار", "إنتماء" = "انتماء", "الإنتماء" = "الانتماء", "إنسجام" = "انسجام", "الإنسجام" = "الانسجام", "إحتفال" = "احتفال" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في مصادر الخماسي"
+examples = [{ wrong = "الإعتبار والإحتفال", right = "الاعتبار والاحتفال" }]
+negative_examples = ["اعتبار", "الانتماء", "الاحتفال"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.MASDAR4_ITQAN"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Masdar4"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في المصدر الرباعي (إتقان/إقناع/إنجاز)"
+rule_explanation_ar = "مصادر الأفعال الرباعية على وزن (إفعال) تبدأ بهمزة قطع مكسورة دائمًا: (إتقان، إقناع، إنجاز)."
+pattern_type = "exact_map"
+wrong = ["الاتقان", "اقناع", "الاقناع", "اقناعهم", "انجازات", "الانجازات"]
+right_map = { "الاتقان" = "الإتقان", "اقناع" = "إقناع", "الاقناع" = "الإقناع", "اقناعهم" = "إقناعهم", "انجازات" = "إنجازات", "الانجازات" = "الإنجازات" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في مصادر الرباعي (إفعال)"
+examples = [{ wrong = "اتقان العمل واقناعهم", right = "إتقان العمل وإقناعهم" }]
+negative_examples = ["إتقان", "إقناع", "إنجاز"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.MASDAR4_IJAZA_ICLAM"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Masdar4"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في المصدر الرباعي (إجازة/إعلام/إنتاج/إرسال)"
+rule_explanation_ar = "مصادر الأفعال الرباعية (أجاز، أعلم، أنتج، أرسل) تُكتب بهمزة قطع مكسورة: (إجازة، إعلام، إنتاج، إرسال)."
+pattern_type = "exact_map"
+wrong = ["اجازة", "الاجازة", "اجازتنا", "الارسال"]
+right_map = { "اجازة" = "إجازة", "الاجازة" = "الإجازة", "اجازتنا" = "إجازتنا", "الارسال" = "الإرسال" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في مصادر الرباعي"
+examples = [{ wrong = "الاجازة والانتاج والاعلام", right = "الإجازة والإنتاج والإعلام" }]
+negative_examples = ["الإجازة", "الإنتاج", "الإعلان"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.MASDAR4_IDAD_ISHAM"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Masdar4"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في المصدر الرباعي (إعداد/إسهام/إدراك/إخراج/إثبات)"
+rule_explanation_ar = "مصادر الأفعال الرباعية (أعدّ، أسهم، أدرك، أخرج، أثبت) تُكتب بهمزة قطع مكسورة."
+pattern_type = "exact_map"
+wrong = ["اعداد", "الاعداد", "اسهام", "الاسهام", "ادراك", "اخراج", "الاخراج", "اثبات", "ارشاد", "الارشاد", "اشراف"]
+right_map = { "اعداد" = "إعداد", "الاعداد" = "الإعداد", "اسهام" = "إسهام", "الاسهام" = "الإسهام", "ادراك" = "إدراك", "اخراج" = "إخراج", "الاخراج" = "الإخراج", "اثبات" = "إثبات", "ارشاد" = "إرشاد", "الارشاد" = "الإرشاد", "اشراف" = "إشراف" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في مصادر الرباعي"
+examples = [{ wrong = "اعداد التقرير وادراك أهميته", right = "إعداد التقرير وإدراك أهميته" }]
+negative_examples = ["إعداد", "إدراك", "إثبات"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.MASDAR4_IDAFA_ITLAQ"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Masdar4"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في المصدر الرباعي (إضافة/إطلاق/إعادة/إدارة)"
+rule_explanation_ar = "مصادر الأفعال الرباعية (أضاف، أطلق، أعاد، أدار) تُكتب بهمزة قطع مكسورة: (إضافة، إطلاق، إعادة، إدارة)."
+pattern_type = "exact_map"
+wrong = ["اطلاق", "اعادة", "ابداء", "اخفاء", "الغاء"]
+right_map = { "اطلاق" = "إطلاق", "اعادة" = "إعادة", "ابداء" = "إبداء", "اخفاء" = "إخفاء", "الغاء" = "إلغاء" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في مصادر الرباعي"
+examples = [{ wrong = "اضافة ميزة واعادة تشغيل", right = "إضافة ميزة وإعادة تشغيل" }]
+negative_examples = ["إضافة", "إعادة", "إدارة"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.MASDAR4_IBDAA_IKMAL"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Masdar4"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في المصدر الرباعي (إبداع/إكمال/إصلاح/إيقاف/إقرار)"
+rule_explanation_ar = "مصادر الأفعال الرباعية (أبدع، أكمل، أصلح، أوقف، أقرّ) تبدأ بهمزة قطع مكسورة."
+pattern_type = "exact_map"
+wrong = ["ابداع", "اكمال", "الاكمال", "اصلاحات", "ايقاف", "الايقاف", "اقرار", "الاقرار", "ايصال", "الايصال"]
+right_map = { "ابداع" = "إبداع", "اكمال" = "إكمال", "الاكمال" = "الإكمال", "اصلاحات" = "إصلاحات", "ايقاف" = "إيقاف", "الايقاف" = "الإيقاف", "اقرار" = "إقرار", "الاقرار" = "الإقرار", "ايصال" = "إيصال", "الايصال" = "الإيصال" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في مصادر الرباعي"
+examples = [{ wrong = "الاصلاح والابداع", right = "الإصلاح والإبداع" }]
+negative_examples = ["الإبداع", "الإصلاح", "الإيقاف"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.IMPERATIVE3_IMLA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Imperative3"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في أمر الثلاثي (واملأ/وامنح/فاجلس/واعمل)"
+rule_explanation_ar = "فعل الأمر من الفعل الثلاثي يُكتب بألف وصل بلا همزة: (واملأ، وامنح، فاجلس، واكتب، واقرأ، وافتح)."
+pattern_type = "exact_map"
+wrong = ["وإملأ", "وإمنح", "فإجلس", "فأجلس", "إملأ", "إمنح", "وإكتب", "وإقرأ", "وإفتح", "إصبر", "وإصبر", "وإحفظ", "إحذر", "وإحذر"]
+right_map = { "وإملأ" = "واملأ", "وإمنح" = "وامنح", "فإجلس" = "فاجلس", "فأجلس" = "فاجلس", "إملأ" = "املأ", "إمنح" = "امنح", "وإكتب" = "واكتب", "وإقرأ" = "واقرأ", "وإفتح" = "وافتح", "إصبر" = "اصبر", "وإصبر" = "واصبر", "وإحفظ" = "واحفظ", "إحذر" = "احذر", "وإحذر" = "واحذر" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في فعل الأمر الثلاثي"
+examples = [{ wrong = "وإملأ الكأس وفإجلس", right = "واملأ الكأس وفاجلس" }]
+negative_examples = ["واملأ", "واجلس", "واكتب", "واقرأ"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.IMPERATIVE3_UNZUR_ISMA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Imperative3"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في أمر الثلاثي (انظر/اسمع/اخرج/اذهب/ابدأ)"
+rule_explanation_ar = "فعل الأمر من الفعل الثلاثي يبدأ بألف وصل لا همزة قطع: (انظر، اسمع، اخرج، اذهب، ابدأ)."
+pattern_type = "exact_map"
+wrong = ["وإسمع", "وإخرج", "إذهب", "وإذهب", "إبدأ", "وإبدأ", "إفعل", "وإفعل", "إترك", "وإترك", "وإستمع"]
+right_map = { "وإسمع" = "واسمع", "وإخرج" = "واخرج", "إذهب" = "اذهب", "وإذهب" = "واذهب", "إبدأ" = "ابدأ", "وإبدأ" = "وابدأ", "إفعل" = "افعل", "وإفعل" = "وافعل", "إترك" = "اترك", "وإترك" = "واترك", "وإستمع" = "واستمع" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في فعل الأمر الثلاثي"
+examples = [{ wrong = "إسمع الكلام وإبدأ العمل", right = "اسمع الكلام وابدأ العمل" }]
+negative_examples = ["اسمع", "ابدأ", "اذهب"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.VERB4_ANAM"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Verb4"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في الفعل الماضي الرباعي (أنعم/أنجز/أعلن/أرسل/أصدر)"
+rule_explanation_ar = "الأفعال الماضية الرباعية المبدوءة بهمزة (على وزن أفعل) تُكتب بهمزة قطع مفتوحة دائمًا."
+pattern_type = "exact_map"
+wrong = ["انعم", "اكدت", "اكدوا"]
+right_map = { "انعم" = "أنعم", "اكدت" = "أكدت", "اكدوا" = "أكدوا" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في الماضي الرباعي"
+examples = [{ wrong = "اعلنت الوزارة واصدرت البيان", right = "أعلنت الوزارة وأصدرت البيان" }]
+negative_examples = ["أعلنت", "أصدرت", "أكدت"]
+
+[[rule]]
+rule_id = "OH.HAMZA.MEDIAL.YULAIM"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Medial > Ya"
+level = "L1"
+severity = "error"
+rule_title_ar = "رسم الهمزة المتوسطة على نبرة (يلائم/ملائم/ملائمة)"
+rule_explanation_ar = "الهمزة المتوسطة المكسورة بعد ألف مد تُرسم على نبرة: (يلائم، تلائم، ملائم، ملائمة، ملائمين، الملائم، الملائمة)."
+pattern_type = "exact_map"
+wrong = ["تلاءم", "ملاءم", "ملاءمة", "الملاءم", "الملاءمة"]
+right_map = { "تلاءم" = "تلائم", "ملاءم" = "ملائم", "ملاءمة" = "ملائمة", "الملاءم" = "الملائم", "الملاءمة" = "الملائمة" }
+source_id = "lisan_rules_v1"
+source_ref_note = "رسم الهمزة المتوسطة المكسورة بعد مد"
+examples = [{ wrong = "هذا لا يلاءم الوقت", right = "هذا لا يلائم الوقت" }]
+negative_examples = ["يلائم", "ملائمة"]
+
+[[rule]]
+rule_id = "OH.HAMZA.MEDIAL.ASILA_WASAIL"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Medial > Ya"
+level = "L1"
+severity = "error"
+rule_title_ar = "رسم الهمزة المتوسطة على نبرة (أسئلة/وسائل/رسائل/فوائد/دلائل/خصائص)"
+rule_explanation_ar = "الهمزة المتوسطة المكسورة تُرسم على نبرة: (أسئلة، وسائل، رسائل، فوائد، دلائل، خصائص، مسائل، حقائق)."
+pattern_type = "exact_map"
+wrong = ["اسألة", "وساءل", "رساءل", "فواءد", "مساءل", "حقاءق", "خصاءص", "دلاءل", "بداءل", "عواءد"]
+right_map = { "اسألة" = "أسئلة", "وساءل" = "وسائل", "رساءل" = "رسائل", "فواءد" = "فوائد", "مساءل" = "مسائل", "حقاءق" = "حقائق", "خصاءص" = "خصائص", "دلاءل" = "دلائل", "بداءل" = "بدائل", "عواءد" = "عوائد" }
+source_id = "lisan_rules_v1"
+source_ref_note = "الهمزة المتوسطة المكسورة في الجموع"
+examples = [{ wrong = "لديه اسئلة عن وساءل النقل", right = "لديه أسئلة عن وسائل النقل" }]
+negative_examples = ["أسئلة", "وسائل", "رسائل"]
+
+[[rule]]
+rule_id = "OH.HAMZA.MEDIAL.QAIMA_DAIMA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Medial > Ya"
+level = "L1"
+severity = "error"
+rule_title_ar = "رسم الهمزة المتوسطة على نبرة (قائمة/دائمة/رائع/فائز/بداية)"
+rule_explanation_ar = "اسم الفاعل من الأجوف (قائمة، دائمة، رائع، فائز، زائر، سائق، عائلة) تُكتب همزته على نبرة."
+pattern_type = "exact_map"
+wrong = ["قاءمة", "داءمة", "داءما", "راءع", "راءعة", "فاءز", "عاءلة", "العاءلة", "زاءر", "ساءق"]
+right_map = { "قاءمة" = "قائمة", "داءمة" = "دائمة", "داءما" = "دائما", "راءع" = "رائع", "راءعة" = "رائعة", "فاءز" = "فائز", "عاءلة" = "عائلة", "العاءلة" = "العائلة", "زاءر" = "زائر", "ساءق" = "سائق" }
+source_id = "lisan_rules_v1"
+source_ref_note = "الهمزة المتوسطة المكسورة في اسم الفاعل"
+examples = [{ wrong = "عمل راءع داءما", right = "عمل رائع دائما" }]
+negative_examples = ["قائمة", "دائما", "رائع"]
+
+[[rule]]
+rule_id = "OH.HAMZA.MEDIAL.BI_A_HAY_A"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Medial > Ya"
+level = "L1"
+severity = "error"
+rule_title_ar = "رسم الهمزة المتوسطة بعد ياء ساكنة على نبرة (بيئة/هيئة/مشيئة/خطيئة)"
+rule_explanation_ar = "الهمزة المتوسطة المفتوحة بعد ياء ساكنة تُرسم على نبرة: (بيئة، هيئة، مشيئة، خطيئة، جريئة، رديئة)."
+pattern_type = "exact_map"
+wrong = ["بيءة", "البيءة", "هيءة", "الهيءة", "مشيءة", "خطيءة", "جريءة", "رديءة"]
+right_map = { "بيءة" = "بيئة", "البيءة" = "البيئة", "هيءة" = "هيئة", "الهيءة" = "الهيئة", "مشيءة" = "مشيئة", "خطيءة" = "خطيئة", "جريءة" = "جريئة", "رديءة" = "رديئة" }
+source_id = "lisan_rules_v1"
+source_ref_note = "الهمزة المتوسطة بعد ياء ساكنة"
+examples = [{ wrong = "حماية البيءة", right = "حماية البيئة" }]
+negative_examples = ["بيئة", "هيئة", "مشيئة"]
+
+[[rule]]
+rule_id = "OH.HAMZA.END.SHAY_DUA_BINA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Final > Line"
+level = "L1"
+severity = "error"
+rule_title_ar = "الهمزة المتطرفة بعد ساكن أو مد تُكتب على السطر (شيء/دعاء/بناء/سماء/قضاء)"
+rule_explanation_ar = "الهمزة المتطرفة بعد حرف ساكن أو ألف مد تُكتب على السطر ولا تُكتب على ياء أو ألف: (شيء، بطء، عبء، دفء، جزء، دعاء، بناء، سماء)."
+pattern_type = "exact_map"
+wrong = ["الشيئ", "عبئ", "كفئ", "جريئ", "مضيئ"]
+right_map = { "الشيئ" = "الشيء", "عبئ" = "عبء", "كفئ" = "كفء", "جريئ" = "جريء", "مضيئ" = "مضيء" }
+source_id = "lisan_rules_v1"
+source_ref_note = "الهمزة المتطرفة بعد حرف ساكن أو ياء مد"
+examples = [{ wrong = "شيئ مليئ بالدفئ", right = "شيء مليء بالدفء" }]
+negative_examples = ["شيء", "مليء", "الدفء"]
+
+[[rule]]
+rule_id = "OH.HAMZA.MEDIAL.RUYA_MUMIN"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Medial > Waw"
+level = "L1"
+severity = "error"
+rule_title_ar = "الهمزة المتوسطة الساكنة بعد ضم تُكتب على واو (رؤية/مؤمن/مؤتمر/مؤسسة/مؤلف)"
+rule_explanation_ar = "الهمزة المتوسطة الساكنة أو المفتوحة بعد ضم تُكتب على واو: (رؤية، مؤمن، مؤتمر، مؤسسة، مؤلف، مؤشر، مؤقت)."
+pattern_type = "exact_map"
+wrong = ["رؤيه", "مؤوسسة", "مؤسسه", "موئمن", "موءمن", "موءسسة", "موءلف", "موءشر", "موءقت"]
+right_map = { "رؤيه" = "رؤية", "مؤوسسة" = "مؤسسة", "مؤسسه" = "مؤسسة", "موئمن" = "مؤمن", "موءمن" = "مؤمن", "موءسسة" = "مؤسسة", "موءلف" = "مؤلف", "موءشر" = "مؤشر", "موءقت" = "مؤقت" }
+source_id = "lisan_rules_v1"
+source_ref_note = "الهمزة المتوسطة بعد ضم"
+examples = [{ wrong = "موءتمر الموءسسة", right = "مؤتمر المؤسسة" }]
+negative_examples = ["مؤتمر", "مؤسسة", "مؤمن"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.NOUNS_COMMON"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Noun"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في أسماء شائعة (أساس/أسباب/أهداف/أفكار/أحداث/أعضاء/أعمال)"
+rule_explanation_ar = "تُثبت همزة القطع في أوائل الأسماء المهموزة وجموع التكسير: (أساس، أسباب، أهداف، أفكار، أحداث، أعضاء، أعمال، أنباء، أرقام، أنواع)."
+pattern_type = "exact_map"
+wrong = ["اهداف", "الاهداف"]
+right_map = { "اهداف" = "أهداف", "الاهداف" = "الأهداف" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في الأسماء وجموع التكسير"
+examples = [{ wrong = "الاهداف والافكار والاسباب", right = "الأهداف والأفكار والأسباب" }]
+negative_examples = ["الأهداف", "الأفكار", "الأسباب"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.PLURALS_MORE"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Plural"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في جموع التكسير (أوقات/أيام/أبناء/أصدقاء/أطباء/أقسام/أشكال)"
+rule_explanation_ar = "تُثبت همزة القطع في أوائل جموع التكسير على وزن (أفعال / أفعلاء): (أوقات، أيام، أبناء، أصدقاء، أطباء، أقسام، أشكال، أطراف، أموال)."
+pattern_type = "exact_map"
+wrong = ["اقسام", "الاقسام", "اطراف", "الاطراف"]
+right_map = { "اقسام" = "أقسام", "الاقسام" = "الأقسام", "اطراف" = "أطراف", "الاطراف" = "الأطراف" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في جموع التكسير"
+examples = [{ wrong = "الاصدقاء والابناء في الايام", right = "الأصدقاء والأبناء في الأيام" }]
+negative_examples = ["الأصدقاء", "الأبناء", "الأيام"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.PLURALS_EXTRA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Plural"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في جموع (أهمية/أولوية/أوضاع/أماكن/أساليب/أبحاث/أخبار)"
+rule_explanation_ar = "تُثبت همزة القطع في: (أهمية، أولوية، أوضاع، أماكن، أساليب، أبحاث، أخبار، أخطاء، أعداد، ألوان)."
+pattern_type = "exact_map"
+wrong = ["اهمية", "الاهمية", "اولوية", "الاولوية", "ابحاث", "الابحاث", "اعدادات"]
+right_map = { "اهمية" = "أهمية", "الاهمية" = "الأهمية", "اولوية" = "أولوية", "الاولوية" = "الأولوية", "ابحاث" = "أبحاث", "الابحاث" = "الأبحاث", "اعدادات" = "إعدادات" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في الأسماء والجموع"
+examples = [{ wrong = "الاهتمام بالابحاث والاخطاء", right = "الاهتمام بالأبحاث والأخطاء" }]
+negative_examples = ["الأبحاث", "الأخطاء", "الأهمية"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.PRONOUN_ANFUS"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Noun"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في (أنفسهم/أنفسنا/أنفسكم/أسرة/أمة/أهل)"
+rule_explanation_ar = "تُثبت همزة القطع في: (أنفسهم، أنفسنا، أنفسكم، أنفسهن، أسرة، الأسرة، أهل، الأهل)."
+pattern_type = "exact_map"
+wrong = ["انفسهم", "انفسنا", "انفسكم", "انفسهن", "اسرتنا", "اهلنا"]
+right_map = { "انفسهم" = "أنفسهم", "انفسنا" = "أنفسنا", "انفسكم" = "أنفسكم", "انفسهن" = "أنفسهن", "اسرتنا" = "أسرتنا", "اهلنا" = "أهلنا" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في الأسماء الشائعة"
+examples = [{ wrong = "الاسرة واهلك وانفسهم", right = "الأسرة وأهلك وأنفسهم" }]
+negative_examples = ["الأسرة", "أهلك", "أنفسهم"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.AL_GHAYR_NA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Noun"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في (أخرى/الأخرى/أخر/أولئك/أولى)"
+rule_explanation_ar = "تُثبت همزة القطع في: (أخرى، الأخرى، أولئك)."
+pattern_type = "exact_map"
+wrong = ["الاخرى", "واولئك", "لاولئك"]
+right_map = { "الاخرى" = "الأخرى", "واولئك" = "وأولئك", "لاولئك" = "لأولئك" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في أسماء الإشارة والوصف"
+examples = [{ wrong = "مرة اخرى لاولئك الطلاب", right = "مرة أخرى لأولئك الطلاب" }]
+negative_examples = ["أخرى", "الأخرى", "أولئك"]
+
+[[rule]]
+rule_id = "OT.TAMARBUTA.COMMON_NOUNS"
+category = "orthography"
+areta_tag = "OT"
+arabigee_path = "Orthography > TaMarbuta > CommonNouns"
+level = "L1"
+severity = "error"
+rule_title_ar = "التاء المربوطة في الأسماء المؤنثة الشائعة"
+rule_explanation_ar = "تُكتب هذه الأسماء المؤنثة بتاء مربوطة (ة) لا هاء (ه): (مكتبة، جامعة، مدينة، دولة، شركة، محكمة، منطقة، تجربة، نتيجة، حقيقة، فكرة، لغة، خطة، قراءة، كتابة)."
+pattern_type = "exact_map"
+wrong = ["مكتبه", "جامعه", "مدينه", "دوله", "شركه", "محكمه", "المحكمه", "منطقه", "تجربه", "نتيجه", "حقيقه", "فكره", "قراءه"]
+right_map = { "مكتبه" = "مكتبة", "جامعه" = "جامعة", "مدينه" = "مدينة", "دوله" = "دولة", "شركه" = "شركة", "محكمه" = "محكمة", "المحكمه" = "المحكمة", "منطقه" = "منطقة", "تجربه" = "تجربة", "نتيجه" = "نتيجة", "حقيقه" = "حقيقة", "فكره" = "فكرة", "قراءه" = "قراءة" }
+source_id = "lisan_rules_v1"
+source_ref_note = "التاء المربوطة مقابل الهاء المربوطة"
+examples = [{ wrong = "الجامعه في المدينه والدوله", right = "الجامعة في المدينة والدولة" }]
+negative_examples = ["الجامعة", "المدينة", "الدولة"]
+
+[[rule]]
+rule_id = "OH.HAMZA.MADDA.COMMON"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Madda"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف المد (آ) في كلمات شائعة (آراء/آثار/آداب/آيات/آمَن/آخَر)"
+rule_explanation_ar = "تُكتب هذه الكلمات بألف مد (آ) لا ألف عادية أو همزة مفردة: (آراء، الآراء، آثار، الآثار، آداب، الآداب، آيات، الآيات، آلاف، الآلاف، آمن، آمنا)."
+pattern_type = "exact_map"
+wrong = ["اراء", "الاراء", "الاداب", "ايات", "الاف", "الالاف"]
+right_map = { "اراء" = "آراء", "الاراء" = "الآراء", "الاداب" = "الآداب", "ايات" = "آيات", "الاف" = "آلاف", "الالاف" = "الآلاف" }
+source_id = "lisan_rules_v1"
+source_ref_note = "رسم همزة المد (آ)"
+examples = [{ wrong = "اراء الناس والاف الكتب", right = "آراء الناس وآلاف الكتب" }]
+negative_examples = ["آراء", "آلاف", "الآداب"]
+
+[[rule]]
+rule_id = "OD.DAD_ZAA.UNAMBIGUOUS"
+category = "orthography"
+areta_tag = "OC"
+arabigee_path = "Orthography > Confusion > DadZaa"
+level = "L1"
+severity = "error"
+rule_title_ar = "التمييز بين الضاد والظاء في الكلمات غير الملتبسة"
+rule_explanation_ar = "ضبط رسم الضاد والظاء في المفردات المحفوظة: (نظام/النظام، عظيم/العظيم، نظيف، موظف/الموظف، انتظار/الانتظار، نظرية/النظرية، محافظة/المحافظة، تفضّل، ضابط، مضمون)."
+pattern_type = "exact_map"
+wrong = ["الموضف", "نضرية", "النضرية", "محافضة", "المحافضة", "تفظل", "مظمون"]
+right_map = { "الموضف" = "الموظف", "نضرية" = "نظرية", "النضرية" = "النظرية", "محافضة" = "محافظة", "المحافضة" = "المحافظة", "تفظل" = "تفضل", "مظمون" = "مضمون" }
+source_id = "lisan_rules_v1"
+source_ref_note = "التمييز بين الضاد والظاء"
+examples = [{ wrong = "النضام الجديد في انتضار الموضفين", right = "النظام الجديد في انتظار الموظفين" }]
+negative_examples = ["النظام", "انتظار", "الموظفين"]
+
+[[rule]]
+rule_id = "OY.ALEF_MAQSURA.EXTRA"
+category = "orthography"
+areta_tag = "OA"
+arabigee_path = "Orthography > AlefMaqsura > Ya"
+level = "L1"
+severity = "error"
+rule_title_ar = "الألف المقصورة (ى) في آخر الكلمات الشائعة (مستشفى/معنى/مبنى/مدى/محتوى/مستوى/سعى)"
+rule_explanation_ar = "تُكتب الألف المقصورة غير المنقوطة (ى) في أواخر هذه الكلمات لا الياء المنقوطة (ي)."
+pattern_type = "exact_map"
+wrong = ["المستشفي", "المحتوي", "مستوي", "المستوي", "المنتدي", "ملتقي", "الملتقي", "مرمي", "المرمي", "منحني", "المنحني"]
+right_map = { "المستشفي" = "المستشفى", "المحتوي" = "المحتوى", "مستوي" = "مستوى", "المستوي" = "المستوى", "المنتدي" = "المنتدى", "ملتقي" = "ملتقى", "الملتقي" = "الملتقى", "مرمي" = "مرمى", "المرمي" = "المرمى", "منحني" = "منحنى", "المنحني" = "المنحنى" }
+source_id = "lisan_rules_v1"
+source_ref_note = "الألف المقصورة غير المنقوطة"
+examples = [{ wrong = "المستشفي والمستوي والمحتوي", right = "المستشفى والمستوى والمحتوى" }]
+negative_examples = ["المستشفى", "المستوى", "المحتوى"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.MAADI_5_6"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Past5_6"
+level = "L1"
+severity = "error"
+rule_title_ar = "ألف الوصل في الأفعال الماضية الخماسية والسداسية"
+rule_explanation_ar = "الأفعال الماضية الخماسية والسداسية تُكتب بألف وصل بلا همزة: (اجتمع، انتقل، انطلق، استخدم، استقبل، استمر، اشترك، اقترب)."
+pattern_type = "exact_map"
+wrong = ["إنطلق", "إشترك", "إعتمد", "إقترح", "إحترم"]
+right_map = { "إنطلق" = "انطلق", "إشترك" = "اشترك", "إعتمد" = "اعتمد", "إقترح" = "اقترح", "إحترم" = "احترم" }
+source_id = "lisan_rules_v1"
+source_ref_note = "ألف الوصل في الماضي الخماسي والسداسي"
+examples = [{ wrong = "إجتمع الفريق وإستمر العمل", right = "اجتمع الفريق واستمر العمل" }]
+negative_examples = ["اجتمع", "استمر", "اقترح"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.PARTICLE_ILAA_AW_AM"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Particle"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في الأدوات الشائعة (أيضًا/إضافةً/أساسًا/أخيرًا/إذن/إذًا)"
+rule_explanation_ar = "تُثبت همزة القطع في أوائل هذه الأدوات والظروف المنوّنة."
+pattern_type = "exact_map"
+wrong = ["اساسا", "اذن"]
+right_map = { "اساسا" = "أساسًا", "اذن" = "إذن" }
+source_id = "lisan_rules_v1"
+source_ref_note = "همزة القطع في الظروف والأدوات"
+examples = [{ wrong = "واخيرا قال ايضا", right = "وأخيرًا قال أيضًا" }]
+negative_examples = ["أيضًا", "أخيرًا", "إذن"]

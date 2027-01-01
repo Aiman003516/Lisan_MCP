@@ -8,75 +8,14 @@ from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
-
-class McpStdioClient:
-    def __init__(self, exe: Path, db: Path, extra_args: list[str] | None = None) -> None:
-        cmd = [str(exe), "--db", str(db)]
-        if extra_args:
-            cmd.extend(extra_args)
-        self.proc = subprocess.Popen(
-            cmd,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            encoding="utf-8",
-            bufsize=1,
-        )
-        self._id = 0
-
-    def request(self, method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
-        self._id += 1
-        payload: dict[str, Any] = {"jsonrpc": "2.0", "id": self._id, "method": method}
-        if params is not None:
-            payload["params"] = params
-        assert self.proc.stdin is not None and self.proc.stdout is not None
-        self.proc.stdin.write(json.dumps(payload, ensure_ascii=False) + "\n")
-        self.proc.stdin.flush()
-        line = self.proc.stdout.readline()
-        if not line:
-            err = self.proc.stderr.read() if self.proc.stderr else ""
-            raise RuntimeError(f"MCP server closed stdout unexpectedly. stderr:\n{err}")
-        return json.loads(line)
-
-    def notify(self, method: str, params: dict[str, Any] | None = None) -> None:
-        payload: dict[str, Any] = {"jsonrpc": "2.0", "method": method}
-        if params is not None:
-            payload["params"] = params
-        assert self.proc.stdin is not None
-        self.proc.stdin.write(json.dumps(payload, ensure_ascii=False) + "\n")
-        self.proc.stdin.flush()
-
-    def initialize(self) -> dict[str, Any]:
-        res = self.request(
-            "initialize",
-            {
-                "protocolVersion": "2025-11-25",
-                "capabilities": {},
-                "clientInfo": {"name": "lisan-eval-runner", "version": "0.1.0"},
-            },
-        )
-        self.notify("notifications/initialized")
-        return res
-
-    def call_tool(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
-        res = self.request("tools/call", {"name": name, "arguments": arguments})
-        content = res["result"]["content"][0]["text"]
-        return json.loads(content)
-
-    def close(self) -> None:
-        try:
-            if self.proc.stdin:
-                self.proc.stdin.close()
-            self.proc.terminate()
-            self.proc.wait(timeout=3)
-        except Exception:
-            self.proc.kill()
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from pipeline.mcp_client import McpStdioClient  # noqa: E402, F401
 
 
 def compute_f_beta(precision: float, recall: float, beta: float = 0.5) -> float:

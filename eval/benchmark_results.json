@@ -1,6 +1,6 @@
 {
-  "db_sha256": "a87ea45bfa34b6be35a106da785f924ad81b37f8c03456689ee7e8c94e3f7624",
-  "exe_sha256": "328739c93a61ac90743479d7b338094b79fc0a238a8caaadb40a2044afed4a49",
+  "db_sha256": "7b072bc44ce273728eee32d9476b0e5600ca0f677f51721e4fd130b1e645497a",
+  "exe_sha256": "bd890b4839afa8957cb349b1c06da30065eed7a6961dd08a2c5870963da055ba",
   "nahw_passage": {
     "dataset": "Nahw-Passage.json",
     "sha256": "97d4f5e0b75ff5848ffdff113a74676c0de607d0bb877e1f26c1bde1585a2208",
@@ -9,42 +9,59 @@
     "total_words": 4771,
     "total_gold_errors": 511,
     "gold_ortho_slice_count": 105,
-    "elapsed_seconds": 2.8,
+    "elapsed_seconds": 1.72,
     "overall": {
-      "tp_span_detected": 44,
-      "tp_exact_correction": 35,
-      "fp": 7,
-      "fn": 467,
-      "precision_detection": 0.8627,
-      "precision_exact_correction": 0.6863,
-      "recall_all_errors": 0.0861,
-      "f0_5_all_errors": 0.3077,
-      "fp_per_1k_words": 1.467
+      "tp_span_detected": 52,
+      "tp_exact_correction": 44,
+      "fp": 8,
+      "fn": 459,
+      "precision_detection": 0.8667,
+      "precision_exact_correction": 0.7333,
+      "recall_all_errors": 0.1018,
+      "f0_5_all_errors": 0.3462,
+      "fp_per_1k_words": 1.677
     },
     "ortho_slice_heuristic": {
       "note": "Heuristic subset of Nahw-Passage items tagged as orthography/hamza/alef/ta-marbuta; reported alongside overall metrics.",
       "gold_count": 105,
-      "tp": 37,
-      "fn": 68,
-      "recall_slice": 0.3524,
-      "f0_5_slice_using_overall_precision": 0.669
+      "tp": 42,
+      "fn": 63,
+      "recall_slice": 0.4,
+      "f0_5_slice_using_overall_precision": 0.7027
     },
     "rule_hits": {
-      "OOV.UNKNOWN_WORD": 26,
+      "OOV.UNKNOWN_WORD": 16,
       "GR.HAMZA.CASE_PRONOUN": 4,
-      "OH.HAMZA.PROPER_NOUN": 3,
+      "OH.HAMZA.WASL.IMPERATIVE3_IMLA": 3,
       "OH.HAMZA.MEDIAL.COMMON": 2,
+      "OH.HAMZA.WASL.DEF_SOCIAL_ECON": 2,
       "OH.HAMZA.FINAL.ON_LINE": 2,
+      "GR.DIPTOTE.TANWEEN_ERROR": 2,
       "OH.HAMZA.QAT.MASDAR_FORM4": 2,
+      "OH.HAMZA.PROPER_NOUN": 2,
+      "OH.HAMZA.FINAL.SHATI_HADII": 1,
+      "OH.HAMZA.QAT.VERB4_ANAM": 1,
       "GR.NUM.HUNDRED_THOUSAND_GENITIVE": 1,
+      "OH.HAMZA.QAT.NOUN_UKHRA_AWWAL": 1,
+      "OH.HAMZA.WASL.MASDAR_INTILAQA": 1,
+      "OH.HAMZA.WASL.MASDAR_ISHTIDAD": 1,
       "GR.NUM.TAMYIZ_11_99": 1,
       "GR.JUSSIVE.AFAL_KHAMSA": 1,
       "OH.HAMZA.FINAL.TANWEEN_AFTER_ALEF": 1,
-      "GR.INNA.PLURAL_CASE": 1
+      "OH.HAMZA.QAT.MASDAR4_ITQAN": 1,
+      "OH.HAMZA.WASL.IBN_BARE": 1,
+      "GR.INNA.PLURAL_CASE": 1,
+      "OH.HAMZA.QAT.NOUN_INSAN_ILAM": 1,
+      "OH.HAMZA.WASL.BARE_FORM8_10": 1,
+      "OH.HAMZA.WASL.MASDAR_IQTIRAB": 1,
+      "OH.HAMZA.END.SHAY_DUA_BINA": 1,
+      "GR.SUBJUNCTIVE.AFAL_KHAMSA": 1
     },
     "rule_false_positives": {
-      "OOV.UNKNOWN_WORD": 4,
-      "PC.SPACE_BEFORE_PUNCT": 3
+      "OOV.UNKNOWN_WORD": 3,
+      "PC.SPACE_BEFORE_PUNCT": 3,
+      "OT.TAMARBUTA.COMMON_NOUNS": 1,
+      "GR.ALIF_FARIQA.MISSING_PLURAL": 1
     },
     "true_positives": [
       {
@@ -65,7 +82,7 @@
       },
       {
         "passage_id": 7,
-        "rule_id": "OOV.UNKNOWN_WORD",
+        "rule_id": "OH.HAMZA.WASL.DEF_SOCIAL_ECON",
         "original": "الإهتمام",
         "suggestion": "الاهتمام",
         "gold_correction": "الاهتمام",
@@ -73,11 +90,11 @@
       },
       {
         "passage_id": 7,
-        "rule_id": "OOV.UNKNOWN_WORD",
+        "rule_id": "OH.HAMZA.FINAL.SHATI_HADII",
         "original": "هادىء",
-        "suggestion": "هادى",
+        "suggestion": "هادئ",
         "gold_correction": "هادئ",
-        "exact_correction_match": false
+        "exact_correction_match": true
       },
       {
         "passage_id": 9,
@@ -85,6 +102,14 @@
         "original": "سؤ",
         "suggestion": "سوء",
         "gold_correction": "سوء",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 9,
+        "rule_id": "OH.HAMZA.QAT.VERB4_ANAM",
+        "original": "انعم",
+        "suggestion": "أنعم",
+        "gold_correction": "أنعم",
         "exact_correction_match": true
       },
       {
@@ -105,7 +130,7 @@
       },
       {
         "passage_id": 14,
-        "rule_id": "OOV.UNKNOWN_WORD",
+        "rule_id": "OH.HAMZA.WASL.IMPERATIVE3_IMLA",
         "original": "وإملأ",
         "suggestion": "واملأ",
         "gold_correction": "واملأ",
@@ -113,7 +138,7 @@
       },
       {
         "passage_id": 15,
-        "rule_id": "OOV.UNKNOWN_WORD",
+        "rule_id": "OH.HAMZA.WASL.IMPERATIVE3_IMLA",
         "original": "وإمنح",
         "suggestion": "وامنح",
         "gold_correction": "وامنح",
@@ -121,7 +146,7 @@
       },
       {
         "passage_id": 16,
-        "rule_id": "OOV.UNKNOWN_WORD",
+        "rule_id": "OH.HAMZA.WASL.IMPERATIVE3_IMLA",
         "original": "فإجلس",
         "suggestion": "فاجلس",
         "gold_correction": "فاجلس",
@@ -176,6 +201,22 @@
         "exact_correction_match": true
       },
       {
+        "passage_id": 28,
+        "rule_id": "OH.HAMZA.QAT.NOUN_UKHRA_AWWAL",
+        "original": "ابناء",
+        "suggestion": "أبناء",
+        "gold_correction": "أبناء",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 30,
+        "rule_id": "GR.DIPTOTE.TANWEEN_ERROR",
+        "original": "خضراءً",
+        "suggestion": "خضراءَ",
+        "gold_correction": "خضراءَ",
+        "exact_correction_match": true
+      },
+      {
         "passage_id": 31,
         "rule_id": "OH.HAMZA.FINAL.ON_LINE",
         "original": "شيئ",
@@ -185,7 +226,7 @@
       },
       {
         "passage_id": 39,
-        "rule_id": "OOV.UNKNOWN_WORD",
+        "rule_id": "OH.HAMZA.WASL.MASDAR_INTILAQA",
         "original": "وإنطلاقًا",
         "suggestion": "وانطلاقا",
         "gold_correction": "وانطلاقًا",
@@ -201,7 +242,7 @@
       },
       {
         "passage_id": 45,
-        "rule_id": "OOV.UNKNOWN_WORD",
+        "rule_id": "OH.HAMZA.WASL.MASDAR_ISHTIDAD",
         "original": "إشتدادًا",
         "suggestion": "اشتدادا",
         "gold_correction": "اشتدادًا",
@@ -296,6 +337,30 @@
         "exact_correction_match": false
       },
       {
+        "passage_id": 66,
+        "rule_id": "OH.HAMZA.QAT.MASDAR4_ITQAN",
+        "original": "اقناعهم",
+        "suggestion": "إقناعهم",
+        "gold_correction": "إقناعهم",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 66,
+        "rule_id": "GR.DIPTOTE.TANWEEN_ERROR",
+        "original": "عواملا",
+        "suggestion": "عواملَ",
+        "gold_correction": "عواملُ",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 68,
+        "rule_id": "OH.HAMZA.WASL.IBN_BARE",
+        "original": "إبنه",
+        "suggestion": "ابنه",
+        "gold_correction": "ابنه",
+        "exact_correction_match": true
+      },
+      {
         "passage_id": 70,
         "rule_id": "GR.INNA.PLURAL_CASE",
         "original": "الكثيرون",
@@ -329,7 +394,7 @@
       },
       {
         "passage_id": 81,
-        "rule_id": "OH.HAMZA.PROPER_NOUN",
+        "rule_id": "OH.HAMZA.QAT.NOUN_INSAN_ILAM",
         "original": "الارهاب",
         "suggestion": "الإرهاب",
         "gold_correction": "الإرهاب",
@@ -337,7 +402,7 @@
       },
       {
         "passage_id": 82,
-        "rule_id": "OOV.UNKNOWN_WORD",
+        "rule_id": "OH.HAMZA.WASL.BARE_FORM8_10",
         "original": "إنتشار",
         "suggestion": "انتشار",
         "gold_correction": "انتشار",
@@ -345,7 +410,7 @@
       },
       {
         "passage_id": 87,
-        "rule_id": "OOV.UNKNOWN_WORD",
+        "rule_id": "OH.HAMZA.WASL.DEF_SOCIAL_ECON",
         "original": "الإهتمام",
         "suggestion": "الاهتمام",
         "gold_correction": "الاهتمام",
@@ -361,7 +426,7 @@
       },
       {
         "passage_id": 90,
-        "rule_id": "OOV.UNKNOWN_WORD",
+        "rule_id": "OH.HAMZA.WASL.MASDAR_IQTIRAB",
         "original": "الإقتراب",
         "suggestion": "الاقتراب",
         "gold_correction": "الاقتراب",
@@ -392,11 +457,27 @@
         "exact_correction_match": true
       },
       {
+        "passage_id": 95,
+        "rule_id": "OH.HAMZA.END.SHAY_DUA_BINA",
+        "original": "عبئ",
+        "suggestion": "عبء",
+        "gold_correction": "عبء",
+        "exact_correction_match": true
+      },
+      {
         "passage_id": 97,
         "rule_id": "OH.HAMZA.QAT.MASDAR_FORM4",
         "original": "اتقان",
         "suggestion": "إتقان",
         "gold_correction": "إتقان",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 100,
+        "rule_id": "GR.SUBJUNCTIVE.AFAL_KHAMSA",
+        "original": "يتفوَّقون",
+        "suggestion": "يتفوقوا",
+        "gold_correction": "يتفوَّقوا",
         "exact_correction_match": true
       }
     ],
@@ -408,14 +489,6 @@
         "suggestion": "واستهزئوا",
         "explanation": "كلمة غير مُثبَتة في المعجم المحلي",
         "context": "لبث اليهود على مكرهم حتى جاء الإسلام، وبُعِث محمدًا صلى الله عليه وسلم، وكانوا يعرفوه كما يعرفوا أبناؤهم، فكذَّبوه وآذوه واستهزءوا به، وهموا بقتله، وألبوا عليه "
-      },
-      {
-        "passage_id": 14,
-        "rule_id": "OOV.UNKNOWN_WORD",
-        "original": "مادمت",
-        "suggestion": "ما دمت",
-        "explanation": "كلمة غير مُثبَتة في المعجم المحلي",
-        "context": "غنِّي أيها الطائر كما يحلوا لك الغناء، وإملأ الدنيا بصوتك العذب، والتقط الحب اللذيذ، واشرب من الماء حتى ترتوِ فأنت لا تبالِ بالمشقة والتعب في سبيل الحرية والانط"
       },
       {
         "passage_id": 24,
@@ -450,6 +523,22 @@
         "context": "يمتاز المصري بأنه صبورًا على الشدائد بسام للحياة حتى في أوقات المحن مفراح لنعم الله حذر خداع الآخرون، خبير بألاعيب الاستعمار فقد كان – وما يزال- بناءًا الحضارة "
       },
       {
+        "passage_id": 69,
+        "rule_id": "OT.TAMARBUTA.COMMON_NOUNS",
+        "original": "فكره",
+        "suggestion": "فكرة",
+        "explanation": "التاء المربوطة في الأسماء المؤنثة الشائعة",
+        "context": "ما أروع تدبر أقوال الحكماء، ونعم سلوكًا العمل بها، فلنتدبر سويًّا – يا بني- هذا القول البليغ للحسن ابن سهل: ثلاثة حقائق لا يصلح فسادهن شيء من الحيل: العداوة بين"
+      },
+      {
+        "passage_id": 73,
+        "rule_id": "GR.ALIF_FARIQA.MISSING_PLURAL",
+        "original": "يبتكرو",
+        "suggestion": "يبتكروا",
+        "explanation": "إثبات الألف الفارقة بعد واو الجماعة",
+        "context": "إن التلوث مشكلة خطيرة تهدِّد الكائنات الحية جميعها وبخاصة الإنسان، وقد قال بعض الباحثين: علينا أن نحمِ البيئة من الإنسان؛ حيث أصبح خَطر على البيئة فإننا نعيش عا"
+      },
+      {
         "passage_id": 94,
         "rule_id": "OOV.UNKNOWN_WORD",
         "original": "إقتداءا",
@@ -466,16 +555,15 @@
     "license_spdx": "CC-BY-4.0",
     "verses_evaluated": 5866,
     "total_words": 75883,
-    "elapsed_seconds": 4.41,
+    "elapsed_seconds": 2.11,
     "bracketed_protected_violations": 0,
     "bracketed_violation_samples": [],
-    "unbracketed_total_triggers": 54,
-    "unbracketed_triggers_per_1k_words": 0.712,
+    "unbracketed_total_triggers": 53,
+    "unbracketed_triggers_per_1k_words": 0.698,
     "unbracketed_by_rule": {
       "OOV.UNKNOWN_WORD": 35,
       "OA.YEH.FUNCTION_WORDS": 17,
-      "OH.HAMZA.PROPER_NOUN": 1,
-      "GR.JUSSIVE.LA_NAHIYA": 1
+      "OH.HAMZA.PROPER_NOUN": 1
     },
     "unbracketed_samples": [
       {
@@ -587,14 +675,13 @@
     "license_spdx": "CC-BY-4.0",
     "verses_evaluated": 5866,
     "total_words": 76246,
-    "elapsed_seconds": 4.82,
+    "elapsed_seconds": 3.77,
     "bracketed_protected_violations": 0,
     "bracketed_violation_samples": [],
-    "unbracketed_total_triggers": 20,
-    "unbracketed_triggers_per_1k_words": 0.262,
+    "unbracketed_total_triggers": 19,
+    "unbracketed_triggers_per_1k_words": 0.249,
     "unbracketed_by_rule": {
       "OOV.UNKNOWN_WORD": 18,
-      "GR.JUSSIVE.LA_NAHIYA": 1,
       "STYLE.REPEAT_WORD": 1
     },
     "unbracketed_samples": [
@@ -657,11 +744,6 @@
         "rule_id": "OOV.UNKNOWN_WORD",
         "original": "والمؤتفكة",
         "suggestion": null
-      },
-      {
-        "rule_id": "GR.JUSSIVE.LA_NAHIYA",
-        "original": "تبكون",
-        "suggestion": "تبكوا"
       },
       {
         "rule_id": "OOV.UNKNOWN_WORD",

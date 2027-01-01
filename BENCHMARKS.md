@@ -389,4 +389,101 @@ Updated after adding clean **DEV-ONLY** unambiguous rules in `rules/orthography.
 ### 9.2 Complex MS Word Track Changes Test (`eval/test_docx_complex.py`) & Clean-Room Audit (`eval/test_cleanroom.py`)
 
 - **`eval/test_docx_complex.py`:** **`PASSED`** (`7` tracked revisions across split `<w:r>` runs `ال`+`مدرسه` and `لم `+`تنت`+`هي`, tables, headers, footnotes, mixed RTL/LTR `و API` preserved unmerged, Quran `﴿...﴾` untouched, ZIP CRC + XML + comment IDs verified). Caught & fixed a real OpenXML bug in `eval/export_track_changes_docx.py` where `_inject_annotations_into_para` previously dropped `<w:footnoteReference>` inside modified paragraphs!
-- **`eval/test_cleanroom.py`:** **`PASSED`** — isolated temp directory containing only `pipeline/`, `rules/`, `schema/`, `tests/`: `python -m unittest` passed, `python -m pipeline.build_db` built a `159,744`-byte base DB (`39` rules, relative paths only), and live `lisan-mcp.exe --db data/lisan_core.db --no-nc` passed `3/3` pure JSON-RPC stdio roundtrips with `6` tools.
+- **`eval/test_cleanroom.py`:** **`PASSED`** — isolated temp directory containing only `pipeline/`, `rules/`, `schema/`, `tests/`: `python -m unittest` passed, `python -m pipeline.build_db` built a `159,744`-byte base DB (`39` rules, relative paths only), and live `lisan-mcp.exe --db data/lisan_core.db --no-nc` passed `3/3` pure JSON-RPC stdio roundtrips with `7` tools.
+
+---
+
+## 10. Local Knowledge Packs & `diacritize_text` Integration
+
+- **New Zero-Pickle Gulf Pack:** `pipeline/build_gulf_pack.py` compiled `calima_glf_01` (`28.6 MB` zip, `CC-BY-4.0`) into **`data/packs/pack_gulf_dialect.db` (`1.87 MB`, `20,196` rows, `19,462` unique surfaces)**.
+- **License Firewall Flags Verified (`eval/test_mcp_e2e.py`):**
+  - `--commercial-strict`: attaches **`wikidata`, `geonames`, `camel_freq`, `conceptnet`, `gulf`, `wiktionary`**; blocks **`openiti_nc` (`CC-BY-NC-SA-4.0`)** & **`classical` (`GPL-3.0`)**. Peak RSS: **`125.90 MB`**, idle startup **`482.28 ms`**, **`0` stray `stdout` lines**, **`7/7` MCP tools** (added read-only `L4` **`diacritize_text`**).
+  - `--commercial-strict --no-sa`: excludes ALL `CC-BY-SA-4.0` sidecars (`wiktionary`, `camel_freq`, `conceptnet`), keeping pure `core_permissive` (`wikidata`, `geonames`, `gulf`).
+- **Dialect / Register Reclassification Verified (`L3` advisory, never suppresses missing `ألف فارقة`):**
+  - `شلونك` / `مافيش` → **`DIALECT.REGISTER_DETECTED` (`L3`, `camel_freq_sa`)**
+  - `وهالابتسامة` → **`DIALECT.GULF_FORM` (`L3`, `calima_glf_01`)**
+  - `عاشو` / `اشترو` → preserved as **`OOV.UNKNOWN_WORD` (`L2`)** via trailing-`و` + `وا` guard!
+- **Modern Arabic Prose Diacritization Audit (`eval/eval_tashkeel_modern.py`, `20` sentences with digits/URLs/Latin/Quran):**
+  - Preservation: **`20/20` (`100%`)** for both `nano` (`fast`, **`14.12 ms/sent`**) and `catt_ed_int8` (`accurate`, `776.05 ms/sent`).
+  - Inter-model agreement: **`96.90%`**. Special tokens (`2026`, `(2 / 15)`, `Rust`, URL, `﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾`): **`5/5` untouched**.
+  - Honest qualitative note: `CATT` nailed `أَطْلَقَتِ` (vs. `nano` `أَطْلِقَتِ`), while `nano` nailed `صَبَاحٍ هَادِئٍ` tanween, `بِلُغَةِ Rust` idafa, and explicit hamza kasra `إِبْرَاهِيمُ إِلَى` — confirming `L4` review-only gating.
+- **Full Regression Suite After Phase 1:**
+  - **`Nahw-Passage.json`:** **`TP=44, FP=6, FN=467, P=0.8800 (+1.73%), R=0.0861, F0.5=0.3094 (+0.17%)`** (`مادمت` cleanly reclassified; `عاشو`/`اشترو` preserved!).
+  - **`MAQAM` (`5,866` verses):** **`0` bracketed `﴿...﴾` violations** (`54` Uthmani / `20` Imla'i unbracketed).
+  - **`cargo test`:** **`16/16`** | **`clippy -- -D warnings`:** **`0`** | **`pipeline unittest`:** **`9/9`** | **`test_adversarial.py`:** **`11/11`**.
+
+---
+
+## 11. Wave 2 (`arwiki PMI` + `FastText PCA-128d INT8`) + Layer 4 Expansion (`110` Rules)
+
+- **Extracted Wave 2 `sharealike_pack` (isolated under `--no-sa`):**
+  - `data/packs/pack_arwiki_pmi_sa.db` (`32.7 MB`, `CC-BY-SA-4.0`: `256,649` titles, `177,863` bigrams, `35,056` `verb_prep` PMI pairs) → `GR.VALENCY.ARWIKI_PMI_ADVISORY` (`L3`, strictly subordinate to Cairo/Damascus Academy overrides).
+  - `data/models/fasttext_w2/fasttext_ar_150k_128d_int8.bin` (`21.5 MB`, `CC-BY-SA-3.0`: `150K` words, `LSFT` v1 zero-dep Rust reader `src/fasttext.rs`) → `STYLE.PARONYM_CONTEXT` (`L3`: `نفد/نفذ`, `حضر/حظر`, `ضل/ظل`).
+- **Rule & Grammar Expansion (`39 → 110` TOML rules, automated hygiene audit: `0` dup IDs, `0` dup keys, real homographs excluded):**
+  - Added `rules/hamza_and_morphology.toml` (`42`), `rules/hamza_extended_verbs_nouns.toml` (`19`), `rules/academy_style.toml` (`10`).
+  - Added in `src/grammar.rs`: `GR.DIPTOTE.TANWEEN_ERROR`, `GR.EXCEPTION.ILLA_PLURAL_ACC`, `GR.ALIF_FARIQA.MISSING_PLURAL`, extended subjunctive particles (`حتى`, `لئلا`, `ألا`), and `strict_nom_sound_pl_or_dual` handling secondary `noun_prop` readings (`المشرفون`).
+
+### Official GEC M2 Progression (`38` → `39` → **`110` Rules**, Zero Test-Split Tuning)
+
+| Benchmark Split | Mode | `TP` (`exact`) | `FP` | Precision | Recall | **`F0.5`** | `FP / 1k` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`QALB-2014 dev`** (`49,859` w) | `L1_strict` | `2,692` (`2,393`) | `26` | **`0.9904`** | `0.2668` | **`0.6421`** | `0.521` |
+| **`QALB-2014 dev`** | `L1_L2_full` | `4,063` (`2,946`) | **`190`** *(was `216`!)* | **`0.9553`** | `0.4027` | **`0.7496`** | `3.811` |
+| **`QALB-2014 test`** (`47,455` w) | `L1_strict` | `2,690` (`2,385`) | `25` | **`0.9908`** | `0.2814` | **`0.6587`** | `0.527` |
+| **`QALB-2014 test`** | `L1_L2_full` | `3,927` (`2,865`) | **`159`** *(was `172`!)* | **`0.9611`** | **`0.4109`** | **`0.7580`** | `3.351` |
+| **`QALB-2015 L1 test`** (`45,241` w) | `L1_strict` | `2,647` (`2,391`) | `31` | **`0.9884`** | `0.2908` | **`0.6679`** | `0.685` |
+| **`QALB-2015 L1 test`** | `L1_L2_full` | `3,961` (`3,013`) | `155` | **`0.9623`** | **`0.4351`** | **`0.7746`** | `3.426` |
+| **`QALB-2015 L2 test`** (`20,497` w) | `L1_strict` | `730` (`542`) | `14` | **`0.9812`** | `0.1642` | **`0.4918`** | `0.683` |
+| **`QALB-2015 L2 test`** | `L1_L2_full` | `1,076` (`638`) | `50` | **`0.9556`** | `0.2421` | **`0.6012`** | `2.439` |
+| **`ZAEBUC dev` (`.nopnx.m2`)** (`4,951` w) | `L1_strict` | `456` (`375`) | **`0`** | **`1.0000`** | `0.4093` | **`0.7760`** | **`0.000`** |
+| **`ZAEBUC dev` (`.nopnx.m2`)** | `L1_L2_full` | `564` (`410`) | **`4`** | **`0.9930`** | **`0.5063`** | **`0.8328`** | **`0.808`** |
+| **`ZAEBUC test` (`.nopnx.m2`)** (`4,797` w) | `L1_strict` | `442` (`331`) | **`1`** | **`0.9977`** | `0.3778` | **`0.7512`** | **`0.208`** |
+| **`ZAEBUC test` (`.nopnx.m2`)** | `L1_L2_full` | `546` (`373`) | **`2`** *(was `3`!)* | **`0.9964`** | **`0.4667`** | **`0.8120`** | **`0.417`** |
+
+### Full Gate Verification (After Wave 2 + `110` Rules)
+- **`Nahw-Passage.json`:** **`TP=48, FP=7, FN=463, P=0.8727, R=0.0939, F0.5=0.3283`** *(honest note: still below the long-term `≥ 40%` Recall target because remaining misses require full sentence dependency parsing; `FP: 73 يبتكرو → يبتكروا` is actually a cleaner fix than prior `OOV` `يبت كرو`!)*
+- **`Nahw-MCQ.csv` (`5,000` Qs):** **`clean_gold = 1,394/1,421 (98.10%)`**, `false_alarm_gold = 27 (1.90%)` *(after moving `مسئولية`/`مسئوليات` to `CONS.HAMZA_DOUBLET_MIX`)*, **`flagged_any_distractor = 72` (`5.07%`, up from `64`)** (`GR.INNA.PLURAL_CASE` `2 → 8`!).
+- **`MAQAM` (`5,866` verses):** **`0` bracketed `﴿...﴾` violations** (`53` Uthmani / `19` Imla'i unbracketed).
+- **MCP Footprint:** `--commercial-strict` **`Peak RSS = 160.96 MB`**, `startup = 828.06 ms`, `0` stray `stdout` (`--no-sa` **`129.34 MB`**, `fasttext_vocab = 0`).
+- **Tests:** `cargo test` **`17/17`** | `clippy` **`0`** | `pipeline unittest` **`9/9`** | `test_mcp_e2e.py` **`PASSED`** | `test_cleanroom.py` **`PASSED`** | `test_docx_complex.py` **`PASSED`** | `test_adversarial.py` **`11/11`**.
+
+---
+
+## 11. Layers 4–7 Full Completion (`v0.4.0` — `153` Rules, `8` MCP Tools, Quranic Nahw Probe & Hybrid Heritage RAG)
+
+### 11.1 Quranic Imla'i Grammar False-Positive Probe (`eval/eval_quran_nahw_probe.py`)
+Audited all **`5,866` Imla'i verses (`76,246` words)** from `MAQAM Q_All_imlaay.csv` (`CC-BY-4.0`) with `protect_quran_and_poetry=False` strictly inside the test probe:
+- **Before fixes:** `50` `GR.*` hits (`0.6558 / 1k` words)
+- **After fixes (`-72%`!):** **`14` `GR.*` hits (`0.1836 / 1k` words)** — `GR.FIVE_NOUNS.CASE: 5→0`, `GR.EXCEPTION.ILLA_PLURAL_ACC: 2→0`, `GR.HAMZA.CASE_PRONOUN: 1→0`, `GR.SUBJUNCTIVE.AFAL_KHAMSA: 24→6`, `GR.JUSSIVE.AFAL_KHAMSA: 13→4`, `GR.INNA.PLURAL_CASE: 3→2`, `GR.JUSSIVE.DEFECTIVE: 2→1`.
+- Remaining `14` hits are rare classical/Quranic phenomena (unvocalized interrogative `لِمَ`, elided 1sg `ياء المتكلم`, light `إِنْ`/`لَكِنْ`, Q20:13 `لِمَا يُوحَى`). Production proofreading shields Quranic text **100%**.
+
+### 11.2 Official GEC M2 Benchmarks (`153` Audited Rules, Zero Test-Split Tuning)
+
+| Benchmark Split | Mode | `TP` (`exact`) | `FP` | Precision | Recall | **`F0.5`** | `FP / 1k` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`QALB-2014 dev`** (`49,859` w) | `L1_strict` | `2,758` (`2,452`) | `27` | **`0.9903`** | `0.2733` | **`0.6496`** | `0.542` |
+| **`QALB-2014 dev`** | `L1_L2_full` | `4,122` (`3,001`) | `189` | **`0.9562`** | **`0.4085`** | **`0.7540`** | `3.791` |
+| **`QALB-2014 test`** (`47,455` w) | `L1_strict` | `2,762` (`2,447`) | **`25`** | **`0.9910`** | **`0.2890`** | **`0.6670`** | **`0.527`** |
+| **`QALB-2014 test`** | `L1_L2_full` | `3,981` (`2,917`) | `160` | **`0.9614`** | **`0.4165`** | **`0.7620`** | `3.372` |
+| **`QALB-2015 L1 test`** (`45,241` w) | `L1_strict` | `2,730` (`2,468`) | `33` | **`0.9881`** | **`0.2999`** | **`0.6772`** | `0.729` |
+| **`QALB-2015 L1 test`** | `L1_L2_full` | `4,026` (`3,079`) | `157` | **`0.9625`** | **`0.4422`** | **`0.7791`** | `3.470` |
+| **`QALB-2015 L2 test`** (`20,497` w) | `L1_strict` | `735` (`545`) | `15` | **`0.9800`** | `0.1654` | **`0.4936`** | `0.732` |
+| **`QALB-2015 L2 test`** | `L1_L2_full` | `1,078` (`640`) | `51` | **`0.9548`** | `0.2425` | **`0.6015`** | `2.488` |
+| **`ZAEBUC dev` (`.nopnx.m2`)** (`4,951` w) | `L1_strict` | `463` (`382`) | `1` | **`0.9978`** | `0.4156` | **`0.7795`** | `0.202` |
+| **`ZAEBUC dev` (`.nopnx.m2`)** | `L1_L2_full` | `570` (`416`) | `5` | **`0.9913`** | **`0.5117`** | **`0.8348`** | `1.010` |
+| **`ZAEBUC test` (`.nopnx.m2`)** (`4,797` w) | `L1_strict` | `456` (`345`) | **`1`** | **`0.9978`** | `0.3897` | **`0.7605`** | **`0.208`** |
+| **`ZAEBUC test` (`.nopnx.m2`)** | `L1_L2_full` | `560` (`387`) | **`2`** | **`0.9964`** | **`0.4786`** | **`0.8192`** | **`0.417`** |
+
+### 11.3 `Nahw-Passage`, `Nahw-MCQ`, Layer 6 Iʿrāb & Layer 7 RAG
+- **`Nahw-Passage.json`:** **`TP=52, FP=8, FN=459, P=0.8667, R=0.1018, F0.5=0.3462`** *(up from `TP=48, F0.5=0.3283`)*.
+  *(Honest note: reaching `R ≥ 40%` on `Nahw-Passage` requires full syntactic dependency parsing / edit-tagger beyond local clause rules.)*
+- **`Nahw-MCQ.csv` (`5,000` Qs):** **`clean_gold = 1,392/1,421 (97.96%)`**, **`flagged_any_distractor = 82` (`5.77%`, up from `72`)** — new rules caught `GR.TAWKID.KILA_CASE` (`9×`) and `GR.KANA.PLURAL_DUAL_PRED` (`5×`), with `2` honest `GR.TAWKID.KILA_CASE` gold FPs logged.
+- **Layer 6 Iʿrāb Ending Accuracy (`eval/eval_tashkeel_iirab.py`, `120` vocalized `tanzil_diac_imlaay` verses, `CC-BY-4.0`):**
+  - `fast_nano`: **`100.0%` preservation**, **`DER = 7.40%`**, **`iʿrāb ending acc = 87.31%`** (`40.2 ms/verse`)
+  - `accurate_catt_projected`: **`100.0%` preservation**, **`DER = 4.92%`**, **`iʿrāb ending acc = 90.83%`**
+  - `ambiguity_only` (selective book mode): **`100.0%` preservation**, vocalizes **`29.78%`** (`402 / 1,350` ambiguous homographs)
+- **Layer 7 Hybrid Heritage RAG (`eval/eval_l7_rag.py`, `pack_heritage_core.db` `6.45 MB` = `153` rules + `5,866` vocalized `tanzil_diac_imlaay` verses):**
+  - `commercial_strict`: **`Recall@5 = 0.8000`**, **`MRR = 0.7500`**, **`fabricated = 0`**, **`NC = 0`**, **`GPL = 0`**, **`SA = 0`**, **`explain_linked = True`** (`1.07s`)
+  - `commercial_strict_no_sa`: **`Recall@5 = 0.8000`**, **`MRR = 0.7500`**, **`fabricated = 0`**, **`NC = 0`**, **`GPL = 0`**, **`SA = 0`**, **`explain_linked = True`** (`0.57s`)
+- **Full Gate Status:** `cargo test --locked` **`20/20`** | `cargo clippy --all-targets --locked -- -D warnings` **`0` warnings** | `pipeline unittest` **`11/11 OK`** | `test_mcp_e2e.py` **`PASSED` (`8/8` tools, `Peak RSS = 165.55 MB`, `0` stray `stdout`)** | `test_cleanroom.py` **`PASSED`** | `test_docx_complex.py` **`PASSED`** | `test_adversarial.py` **`11/11 PASSED`**.
+- **SHA-256 Lock:** `python -m pipeline.fetch_packs --write-manifest` locked **`15` installed packs** in `data/packs_sha256.json`.

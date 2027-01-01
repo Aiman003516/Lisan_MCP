@@ -9,10 +9,11 @@ use anyhow::{Context, Result};
 use rmcp::{transport::stdio, ServiceExt};
 
 use lisan_mcp::brain_a::BrainA;
-use lisan_mcp::db::LisanDb;
+use lisan_mcp::db::{LicensePolicy, LisanDb};
+use lisan_mcp::fasttext::FastText;
+use lisan_mcp::layers::build_default_pipeline;
 use lisan_mcp::morph::MorphAnalyzer;
 use lisan_mcp::oov::load_glossary_toml;
-use lisan_mcp::rules::RuleEngine;
 use lisan_mcp::server::LisanServer;
 
 struct CliArgs {
@@ -21,7 +22,14 @@ struct CliArgs {
     wiktionary_db: Option<PathBuf>,
     openiti_nc_db: Option<PathBuf>,
     wikidata_db: Option<PathBuf>,
-    no_nc: bool,
+    geonames_db: Option<PathBuf>,
+    camel_freq_db: Option<PathBuf>,
+    conceptnet_db: Option<PathBuf>,
+    gulf_db: Option<PathBuf>,
+    arwiki_db: Option<PathBuf>,
+    heritage_db: Option<PathBuf>,
+    fasttext_bin: Option<PathBuf>,
+    policy: LicensePolicy,
     glossary_path: Option<PathBuf>,
 }
 
@@ -32,7 +40,14 @@ fn parse_cli_args() -> CliArgs {
     let mut wiktionary_db: Option<PathBuf> = None;
     let mut openiti_nc_db: Option<PathBuf> = None;
     let mut wikidata_db: Option<PathBuf> = None;
-    let mut no_nc = false;
+    let mut geonames_db: Option<PathBuf> = None;
+    let mut camel_freq_db: Option<PathBuf> = None;
+    let mut conceptnet_db: Option<PathBuf> = None;
+    let mut gulf_db: Option<PathBuf> = None;
+    let mut arwiki_db: Option<PathBuf> = None;
+    let mut heritage_db: Option<PathBuf> = None;
+    let mut fasttext_bin: Option<PathBuf> = None;
+    let mut policy = LicensePolicy::default();
     let mut no_wikidata = false;
     let mut glossary_path: Option<PathBuf> = None;
     let mut i = 0;
@@ -68,12 +83,56 @@ fn parse_cli_args() -> CliArgs {
                     i += 1;
                 }
             }
-            "--no-nc" => {
-                no_nc = true;
+            "--geonames-db" => {
+                if let Some(p) = args.get(i + 1) {
+                    geonames_db = Some(PathBuf::from(p));
+                    i += 1;
+                }
             }
-            "--no-wikidata" => {
-                no_wikidata = true;
+            "--camel-freq-db" => {
+                if let Some(p) = args.get(i + 1) {
+                    camel_freq_db = Some(PathBuf::from(p));
+                    i += 1;
+                }
             }
+            "--conceptnet-db" => {
+                if let Some(p) = args.get(i + 1) {
+                    conceptnet_db = Some(PathBuf::from(p));
+                    i += 1;
+                }
+            }
+            "--gulf-db" => {
+                if let Some(p) = args.get(i + 1) {
+                    gulf_db = Some(PathBuf::from(p));
+                    i += 1;
+                }
+            }
+            "--arwiki-db" => {
+                if let Some(p) = args.get(i + 1) {
+                    arwiki_db = Some(PathBuf::from(p));
+                    i += 1;
+                }
+            }
+            "--heritage-db" => {
+                if let Some(p) = args.get(i + 1) {
+                    heritage_db = Some(PathBuf::from(p));
+                    i += 1;
+                }
+            }
+            "--fasttext-bin" => {
+                if let Some(p) = args.get(i + 1) {
+                    fasttext_bin = Some(PathBuf::from(p));
+                    i += 1;
+                }
+            }
+            "--no-nc" => policy.no_nc = true,
+            "--no-gpl" => policy.no_gpl = true,
+            "--no-sa" => policy.no_sa = true,
+            "--commercial-strict" => {
+                policy.no_nc = true;
+                policy.no_gpl = true;
+            }
+            "--no-wikidata" => no_wikidata = true,
             "--glossary" => {
                 if let Some(p) = args.get(i + 1) {
                     glossary_path = Some(PathBuf::from(p));
@@ -120,26 +179,39 @@ fn parse_cli_args() -> CliArgs {
             .filter(|p| p.exists())
     };
 
-    let resolved_classical = classical_db.or_else(|| auto_pack("pack_classical.db"));
-    let resolved_wiki = wiktionary_db.or_else(|| auto_pack("pack_arwiktionary.db"));
-    let resolved_nc = if no_nc {
+    let resolved_fasttext = if policy.no_sa {
         None
     } else {
-        openiti_nc_db.or_else(|| auto_pack("pack_openiti_nc.db"))
-    };
-    let resolved_wikidata = if no_wikidata {
-        None
-    } else {
-        wikidata_db.or_else(|| auto_pack("pack_wikidata_ar.db"))
+        fasttext_bin.or_else(|| {
+            resolved_db
+                .parent()
+                .map(|p| {
+                    p.join("models")
+                        .join("fasttext_w2")
+                        .join("fasttext_ar_150k_128d_int8.bin")
+                })
+                .filter(|p| p.exists())
+        })
     };
 
     CliArgs {
         db_path: resolved_db,
-        classical_db: resolved_classical,
-        wiktionary_db: resolved_wiki,
-        openiti_nc_db: resolved_nc,
-        wikidata_db: resolved_wikidata,
-        no_nc,
+        classical_db: classical_db.or_else(|| auto_pack("pack_classical.db")),
+        wiktionary_db: wiktionary_db.or_else(|| auto_pack("pack_arwiktionary.db")),
+        openiti_nc_db: openiti_nc_db.or_else(|| auto_pack("pack_openiti_nc.db")),
+        wikidata_db: if no_wikidata {
+            None
+        } else {
+            wikidata_db.or_else(|| auto_pack("pack_wikidata_ar.db"))
+        },
+        geonames_db: geonames_db.or_else(|| auto_pack("pack_geonames_ar.db")),
+        camel_freq_db: camel_freq_db.or_else(|| auto_pack("pack_camel_freq_sa.db")),
+        conceptnet_db: conceptnet_db.or_else(|| auto_pack("pack_conceptnet_ar_sa.db")),
+        gulf_db: gulf_db.or_else(|| auto_pack("pack_gulf_dialect.db")),
+        arwiki_db: arwiki_db.or_else(|| auto_pack("pack_arwiki_pmi_sa.db")),
+        heritage_db: heritage_db.or_else(|| auto_pack("pack_heritage_core.db")),
+        fasttext_bin: resolved_fasttext,
+        policy,
         glossary_path,
     }
 }
@@ -165,21 +237,25 @@ async fn main() -> Result<()> {
 
     let cli = parse_cli_args();
     let mut packs: Vec<(&str, &std::path::Path)> = Vec::new();
-    if let Some(ref p) = cli.classical_db {
-        packs.push(("classical", p.as_path()));
-    }
-    if let Some(ref p) = cli.wiktionary_db {
-        packs.push(("wiktionary", p.as_path()));
-    }
-    if let Some(ref p) = cli.openiti_nc_db {
-        packs.push(("openiti_nc", p.as_path()));
-    }
-    if let Some(ref p) = cli.wikidata_db {
-        packs.push(("wikidata", p.as_path()));
+    for (alias, opt) in [
+        ("classical", &cli.classical_db),
+        ("wiktionary", &cli.wiktionary_db),
+        ("openiti_nc", &cli.openiti_nc_db),
+        ("wikidata", &cli.wikidata_db),
+        ("geonames", &cli.geonames_db),
+        ("camel_freq", &cli.camel_freq_db),
+        ("conceptnet", &cli.conceptnet_db),
+        ("gulf", &cli.gulf_db),
+        ("arwiki", &cli.arwiki_db),
+        ("heritage", &cli.heritage_db),
+    ] {
+        if let Some(ref p) = opt {
+            packs.push((alias, p.as_path()));
+        }
     }
 
     let db = Arc::new(
-        LisanDb::open_readonly_with_packs(&cli.db_path, &packs)
+        LisanDb::open_readonly_with_policy(&cli.db_path, &packs, cli.policy)
             .with_context(|| format!("Could not open DB at {}", cli.db_path.display()))?,
     );
     let rules = db.load_rules().context("Failed to load rules from DB")?;
@@ -197,30 +273,43 @@ async fn main() -> Result<()> {
         None => Vec::new(),
     };
     let glossary_len = glossary.len();
-    let engine = Arc::new(
-        RuleEngine::from_rules(rules)
-            .with_layer2(Arc::clone(&db), Arc::clone(&morph), glossary)
-            .with_brain_a(Arc::clone(&brain_a)),
+    let fasttext = Arc::new(
+        cli.fasttext_bin
+            .as_deref()
+            .and_then(|p| FastText::load_file(p).ok())
+            .unwrap_or_else(FastText::empty),
     );
+    let pipeline = Arc::new(build_default_pipeline(
+        rules,
+        Some(Arc::clone(&db)),
+        Arc::clone(&morph),
+        Arc::clone(&brain_a),
+        Arc::clone(&fasttext),
+        glossary,
+    ));
 
     tracing::info!(
-        "lisan-mcp {} started (db={}, packs={:?}, no_nc={}, rules={}, quran_ngrams={}, surface_hashes={}, morph={}, prefixes={}, suffixes={}, brain_a_heads={}, wikidata_entities={}, glossary={})",
+        "lisan-mcp {} started (db={}, packs={:?}, no_nc={}, no_gpl={}, no_sa={}, layers={:?}, rules={}, quran_ngrams={}, surface_hashes={}, morph={}, prefixes={}, suffixes={}, brain_a_heads={}, fasttext_vocab={}, wikidata_entities={}, glossary={})",
         env!("CARGO_PKG_VERSION"),
         cli.db_path.display(),
         db.attached_pack_names(),
-        cli.no_nc,
+        cli.policy.no_nc,
+        cli.policy.no_gpl,
+        cli.policy.no_sa,
+        pipeline.layer_ids(),
         rule_count,
-        engine.quran_ngram_count(),
-        engine.known_surface_count(),
+        pipeline.quran_ngram_count(),
+        pipeline.known_surface_count(),
         morph.is_enabled(),
         morph.prefix_count(),
         morph.suffix_count(),
         brain_a.head_count(),
+        fasttext.vocab_len(),
         db.wikidata_entity_count(),
         glossary_len
     );
 
-    let server = LisanServer::new(db, morph, brain_a, engine);
+    let server = LisanServer::new(db, morph, brain_a, pipeline);
     let running = server.serve(stdio()).await?;
     running.waiting().await?;
     Ok(())

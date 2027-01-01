@@ -1,35 +1,37 @@
 {
-  "with_wikidata_no_nc": {
-    "label": "with_wikidata_no_nc",
+  "commercial_strict": {
+    "label": "commercial_strict",
     "server_info": {
       "name": "lisan-mcp",
       "version": "0.1.0"
     },
-    "startup_ms": 1203.82,
-    "init_rpc_ms": 1173.81,
-    "tools_list_ms": 2.85,
-    "tool_count": 6,
+    "startup_ms": 782.76,
+    "init_rpc_ms": 773.78,
+    "tools_list_ms": 8.8,
+    "tool_count": 8,
     "tool_names": [
       "analyze_word",
       "check_spelling",
       "check_style",
+      "diacritize_text",
       "explain_rule",
       "lookup_lexicon",
+      "search_heritage_rag",
       "suggest_fixes"
     ],
     "stray_stdout_lines": [],
     "stray_stdout_count": 0,
     "mem_after_init_mb": {
-      "rss_mb": 123.75,
-      "peak_rss_mb": 123.75
+      "rss_mb": 159.93,
+      "peak_rss_mb": 159.93
     },
     "mem_after_calls_mb": {
-      "rss_mb": 125.52,
-      "peak_rss_mb": 125.52
+      "rss_mb": 165.17,
+      "peak_rss_mb": 165.17
     },
     "tool_timings": {
       "check_spelling": {
-        "ms": 9.28,
+        "ms": 13.79,
         "bytes": 4056,
         "keys": [
           "schema_version",
@@ -38,8 +40,18 @@
           "findings"
         ]
       },
+      "check_spelling_dialect": {
+        "ms": 20.28,
+        "bytes": 3372,
+        "keys": [
+          "schema_version",
+          "engine_mode",
+          "text_stats",
+          "findings"
+        ]
+      },
       "check_style": {
-        "ms": 4.58,
+        "ms": 3.28,
         "bytes": 4301,
         "keys": [
           "schema_version",
@@ -49,7 +61,7 @@
         ]
       },
       "lookup_lexicon": {
-        "ms": 11.64,
+        "ms": 10.34,
         "bytes": 1477,
         "keys": [
           "query",
@@ -60,104 +72,21 @@
           "found"
         ]
       },
-      "analyze_word_bare": {
-        "ms": 4.66,
-        "bytes": 4796,
+      "lookup_conceptnet": {
+        "ms": 3.55,
+        "bytes": 4277,
         "keys": [
-          "word",
+          "query",
           "normalized_plain",
           "normalized_search",
+          "mode",
           "lexicon_entries_installed",
-          "morph_analyzer_enabled",
-          "brain_a_enabled"
+          "found"
         ]
       },
-      "analyze_word_ctx": {
-        "ms": 4.53,
-        "bytes": 9218,
-        "keys": [
-          "word",
-          "normalized_plain",
-          "normalized_search",
-          "lexicon_entries_installed",
-          "morph_analyzer_enabled",
-          "brain_a_enabled"
-        ]
-      },
-      "explain_rule": {
-        "ms": 0.71,
-        "bytes": 1037,
-        "keys": [
-          "found",
-          "rule",
-          "note"
-        ]
-      },
-      "suggest_fixes": {
-        "ms": 9.31,
-        "bytes": 633,
-        "keys": [
-          "word",
-          "normalized_plain",
-          "candidates",
-          "note"
-        ]
-      }
-    },
-    "stderr_startup_line": "2027-01-01T14:55:02.871017Z  INFO lisan_mcp: lisan-mcp 0.1.0 started (db=C:\\Users\\Ayman\\Documents\\antigravity\\Lisan_MCP\\data\\lisan_core.db, packs=[\"classical\", \"wiktionary\", \"wikidata\"], no_nc=true, rules=39, quran_ngrams=121239, surface_hashes=398964, morph=true, prefixes=12724, suffixes=15044, brain_a_heads=5, wikidata_entities=1745607, glossary=0)"
-  },
-  "without_wikidata_no_nc": {
-    "label": "without_wikidata_no_nc",
-    "server_info": {
-      "name": "lisan-mcp",
-      "version": "0.1.0"
-    },
-    "startup_ms": 1040.46,
-    "init_rpc_ms": 1028.91,
-    "tools_list_ms": 5.35,
-    "tool_count": 6,
-    "tool_names": [
-      "analyze_word",
-      "check_spelling",
-      "check_style",
-      "explain_rule",
-      "lookup_lexicon",
-      "suggest_fixes"
-    ],
-    "stray_stdout_lines": [],
-    "stray_stdout_count": 0,
-    "mem_after_init_mb": {
-      "rss_mb": 121.36,
-      "peak_rss_mb": 121.36
-    },
-    "mem_after_calls_mb": {
-      "rss_mb": 123.17,
-      "peak_rss_mb": 123.17
-    },
-    "tool_timings": {
-      "check_spelling": {
-        "ms": 6.7,
-        "bytes": 2982,
-        "keys": [
-          "schema_version",
-          "engine_mode",
-          "text_stats",
-          "findings"
-        ]
-      },
-      "check_style": {
-        "ms": 5.79,
-        "bytes": 4301,
-        "keys": [
-          "schema_version",
-          "engine_mode",
-          "text_stats",
-          "findings"
-        ]
-      },
-      "lookup_lexicon": {
-        "ms": 11.35,
-        "bytes": 828,
+      "lookup_geonames": {
+        "ms": 3.95,
+        "bytes": 3332,
         "keys": [
           "query",
           "normalized_plain",
@@ -168,7 +97,211 @@
         ]
       },
       "analyze_word_bare": {
-        "ms": 4.47,
+        "ms": 8.68,
+        "bytes": 4976,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "normalized_search",
+          "lexicon_entries_installed",
+          "morph_analyzer_enabled",
+          "brain_a_enabled"
+        ]
+      },
+      "analyze_word_ctx": {
+        "ms": 5.71,
+        "bytes": 9618,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "normalized_search",
+          "lexicon_entries_installed",
+          "morph_analyzer_enabled",
+          "brain_a_enabled"
+        ]
+      },
+      "analyze_word_dialect": {
+        "ms": 9.54,
+        "bytes": 1755,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "normalized_search",
+          "lexicon_entries_installed",
+          "morph_analyzer_enabled",
+          "brain_a_enabled"
+        ]
+      },
+      "analyze_word_gulf": {
+        "ms": 3.98,
+        "bytes": 634,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "normalized_search",
+          "lexicon_entries_installed",
+          "morph_analyzer_enabled",
+          "brain_a_enabled"
+        ]
+      },
+      "explain_rule": {
+        "ms": 2.14,
+        "bytes": 1982,
+        "keys": [
+          "found",
+          "rule",
+          "heritage_evidence",
+          "note"
+        ]
+      },
+      "search_heritage_rag": {
+        "ms": 58.79,
+        "bytes": 2446,
+        "keys": [
+          "query",
+          "rag_provider",
+          "rag_configured",
+          "commercial_strict_safe",
+          "results",
+          "zero_fabrication_guarantee"
+        ]
+      },
+      "suggest_fixes": {
+        "ms": 12.27,
+        "bytes": 633,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "candidates",
+          "note"
+        ]
+      },
+      "diacritize_fast": {
+        "ms": 2471.64,
+        "bytes": 286,
+        "keys": [
+          "output",
+          "origin",
+          "mode",
+          "model",
+          "level",
+          "letters_preserved"
+        ]
+      },
+      "diacritize_selective": {
+        "ms": 1400.45,
+        "bytes": 324,
+        "keys": [
+          "output",
+          "origin",
+          "mode",
+          "model",
+          "level",
+          "letters_preserved"
+        ]
+      }
+    },
+    "stderr_startup_line": "2027-01-01T21:24:18.961596Z  INFO lisan_mcp: lisan-mcp 0.1.0 started (db=C:\\Users\\Ayman\\Documents\\antigravity\\Lisan_MCP\\data\\lisan_core.db, packs=[\"wiktionary\", \"wikidata\", \"geonames\", \"camel_freq\", \"conceptnet\", \"gulf\", \"arwiki\", \"heritage\"], no_nc=true, no_gpl=true, no_sa=false, layers=[\"l1_ortho\", \"l3_style_rules\", \"l4_grammar\", \"l3_advisory\", \"l2_consistency\"], rules=153, quran_ngrams=121239, surface_hashes=398964, morph=true, prefixes=12724, suffixes=15044, brain_a_heads=5, fasttext_vocab=150000, wikidata_entities=1745607, glossary=0)"
+  },
+  "core_permissive_only": {
+    "label": "core_permissive_only",
+    "server_info": {
+      "name": "lisan-mcp",
+      "version": "0.1.0"
+    },
+    "startup_ms": 632.1,
+    "init_rpc_ms": 622.4,
+    "tools_list_ms": 1.23,
+    "tool_count": 8,
+    "tool_names": [
+      "analyze_word",
+      "check_spelling",
+      "check_style",
+      "diacritize_text",
+      "explain_rule",
+      "lookup_lexicon",
+      "search_heritage_rag",
+      "suggest_fixes"
+    ],
+    "stray_stdout_lines": [],
+    "stray_stdout_count": 0,
+    "mem_after_init_mb": {
+      "rss_mb": 127.84,
+      "peak_rss_mb": 127.84
+    },
+    "mem_after_calls_mb": {
+      "rss_mb": 132.64,
+      "peak_rss_mb": 132.64
+    },
+    "tool_timings": {
+      "check_spelling": {
+        "ms": 6.26,
+        "bytes": 4056,
+        "keys": [
+          "schema_version",
+          "engine_mode",
+          "text_stats",
+          "findings"
+        ]
+      },
+      "check_spelling_dialect": {
+        "ms": 4.89,
+        "bytes": 3329,
+        "keys": [
+          "schema_version",
+          "engine_mode",
+          "text_stats",
+          "findings"
+        ]
+      },
+      "check_style": {
+        "ms": 6.37,
+        "bytes": 4301,
+        "keys": [
+          "schema_version",
+          "engine_mode",
+          "text_stats",
+          "findings"
+        ]
+      },
+      "lookup_lexicon": {
+        "ms": 5.49,
+        "bytes": 1477,
+        "keys": [
+          "query",
+          "normalized_plain",
+          "normalized_search",
+          "mode",
+          "lexicon_entries_installed",
+          "found"
+        ]
+      },
+      "lookup_conceptnet": {
+        "ms": 1.37,
+        "bytes": 3365,
+        "keys": [
+          "query",
+          "normalized_plain",
+          "normalized_search",
+          "mode",
+          "lexicon_entries_installed",
+          "found"
+        ]
+      },
+      "lookup_geonames": {
+        "ms": 1.32,
+        "bytes": 2663,
+        "keys": [
+          "query",
+          "normalized_plain",
+          "normalized_search",
+          "mode",
+          "lexicon_entries_installed",
+          "found"
+        ]
+      },
+      "analyze_word_bare": {
+        "ms": 2.39,
         "bytes": 4796,
         "keys": [
           "word",
@@ -180,8 +313,32 @@
         ]
       },
       "analyze_word_ctx": {
-        "ms": 4.94,
-        "bytes": 9218,
+        "ms": 4.14,
+        "bytes": 9442,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "normalized_search",
+          "lexicon_entries_installed",
+          "morph_analyzer_enabled",
+          "brain_a_enabled"
+        ]
+      },
+      "analyze_word_dialect": {
+        "ms": 3.27,
+        "bytes": 1571,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "normalized_search",
+          "lexicon_entries_installed",
+          "morph_analyzer_enabled",
+          "brain_a_enabled"
+        ]
+      },
+      "analyze_word_gulf": {
+        "ms": 1.99,
+        "bytes": 634,
         "keys": [
           "word",
           "normalized_plain",
@@ -192,16 +349,233 @@
         ]
       },
       "explain_rule": {
-        "ms": 0.98,
-        "bytes": 1037,
+        "ms": 0.91,
+        "bytes": 1982,
         "keys": [
           "found",
           "rule",
+          "heritage_evidence",
           "note"
         ]
       },
+      "search_heritage_rag": {
+        "ms": 16.7,
+        "bytes": 2447,
+        "keys": [
+          "query",
+          "rag_provider",
+          "rag_configured",
+          "commercial_strict_safe",
+          "results",
+          "zero_fabrication_guarantee"
+        ]
+      },
       "suggest_fixes": {
-        "ms": 6.65,
+        "ms": 4.82,
+        "bytes": 520,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "candidates",
+          "note"
+        ]
+      },
+      "diacritize_fast": {
+        "ms": 2069.77,
+        "bytes": 286,
+        "keys": [
+          "output",
+          "origin",
+          "mode",
+          "model",
+          "level",
+          "letters_preserved"
+        ]
+      },
+      "diacritize_selective": {
+        "ms": 1338.91,
+        "bytes": 324,
+        "keys": [
+          "output",
+          "origin",
+          "mode",
+          "model",
+          "level",
+          "letters_preserved"
+        ]
+      }
+    },
+    "stderr_startup_line": "2027-01-01T21:24:23.805295Z  INFO lisan_mcp: lisan-mcp 0.1.0 started (db=C:\\Users\\Ayman\\Documents\\antigravity\\Lisan_MCP\\data\\lisan_core.db, packs=[\"wikidata\", \"geonames\", \"gulf\", \"heritage\"], no_nc=true, no_gpl=true, no_sa=true, layers=[\"l1_ortho\", \"l3_style_rules\", \"l4_grammar\", \"l3_advisory\", \"l2_consistency\"], rules=153, quran_ngrams=121239, surface_hashes=398964, morph=true, prefixes=12724, suffixes=15044, brain_a_heads=5, fasttext_vocab=0, wikidata_entities=1745607, glossary=0)"
+  },
+  "without_wikidata_no_nc": {
+    "label": "without_wikidata_no_nc",
+    "server_info": {
+      "name": "lisan-mcp",
+      "version": "0.1.0"
+    },
+    "startup_ms": 814.19,
+    "init_rpc_ms": 804.79,
+    "tools_list_ms": 1.17,
+    "tool_count": 8,
+    "tool_names": [
+      "analyze_word",
+      "check_spelling",
+      "check_style",
+      "diacritize_text",
+      "explain_rule",
+      "lookup_lexicon",
+      "search_heritage_rag",
+      "suggest_fixes"
+    ],
+    "stray_stdout_lines": [],
+    "stray_stdout_count": 0,
+    "mem_after_init_mb": {
+      "rss_mb": 157.54,
+      "peak_rss_mb": 157.54
+    },
+    "mem_after_calls_mb": {
+      "rss_mb": 163.25,
+      "peak_rss_mb": 163.25
+    },
+    "tool_timings": {
+      "check_spelling": {
+        "ms": 7.37,
+        "bytes": 2982,
+        "keys": [
+          "schema_version",
+          "engine_mode",
+          "text_stats",
+          "findings"
+        ]
+      },
+      "check_spelling_dialect": {
+        "ms": 4.71,
+        "bytes": 3372,
+        "keys": [
+          "schema_version",
+          "engine_mode",
+          "text_stats",
+          "findings"
+        ]
+      },
+      "check_style": {
+        "ms": 3.98,
+        "bytes": 4301,
+        "keys": [
+          "schema_version",
+          "engine_mode",
+          "text_stats",
+          "findings"
+        ]
+      },
+      "lookup_lexicon": {
+        "ms": 10.02,
+        "bytes": 828,
+        "keys": [
+          "query",
+          "normalized_plain",
+          "normalized_search",
+          "mode",
+          "lexicon_entries_installed",
+          "found"
+        ]
+      },
+      "lookup_conceptnet": {
+        "ms": 2.99,
+        "bytes": 4277,
+        "keys": [
+          "query",
+          "normalized_plain",
+          "normalized_search",
+          "mode",
+          "lexicon_entries_installed",
+          "found"
+        ]
+      },
+      "lookup_geonames": {
+        "ms": 2.03,
+        "bytes": 2732,
+        "keys": [
+          "query",
+          "normalized_plain",
+          "normalized_search",
+          "mode",
+          "lexicon_entries_installed",
+          "found"
+        ]
+      },
+      "analyze_word_bare": {
+        "ms": 6.35,
+        "bytes": 4976,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "normalized_search",
+          "lexicon_entries_installed",
+          "morph_analyzer_enabled",
+          "brain_a_enabled"
+        ]
+      },
+      "analyze_word_ctx": {
+        "ms": 5.49,
+        "bytes": 9618,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "normalized_search",
+          "lexicon_entries_installed",
+          "morph_analyzer_enabled",
+          "brain_a_enabled"
+        ]
+      },
+      "analyze_word_dialect": {
+        "ms": 3.28,
+        "bytes": 1755,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "normalized_search",
+          "lexicon_entries_installed",
+          "morph_analyzer_enabled",
+          "brain_a_enabled"
+        ]
+      },
+      "analyze_word_gulf": {
+        "ms": 2.0,
+        "bytes": 634,
+        "keys": [
+          "word",
+          "normalized_plain",
+          "normalized_search",
+          "lexicon_entries_installed",
+          "morph_analyzer_enabled",
+          "brain_a_enabled"
+        ]
+      },
+      "explain_rule": {
+        "ms": 2.11,
+        "bytes": 1982,
+        "keys": [
+          "found",
+          "rule",
+          "heritage_evidence",
+          "note"
+        ]
+      },
+      "search_heritage_rag": {
+        "ms": 25.29,
+        "bytes": 2446,
+        "keys": [
+          "query",
+          "rag_provider",
+          "rag_configured",
+          "commercial_strict_safe",
+          "results",
+          "zero_fabrication_guarantee"
+        ]
+      },
+      "suggest_fixes": {
+        "ms": 6.02,
         "bytes": 531,
         "keys": [
           "word",
@@ -209,8 +583,32 @@
           "candidates",
           "note"
         ]
+      },
+      "diacritize_fast": {
+        "ms": 2291.25,
+        "bytes": 285,
+        "keys": [
+          "output",
+          "origin",
+          "mode",
+          "model",
+          "level",
+          "letters_preserved"
+        ]
+      },
+      "diacritize_selective": {
+        "ms": 1413.26,
+        "bytes": 324,
+        "keys": [
+          "output",
+          "origin",
+          "mode",
+          "model",
+          "level",
+          "letters_preserved"
+        ]
       }
     },
-    "stderr_startup_line": "2027-01-01T14:55:04.137766Z  INFO lisan_mcp: lisan-mcp 0.1.0 started (db=C:\\Users\\Ayman\\Documents\\antigravity\\Lisan_MCP\\data\\lisan_core.db, packs=[\"classical\", \"wiktionary\"], no_nc=true, rules=39, quran_ngrams=121239, surface_hashes=398964, morph=true, prefixes=12724, suffixes=15044, brain_a_heads=5, wikidata_entities=0, glossary=0)"
+    "stderr_startup_line": "2027-01-01T21:24:28.248928Z  INFO lisan_mcp: lisan-mcp 0.1.0 started (db=C:\\Users\\Ayman\\Documents\\antigravity\\Lisan_MCP\\data\\lisan_core.db, packs=[\"wiktionary\", \"geonames\", \"camel_freq\", \"conceptnet\", \"gulf\", \"arwiki\", \"heritage\"], no_nc=true, no_gpl=true, no_sa=false, layers=[\"l1_ortho\", \"l3_style_rules\", \"l4_grammar\", \"l3_advisory\", \"l2_consistency\"], rules=153, quran_ngrams=121239, surface_hashes=398964, morph=true, prefixes=12724, suffixes=15044, brain_a_heads=5, fasttext_vocab=150000, wikidata_entities=0, glossary=0)"
   }
 }

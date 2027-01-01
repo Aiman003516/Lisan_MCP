@@ -11,7 +11,7 @@
         "path": "rules/*.toml",
         "license_spdx": "Apache-2.0",
         "commercial_ok": true,
-        "notes": "38 clean-room deterministic Arabic orthography, punctuation, typography, and consistency rules."
+        "notes": "39 clean-room deterministic Arabic orthography, punctuation, typography, and consistency rules."
       },
       {
         "id": "camel_morph_msa_v1",
@@ -92,10 +92,17 @@
       },
       {
         "id": "calima_glf_01",
-        "path": "data/packs/wave1_raw/calima_glf_01",
+        "path": "data/packs/wave1_raw/calima_glf_01 + data/packs/pack_gulf_dialect.db",
         "license_spdx": "CC-BY-4.0",
         "commercial_ok": true,
-        "notes": "Gulf Arabic morphological disambiguation cache."
+        "notes": "Gulf Arabic morphological disambiguation cache compiled into zero-pickle SQLite sidecar."
+      },
+      {
+        "id": "pack_heritage_core",
+        "path": "data/packs/pack_heritage_core.db",
+        "license_spdx": "Apache-2.0 / CC-BY-4.0",
+        "commercial_ok": true,
+        "notes": "Layer 7 Hybrid Heritage RAG core index: 153 clean-room rules/Academy decisions + 5,866 vocalized MAQAM tanzil_diac_imlaay verses (6.45 MB)."
       }
     ],
     "sharealike_pack": [
@@ -118,7 +125,21 @@
         "path": "data/packs/pack_conceptnet_ar_sa.db",
         "license_spdx": "CC-BY-SA-4.0",
         "commercial_ok": true,
-        "notes": "143,173 Arabic semantic relation edges (10.6 MB, ShareAlike sidecar)."
+        "notes": "143,173 Arabic semantic relation edges (10.6 MB, ShareAlike sidecar, disabled by --no-sa)."
+      },
+      {
+        "id": "pack_arwiki_pmi_sa",
+        "path": "data/packs/pack_arwiki_pmi_sa.db",
+        "license_spdx": "CC-BY-SA-4.0",
+        "commercial_ok": true,
+        "notes": "Wave 2: 256,649 Arabic Wikipedia titles + 177,863 bigrams + 35,056 verb_prep PMI (32.7 MB, disabled by --no-sa)."
+      },
+      {
+        "id": "fasttext_ar_150k_128d_int8",
+        "path": "data/models/fasttext_w2/fasttext_ar_150k_128d_int8.bin",
+        "license_spdx": "CC-BY-SA-3.0",
+        "commercial_ok": true,
+        "notes": "Wave 2: Top 150K FastText cc.ar.300 PCA-128d INT8 (21.5 MB, LSFT v1, disabled by --no-sa)."
       }
     ],
     "copyleft_pack": [

@@ -17,32 +17,11 @@ from pathlib import Path
 from typing import Any
 from xml.etree import ElementTree as ET
 
-# Allow importing McpStdioClient from eval/eval_runner.py
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from eval_runner import McpStdioClient  # noqa: E402
-
-W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-
-
-def extract_docx_paragraphs(docx_path: Path) -> list[str]:
-    paragraphs: list[str] = []
-    with zipfile.ZipFile(docx_path, "r") as zf:
-        with zf.open("word/document.xml") as f:
-            tree = ET.parse(f)
-    root = tree.getroot()
-    for p in root.iter(f"{W_NS}p"):
-        parts: list[str] = []
-        for elem in p.iter():
-            if elem.tag == f"{W_NS}t" and elem.text:
-                parts.append(elem.text)
-            elif elem.tag == f"{W_NS}tab":
-                parts.append("\t")
-            elif elem.tag == f"{W_NS}br":
-                parts.append("\n")
-        line = "".join(parts).strip()
-        if line:
-            paragraphs.append(line)
-    return paragraphs
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from pipeline.docx_engine import extract_docx_paragraphs  # noqa: E402, F401
+from pipeline.mcp_client import McpStdioClient  # noqa: E402, F401
 
 
 def proofread_novel(

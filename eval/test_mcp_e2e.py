@@ -129,19 +129,27 @@ def run_audit(extra_args: list[str], label: str) -> dict[str, Any]:
         tools = tools_res.get("tools", [])
         tool_names = sorted(t["name"] for t in tools)
         expected_tools = sorted([
-            "analyze_word", "check_spelling", "check_style",
-            "explain_rule", "lookup_lexicon", "suggest_fixes",
+            "analyze_word", "check_spelling", "check_style", "diacritize_text",
+            "explain_rule", "lookup_lexicon", "search_heritage_rag", "suggest_fixes",
         ])
         assert tool_names == expected_tools, f"Mismatch: {tool_names} != {expected_tools}"
 
         tool_calls = [
             ("check_spelling", {"text": "ذهب ابراهيم الى المدرسه، وزرت إنستغرام و https://example.com/الى و ﴿الصلوة﴾."}),
+            ("check_spelling_dialect", {"tool": "check_spelling", "args": {"text": "شلونك مافيش وهالابتسامة."}}),
             ("check_style", {"text": "لم تنتهي المشكلة بعد؟. لدينا تسعة ألف فكرة، و الحديث جميل."}),
             ("lookup_lexicon", {"query": "إنستغرام", "mode": "exact", "limit": 5}),
+            ("lookup_conceptnet", {"tool": "lookup_lexicon", "args": {"query": "آمن", "mode": "exact", "limit": 5}}),
+            ("lookup_geonames", {"tool": "lookup_lexicon", "args": {"query": "رواندا", "mode": "exact", "limit": 5}}),
             ("analyze_word_bare", {"tool": "analyze_word", "args": {"word": "يكتبون"}}),
             ("analyze_word_ctx", {"tool": "analyze_word", "args": {"word": "مدرستهم", "context": "ذهب الطلاب إلى مدرستهم صباحًا."}}),
-            ("explain_rule", {"rule_id": "OH.HAMZA.QAT.PARTICLE_ILA"}),
+            ("analyze_word_dialect", {"tool": "analyze_word", "args": {"word": "عشان"}}),
+            ("analyze_word_gulf", {"tool": "analyze_word", "args": {"word": "هالابتسامة"}}),
+            ("explain_rule", {"rule_id": "OH.HAMZA.QAT.PARTICLE_ILA", "include_heritage": True}),
+            ("search_heritage_rag", {"query": "الله لا إله إلا هو الحي القيوم", "limit": 3}),
             ("suggest_fixes", {"word": "ابراهيم", "limit": 5}),
+            ("diacritize_fast", {"tool": "diacritize_text", "args": {"text": "قال (2 / 192): ذهب الطلاب إلى المدرسة ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾", "mode": "fast"}}),
+            ("diacritize_selective", {"tool": "diacritize_text", "args": {"text": "كتب الطالب علم التاريخ ثم ذهب", "mode": "ambiguity_only"}}),
         ]
         timings: dict[str, dict[str, Any]] = {}
         for item in tool_calls:
@@ -156,21 +164,55 @@ def run_audit(extra_args: list[str], label: str) -> dict[str, Any]:
             if label_k == "check_spelling":
                 origs = [f["original"] for f in parsed["findings"]]
                 assert "الى" in origs and "المدرسه" in origs
-                if label == "with_wikidata_no_nc":
+                if "commercial" in label or label == "with_wikidata_no_nc":
                     assert "ابراهيم" in origs
                 assert "الصلوة" not in origs and "إنستغرام" not in origs
+            elif label_k == "check_spelling_dialect":
+                if label == "commercial_strict":
+                    ids = {f["original"]: f["rule_id"] for f in parsed["findings"]}
+                    assert ids.get("شلونك") == "DIALECT.REGISTER_DETECTED", ids
+                    assert ids.get("مافيش") == "DIALECT.REGISTER_DETECTED", ids
+                    assert ids.get("وهالابتسامة") == "DIALECT.GULF_FORM", ids
             elif label_k == "lookup_lexicon":
                 assert parsed["found"] is True
                 srcs = [e["source_citation"]["source_id"] for e in parsed["entries"]]
                 assert "wikidata_ar" in srcs or len(srcs) > 0
+            elif label_k == "lookup_conceptnet":
+                if label == "commercial_strict":
+                    assert len(parsed.get("semantic_relations", [])) > 0
+            elif label_k == "lookup_geonames":
+                if label == "commercial_strict":
+                    srcs = [e["source_citation"]["source_id"] for e in parsed["entries"]]
+                    assert "geonames_ar" in srcs or "wikidata_ar" in srcs
             elif label_k == "analyze_word_ctx":
                 assert parsed["brain_a_enabled"] is True and parsed["contextual_tag"] is not None
                 assert len(parsed["morph_breakdown"]) > 0
+            elif label_k == "analyze_word_dialect":
+                if label == "commercial_strict":
+                    assert parsed["register_stats"]["register_label"] == "dialect_dominant"
+            elif label_k == "analyze_word_gulf":
+                if label == "commercial_strict":
+                    assert parsed["gulf_match"]["source_id"] == "calima_glf_01"
             elif label_k == "explain_rule":
                 assert parsed["found"] is True
+                assert len(parsed.get("heritage_evidence", [])) > 0
+            elif label_k == "search_heritage_rag":
+                assert parsed["rag_configured"] is True
+                assert parsed["zero_fabrication_guarantee"] is True
+                assert len(parsed.get("results", [])) > 0
             elif label_k == "suggest_fixes":
-                if label == "with_wikidata_no_nc":
+                if "commercial" in label or label == "with_wikidata_no_nc":
                     assert any("إبراهيم" in c["suggestion"] for c in parsed["candidates"])
+            elif label_k == "diacritize_fast":
+                assert parsed["level"] == "L4"
+                assert parsed["letters_preserved"] is True
+                assert "(2 / 192)" in parsed["output"]
+                assert "﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾" in parsed["output"]
+            elif label_k == "diacritize_selective":
+                assert parsed["level"] == "L4"
+                assert parsed["mode"] == "ambiguity_only"
+                assert parsed["letters_preserved"] is True
+                assert parsed["ambiguous_count"] >= 2
 
         mem_after_calls = get_win_mem_mb(proc.pid)
         proc.stdin.close()
@@ -199,12 +241,26 @@ def run_audit(extra_args: list[str], label: str) -> dict[str, Any]:
 
 def main() -> None:
     res = {
-        "with_wikidata_no_nc": run_audit(["--no-nc"], "with_wikidata_no_nc"),
-        "without_wikidata_no_nc": run_audit(["--no-nc", "--wikidata-db", "__nonexistent__.db"], "without_wikidata_no_nc"),
+        "commercial_strict": run_audit(["--commercial-strict"], "commercial_strict"),
+        "core_permissive_only": run_audit(["--commercial-strict", "--no-sa"], "core_permissive_only"),
+        "without_wikidata_no_nc": run_audit(["--no-nc", "--no-gpl", "--wikidata-db", "__nonexistent__.db"], "without_wikidata_no_nc"),
     }
+    # Assert strict license firewall!
+    cs_log = res["commercial_strict"]["stderr_startup_line"]
+    assert "openiti_nc" not in cs_log and "classical" not in cs_log, f"License leak in commercial_strict: {cs_log}"
+    for p in ("wikidata", "geonames", "camel_freq", "conceptnet", "gulf", "arwiki", "heritage"):
+        assert f'"{p}"' in cs_log, f"Expected {p} attached in commercial_strict: {cs_log}"
+    cp_log = res["core_permissive_only"]["stderr_startup_line"]
+    for p in ("openiti_nc", "classical", "wiktionary", "camel_freq", "conceptnet", "arwiki"):
+        assert p not in cp_log, f"Expected {p} excluded in --no-sa: {cp_log}"
+    assert "fasttext_vocab=0" in cp_log, f"Expected fasttext_vocab=0 in --no-sa: {cp_log}"
+    assert "fasttext_vocab=150000" in cs_log, f"Expected fasttext_vocab=150000 in commercial_strict: {cs_log}"
+    for p in ("wikidata", "geonames", "gulf", "heritage"):
+        assert f'"{p}"' in cp_log, f"Expected {p} attached in core_permissive_only: {cp_log}"
+
     OUT_JSON.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False, indent=2))
-    assert res["with_wikidata_no_nc"]["stray_stdout_count"] == 0
+    assert res["commercial_strict"]["stray_stdout_count"] == 0
 
 
 if __name__ == "__main__":
