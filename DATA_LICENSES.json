@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "project": "Lisan_MCP",
+  "project_license_spdx": "Apache-2.0",
+  "updated_at": "2027-01-01",
+  "policy": "Zero copyrighted/proprietary dictionaries or NC/GPL datasets bundled in Git or core_permissive releases. Optional packs live in isolated SQLite sidecars.",
+  "tiers": {
+    "core_permissive": [
+      {
+        "id": "lisan_rules_v1",
+        "path": "rules/*.toml",
+        "license_spdx": "Apache-2.0",
+        "commercial_ok": true,
+        "notes": "38 clean-room deterministic Arabic orthography, punctuation, typography, and consistency rules."
+      },
+      {
+        "id": "camel_morph_msa_v1",
+        "path": "data/lisan_core.db (ALMOR tables)",
+        "license_spdx": "CC-BY-4.0",
+        "commercial_ok": true,
+        "notes": "101,168 lemmas, 175,963 stems, 12,724 prefixes, 15,044 suffixes, AB/BC/AC matrices."
+      },
+      {
+        "id": "awn4_v4_1",
+        "path": "data/lisan_core.db",
+        "license_spdx": "CC-BY-4.0",
+        "commercial_ok": true,
+        "notes": "135,924 entries across 120,630 synsets (upstream XML discloses partial AI-assisted translation)."
+      },
+      {
+        "id": "ayaspell_v3_5",
+        "path": "data/lisan_core.db (surface_forms)",
+        "license_spdx": "MPL-1.1",
+        "commercial_ok": true,
+        "notes": "294,177 unique Arabic surface forms."
+      },
+      {
+        "id": "maqam_quranic_corpus",
+        "path": "data/lisan_core.db (quran_ngrams) + data/packs/wave1_raw/maqam_full",
+        "license_spdx": "CC-BY-4.0",
+        "commercial_ok": true,
+        "notes": "121,239 FNV-1a 64-bit hashes for unbracketed Quranic protection + 5,866-verse benchmark."
+      },
+      {
+        "id": "wikidata_ar_kb",
+        "path": "data/packs/pack_wikidata_ar.db",
+        "license_spdx": "CC0-1.0",
+        "commercial_ok": true,
+        "notes": "1,745,607 Arabic entities (1,463,836 with arwiki) + 277,587 aliases. Aliases excluded from OOV whitelist."
+      },
+      {
+        "id": "geonames_ar",
+        "path": "data/packs/pack_geonames_ar.db",
+        "license_spdx": "CC-BY-4.0",
+        "commercial_ok": true,
+        "notes": "14,346 Arabic geographical entities."
+      },
+      {
+        "id": "barec_tb",
+        "path": "data/packs/wave1_raw/barec_tb",
+        "license_spdx": "MIT",
+        "commercial_ok": true,
+        "notes": "Used with MAQAM to train Brain A v2 and Brain B v2 with zero NC/GPL/LDC leakage."
+      },
+      {
+        "id": "nahw_arabic_grammar_benchmark",
+        "path": "eval/datasets/nahw_benchmark",
+        "license_spdx": "Apache-2.0",
+        "commercial_ok": true,
+        "notes": "QCRI Nahw-Passage (511 gold errors) + Nahw-MCQ + Synthetic_10K_Grammar_Questions."
+      },
+      {
+        "id": "brain_ab_v2",
+        "path": "data/models/brains_v2/",
+        "license_spdx": "MIT / Apache-2.0 (asafaya/bert-{mini,medium}-arabic + BAREC-TB + MAQAM)",
+        "commercial_ok": true,
+        "notes": "Brain A v2 (13.11 MB LSBA v2 quantized) + Brain B v2 mini (11.19 MB) & medium (40.45 MB) INT8 ONNX."
+      },
+      {
+        "id": "tashkeel_nano_1p1m",
+        "path": "data/models/tashkeel_nano_1p1m",
+        "license_spdx": "Apache-2.0",
+        "commercial_ok": true,
+        "notes": "4.8 MB Layer 6 prototype ONNX diacritizer."
+      },
+      {
+        "id": "catt_ed_int8",
+        "path": "data/models/catt_ed_int8",
+        "license_spdx": "Apache-2.0",
+        "commercial_ok": true,
+        "notes": "26.7 MB staged Layer 6 INT8 ONNX encoder-decoder diacritizer."
+      },
+      {
+        "id": "calima_glf_01",
+        "path": "data/packs/wave1_raw/calima_glf_01",
+        "license_spdx": "CC-BY-4.0",
+        "commercial_ok": true,
+        "notes": "Gulf Arabic morphological disambiguation cache."
+      }
+    ],
+    "sharealike_pack": [
+      {
+        "id": "pack_arwiktionary",
+        "path": "data/packs/pack_arwiktionary.db",
+        "license_spdx": "CC-BY-SA-4.0",
+        "commercial_ok": true,
+        "notes": "Isolated ShareAlike sidecar (36,655 entries, 12.1 MB)."
+      },
+      {
+        "id": "pack_camel_freq_sa",
+        "path": "data/packs/pack_camel_freq_sa.db",
+        "license_spdx": "CC-BY-SA-4.0",
+        "commercial_ok": true,
+        "notes": "986,432 MSA/CA/DA frequency entries (80.3 MB, ShareAlike sidecar)."
+      },
+      {
+        "id": "pack_conceptnet_ar_sa",
+        "path": "data/packs/pack_conceptnet_ar_sa.db",
+        "license_spdx": "CC-BY-SA-4.0",
+        "commercial_ok": true,
+        "notes": "143,173 Arabic semantic relation edges (10.6 MB, ShareAlike sidecar)."
+      }
+    ],
+    "copyleft_pack": [
+      {
+        "id": "pack_classical",
+        "path": "data/packs/pack_classical.db",
+        "license_spdx": "GPL-3.0",
+        "commercial_ok": false,
+        "notes": "Lane's Lexicon (47,919 entries, 30.6 MB). Optional isolated sidecar only."
+      }
+    ],
+    "user_nc": [
+      {
+        "id": "pack_openiti_nc",
+        "path": "data/packs/pack_openiti_nc.db",
+        "license_spdx": "CC-BY-NC-SA-4.0",
+        "commercial_ok": false,
+        "notes": "553,100 passages from 8 classical lexicons (537 MB). Disabled cleanly with --no-nc."
+      }
+    ],
+    "strictly_excluded": [
+      "calima-msa-r13.db (GPL-2.0 — skipped during Wave 1 extraction)",
+      "calima-egy-r13.db (GPL-2.0)",
+      "disambig-mle-calima-msa-r13 (GPL-2.0)",
+      "UD_Arabic-PADT (CC-BY-NC-SA-3.0 — eval only, never trained/bundled)",
+      "ZAEBUC (CC-BY-NC-SA-4.0 — eval only, never trained/bundled)",
+      "MADAR / BabelNet / copyrighted modern dictionaries (Al-Wasit, Al-Ghani, Al-Mu'asir, Hans Wehr, KSAA/SIWAR)"
+    ]
+  }
+}

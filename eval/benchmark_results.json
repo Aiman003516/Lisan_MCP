@@ -1,0 +1,703 @@
+{
+  "db_sha256": "f942be2c82c4e2e242d0cf904eda5880c66e1a10b61eaa42cd861386cdb62a25",
+  "exe_sha256": "7f52e98b6f8d45050d6401d23b11472ed8172f02291c6a7be7582fa72c8c3e9b",
+  "nahw_passage": {
+    "dataset": "Nahw-Passage.json",
+    "sha256": "97d4f5e0b75ff5848ffdff113a74676c0de607d0bb877e1f26c1bde1585a2208",
+    "license_spdx": "Apache-2.0",
+    "passages": 100,
+    "total_words": 4771,
+    "total_gold_errors": 511,
+    "gold_ortho_slice_count": 105,
+    "elapsed_seconds": 2.63,
+    "overall": {
+      "tp_span_detected": 44,
+      "tp_exact_correction": 35,
+      "fp": 7,
+      "fn": 467,
+      "precision_detection": 0.8627,
+      "precision_exact_correction": 0.6863,
+      "recall_all_errors": 0.0861,
+      "f0_5_all_errors": 0.3077,
+      "fp_per_1k_words": 1.467
+    },
+    "ortho_slice_heuristic": {
+      "note": "Heuristic subset of Nahw-Passage items tagged as orthography/hamza/alef/ta-marbuta; reported alongside overall metrics.",
+      "gold_count": 105,
+      "tp": 37,
+      "fn": 68,
+      "recall_slice": 0.3524,
+      "f0_5_slice_using_overall_precision": 0.669
+    },
+    "rule_hits": {
+      "OOV.UNKNOWN_WORD": 26,
+      "GR.HAMZA.CASE_PRONOUN": 4,
+      "OH.HAMZA.PROPER_NOUN": 3,
+      "OH.HAMZA.MEDIAL.COMMON": 2,
+      "OH.HAMZA.FINAL.ON_LINE": 2,
+      "OH.HAMZA.QAT.MASDAR_FORM4": 2,
+      "GR.NUM.HUNDRED_THOUSAND_GENITIVE": 1,
+      "GR.NUM.TAMYIZ_11_99": 1,
+      "GR.JUSSIVE.AFAL_KHAMSA": 1,
+      "OH.HAMZA.FINAL.TANWEEN_AFTER_ALEF": 1,
+      "GR.INNA.PLURAL_CASE": 1
+    },
+    "rule_false_positives": {
+      "OOV.UNKNOWN_WORD": 4,
+      "PC.SPACE_BEFORE_PUNCT": 3
+    },
+    "true_positives": [
+      {
+        "passage_id": 2,
+        "rule_id": "OH.HAMZA.MEDIAL.COMMON",
+        "original": "وامتلئت",
+        "suggestion": "وامتلأت",
+        "gold_correction": "وامتلأت",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 6,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "تسببو",
+        "suggestion": "تسببوا",
+        "gold_correction": "تسببوا",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 7,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "الإهتمام",
+        "suggestion": "الاهتمام",
+        "gold_correction": "الاهتمام",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 7,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "هادىء",
+        "suggestion": "هادى",
+        "gold_correction": "هادئ",
+        "exact_correction_match": false
+      },
+      {
+        "passage_id": 9,
+        "rule_id": "OH.HAMZA.FINAL.ON_LINE",
+        "original": "سؤ",
+        "suggestion": "سوء",
+        "gold_correction": "سوء",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 12,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "وإستعادة",
+        "suggestion": "واستعادة",
+        "gold_correction": "واستعادة",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 13,
+        "rule_id": "GR.HAMZA.CASE_PRONOUN",
+        "original": "غذاءه",
+        "suggestion": "غذائه",
+        "gold_correction": "غذائه",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 14,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "وإملأ",
+        "suggestion": "واملأ",
+        "gold_correction": "واملأ",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 15,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "وإمنح",
+        "suggestion": "وامنح",
+        "gold_correction": "وامنح",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 16,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "فإجلس",
+        "suggestion": "فاجلس",
+        "gold_correction": "فاجلس",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 19,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "يبطيء",
+        "suggestion": "بطيء",
+        "gold_correction": "يبطئ",
+        "exact_correction_match": false
+      },
+      {
+        "passage_id": 20,
+        "rule_id": "OH.HAMZA.MEDIAL.COMMON",
+        "original": "يلاءم",
+        "suggestion": "يلائم",
+        "gold_correction": "يلائم",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 22,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "عاشو",
+        "suggestion": "اعشو",
+        "gold_correction": "عاشوا",
+        "exact_correction_match": false
+      },
+      {
+        "passage_id": 22,
+        "rule_id": "GR.HAMZA.CASE_PRONOUN",
+        "original": "أبناءه",
+        "suggestion": "أبنائه",
+        "gold_correction": "أبنائه",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 24,
+        "rule_id": "GR.NUM.HUNDRED_THOUSAND_GENITIVE",
+        "original": "جُزءًا",
+        "suggestion": "جُزءٍ",
+        "gold_correction": "جُزءٍ",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 26,
+        "rule_id": "GR.HAMZA.CASE_PRONOUN",
+        "original": "إرضاءه",
+        "suggestion": "إرضائه",
+        "gold_correction": "إرضائه",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 31,
+        "rule_id": "OH.HAMZA.FINAL.ON_LINE",
+        "original": "شيئ",
+        "suggestion": "شيء",
+        "gold_correction": "شيء",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 39,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "وإنطلاقًا",
+        "suggestion": "وانطلاقا",
+        "gold_correction": "وانطلاقًا",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 40,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "إستقبالهم",
+        "suggestion": "استقبالهم",
+        "gold_correction": "استقبالهم",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 45,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "إشتدادًا",
+        "suggestion": "اشتدادا",
+        "gold_correction": "اشتدادًا",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 46,
+        "rule_id": "GR.NUM.TAMYIZ_11_99",
+        "original": "تلميذ",
+        "suggestion": "تلميذًا",
+        "gold_correction": "تلميذًا",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 51,
+        "rule_id": "OH.HAMZA.QAT.MASDAR_FORM4",
+        "original": "اتقان",
+        "suggestion": "إتقان",
+        "gold_correction": "إتقان",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 52,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "مبانٍ",
+        "suggestion": "بمان",
+        "gold_correction": "مباني",
+        "exact_correction_match": false
+      },
+      {
+        "passage_id": 56,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "ومبادؤه",
+        "suggestion": "ومبادئه",
+        "gold_correction": "ومبادئه",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 57,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "إهتمامهم",
+        "suggestion": "اهتمامهم",
+        "gold_correction": "اهتمامهم",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 57,
+        "rule_id": "GR.JUSSIVE.AFAL_KHAMSA",
+        "original": "يتركون",
+        "suggestion": "يتركوا",
+        "gold_correction": "يتركوا",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 58,
+        "rule_id": "OH.HAMZA.FINAL.TANWEEN_AFTER_ALEF",
+        "original": "بناءًا",
+        "suggestion": "بناءً",
+        "gold_correction": "بناءً",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 61,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "فاسعى",
+        "suggestion": "فأسعى",
+        "gold_correction": "فاسعَ",
+        "exact_correction_match": false
+      },
+      {
+        "passage_id": 63,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "إستشعِر",
+        "suggestion": "استشعر",
+        "gold_correction": "استشعِر",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 65,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "إحتمله",
+        "suggestion": "احتمله",
+        "gold_correction": "فاحتمِله",
+        "exact_correction_match": false
+      },
+      {
+        "passage_id": 65,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "اشترو",
+        "suggestion": "اشتور",
+        "gold_correction": "اشتروا",
+        "exact_correction_match": false
+      },
+      {
+        "passage_id": 70,
+        "rule_id": "GR.INNA.PLURAL_CASE",
+        "original": "الكثيرون",
+        "suggestion": "الكثيرين",
+        "gold_correction": "الكثيرين",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 72,
+        "rule_id": "OH.HAMZA.PROPER_NOUN",
+        "original": "باعجاب",
+        "suggestion": "بإعجاب",
+        "gold_correction": "بإعجاب",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 73,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "يبتكرو",
+        "suggestion": "يبت كرو",
+        "gold_correction": "يبتكروا",
+        "exact_correction_match": false
+      },
+      {
+        "passage_id": 75,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "إكتسبوا",
+        "suggestion": "اكتسبوا",
+        "gold_correction": "اكتسبوا",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 81,
+        "rule_id": "OH.HAMZA.PROPER_NOUN",
+        "original": "الارهاب",
+        "suggestion": "الإرهاب",
+        "gold_correction": "الإرهاب",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 82,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "إنتشار",
+        "suggestion": "انتشار",
+        "gold_correction": "انتشار",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 87,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "الإهتمام",
+        "suggestion": "الاهتمام",
+        "gold_correction": "الاهتمام",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 88,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "مضحُّون",
+        "suggestion": "محضون",
+        "gold_correction": "مضحِّين",
+        "exact_correction_match": false
+      },
+      {
+        "passage_id": 90,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "الإقتراب",
+        "suggestion": "الاقتراب",
+        "gold_correction": "الاقتراب",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 91,
+        "rule_id": "OH.HAMZA.PROPER_NOUN",
+        "original": "والابداع",
+        "suggestion": "والإبداع",
+        "gold_correction": "والإبداع",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 92,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "إزداد",
+        "suggestion": "ازداد",
+        "gold_correction": "ازداد",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 92,
+        "rule_id": "GR.HAMZA.CASE_PRONOUN",
+        "original": "شراؤها",
+        "suggestion": "شرائها",
+        "gold_correction": "شرائها",
+        "exact_correction_match": true
+      },
+      {
+        "passage_id": 97,
+        "rule_id": "OH.HAMZA.QAT.MASDAR_FORM4",
+        "original": "اتقان",
+        "suggestion": "إتقان",
+        "gold_correction": "إتقان",
+        "exact_correction_match": true
+      }
+    ],
+    "false_positives": [
+      {
+        "passage_id": 5,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "واستهزءوا",
+        "suggestion": "واستهزئوا",
+        "explanation": "كلمة غير مُثبَتة في المعجم المحلي",
+        "context": "لبث اليهود على مكرهم حتى جاء الإسلام، وبُعِث محمدًا صلى الله عليه وسلم، وكانوا يعرفوه كما يعرفوا أبناؤهم، فكذَّبوه وآذوه واستهزءوا به، وهموا بقتله، وألبوا عليه "
+      },
+      {
+        "passage_id": 14,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "مادمت",
+        "suggestion": "ما دمت",
+        "explanation": "كلمة غير مُثبَتة في المعجم المحلي",
+        "context": "غنِّي أيها الطائر كما يحلوا لك الغناء، وإملأ الدنيا بصوتك العذب، والتقط الحب اللذيذ، واشرب من الماء حتى ترتوِ فأنت لا تبالِ بالمشقة والتعب في سبيل الحرية والانط"
+      },
+      {
+        "passage_id": 24,
+        "rule_id": "PC.SPACE_BEFORE_PUNCT",
+        "original": " ،",
+        "suggestion": "،",
+        "explanation": "عدم وضع مسافة قبل علامة الترقيم",
+        "context": "هي من أخصِّ صفات الله (تعالى) ، وقد جعل رحمته مائة جُزءًا ادَّخر منها تِسْع وتسعين للآخرة، يرحم بها عباده المؤمنون، وجعل في الدنيا جزءًا واحدًا، يتراحم به الخلا"
+      },
+      {
+        "passage_id": 25,
+        "rule_id": "PC.SPACE_BEFORE_PUNCT",
+        "original": " :",
+        "suggestion": ":",
+        "explanation": "عدم وضع مسافة قبل علامة الترقيم",
+        "context": "الحياة من حولنا تدلُّ على أن التقدم أساسه العمل، فكثير من العلماء والمخترعون قدموا للإنسانية اروع المخترعات التي تستمرُّ بها الحياة، والأديان تدعوا وتحثُّ على ا"
+      },
+      {
+        "passage_id": 46,
+        "rule_id": "PC.SPACE_BEFORE_PUNCT",
+        "original": " ،",
+        "suggestion": "،",
+        "explanation": "عدم وضع مسافة قبل علامة الترقيم",
+        "context": "أعدَّت لنا المدرسة رحلة إلى حديقة الحيوان، في أحد أيام الإجازة ، وفي الموعد المحدد اجتمع المشتركون في الرحلة، وكان عددهم خمسون تلميذ، وحضر المشرفون راكبين سيارت"
+      },
+      {
+        "passage_id": 58,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "مفراح",
+        "suggestion": "فمراح",
+        "explanation": "كلمة غير مُثبَتة في المعجم المحلي",
+        "context": "يمتاز المصري بأنه صبورًا على الشدائد بسام للحياة حتى في أوقات المحن مفراح لنعم الله حذر خداع الآخرون، خبير بألاعيب الاستعمار فقد كان – وما يزال- بناءًا الحضارة "
+      },
+      {
+        "passage_id": 94,
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "إقتداءا",
+        "suggestion": "اقتداءا",
+        "explanation": "كلمة غير مُثبَتة في المعجم المحلي",
+        "context": "يحرص الآباء على تربية بنوهم على الأخلاق السامية إقتداءا بالرسول صلى الله عليه وسلم الذي أوصى الآباء بحسن تربية أبناءهم، ولا شك أن للآباء على أبنائهم فضل لا يُنك"
+      }
+    ]
+  },
+  "maqam_uthmani": {
+    "dataset": "MAQAM_Q_All_uthmani.csv",
+    "label": "uthmani",
+    "sha256": "3bd2455b4bc91d053e8d2edd167fdb2f1879fee42ea4b28798a8bf4559432796",
+    "license_spdx": "CC-BY-4.0",
+    "verses_evaluated": 5866,
+    "total_words": 75883,
+    "elapsed_seconds": 5.08,
+    "bracketed_protected_violations": 0,
+    "bracketed_violation_samples": [],
+    "unbracketed_total_triggers": 54,
+    "unbracketed_triggers_per_1k_words": 0.712,
+    "unbracketed_by_rule": {
+      "OOV.UNKNOWN_WORD": 35,
+      "OA.YEH.FUNCTION_WORDS": 17,
+      "OH.HAMZA.PROPER_NOUN": 1,
+      "GR.JUSSIVE.LA_NAHIYA": 1
+    },
+    "unbracketed_samples": [
+      {
+        "rule_id": "OA.YEH.FUNCTION_WORDS",
+        "original": "فى",
+        "suggestion": "في"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "ءامنين",
+        "suggestion": "امنين"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "لبسبيل",
+        "suggestion": "لبس بيل"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "المستهزءين",
+        "suggestion": "المستهزئين"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "كهيعص",
+        "suggestion": null
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "يموسى",
+        "suggestion": "موسى"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "أمرى",
+        "suggestion": "أمري"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "قولى",
+        "suggestion": "قولي"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "أخى",
+        "suggestion": "آخى"
+      },
+      {
+        "rule_id": "OA.YEH.FUNCTION_WORDS",
+        "original": "فى",
+        "suggestion": "في"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "أمرى",
+        "suggestion": "أمري"
+      },
+      {
+        "rule_id": "OH.HAMZA.PROPER_NOUN",
+        "original": "الورثون",
+        "suggestion": "ألورثون"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "طسم",
+        "suggestion": "سطم"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "وءاباؤكم",
+        "suggestion": null
+      },
+      {
+        "rule_id": "OA.YEH.FUNCTION_WORDS",
+        "original": "فى",
+        "suggestion": "في"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "عربى",
+        "suggestion": "عربي"
+      },
+      {
+        "rule_id": "OA.YEH.FUNCTION_WORDS",
+        "original": "فى",
+        "suggestion": "في"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "طسم",
+        "suggestion": "سطم"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "أوءاباؤنا",
+        "suggestion": null
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "مسـٔولون",
+        "suggestion": "سمولون"
+      }
+    ]
+  },
+  "maqam_imlaay": {
+    "dataset": "MAQAM_Q_All_imlaay.csv",
+    "label": "imlaay",
+    "sha256": "7e1b9f6512c810bf5b5d1e566294babcd926ea2123b4fdbeb401c2f8ae2bbcb5",
+    "license_spdx": "CC-BY-4.0",
+    "verses_evaluated": 5866,
+    "total_words": 76246,
+    "elapsed_seconds": 5.4,
+    "bracketed_protected_violations": 0,
+    "bracketed_violation_samples": [],
+    "unbracketed_total_triggers": 20,
+    "unbracketed_triggers_per_1k_words": 0.262,
+    "unbracketed_by_rule": {
+      "OOV.UNKNOWN_WORD": 18,
+      "GR.JUSSIVE.LA_NAHIYA": 1,
+      "STYLE.REPEAT_WORD": 1
+    },
+    "unbracketed_samples": [
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "ويلتى",
+        "suggestion": "ويلتي"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "ويلتى",
+        "suggestion": "ويلتي"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "لبسبيل",
+        "suggestion": "لبس بيل"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "مثبورا",
+        "suggestion": "مبثورا"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "كهيعص",
+        "suggestion": null
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "ويلتى",
+        "suggestion": "ويلتي"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "طسم",
+        "suggestion": "سطم"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "طسم",
+        "suggestion": "سطم"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "داخرون",
+        "suggestion": "داخ رون"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "لذائقو",
+        "suggestion": null
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "حسرتى",
+        "suggestion": "حسرتا"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "والمؤتفكة",
+        "suggestion": null
+      },
+      {
+        "rule_id": "GR.JUSSIVE.LA_NAHIYA",
+        "original": "تبكون",
+        "suggestion": "تبكوا"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "مدهامتان",
+        "suggestion": "مداهمتان"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "موضونة",
+        "suggestion": null
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "مخضود",
+        "suggestion": null
+      },
+      {
+        "rule_id": "STYLE.REPEAT_WORD",
+        "original": "سلاما سلاما",
+        "suggestion": "سلاما"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "النبإ",
+        "suggestion": "النبا"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "الموءودة",
+        "suggestion": "الموؤودة"
+      },
+      {
+        "rule_id": "OOV.UNKNOWN_WORD",
+        "original": "لصالو",
+        "suggestion": "لصاول"
+      }
+    ]
+  }
+}

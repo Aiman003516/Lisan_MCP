@@ -1,0 +1,14 @@
+{
+  "id": "aimanalshalfi/lisan-mcp-wave2-cpu",
+  "title": "Lisan MCP Wave 2 CPU Knowledge Streamer",
+  "code_file": "wave2_builder.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

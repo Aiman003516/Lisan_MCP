@@ -1,0 +1,137 @@
+# Lisan_MCP Clean-Room Common Arabic Writing Errors & Style Advisories (Apache-2.0)
+# Strictly separates undisputed errors (L1, error) from stylistic preferences (L3, style_advisory).
+
+[[rule]]
+rule_id = "MG.INSHAA_ALLAH"
+category = "common_error"
+areta_tag = "MG"
+arabigee_path = "Orthography > WordBoundary > MergedFormula"
+level = "L1"
+severity = "error"
+rule_title_ar = "فصل عبارة (إن شاء الله)"
+rule_explanation_ar = "تُكتب (إن شاء الله) بثلاث كلمات منفصلة لأن الفعل (شاء) يعني أراد؛ أما (إنشاء) المتصلة فمعناها البناء والإيجاد فيتغير المعنى تمامًا."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(انشاء الله|إنشاء الله)(?:$|[\\s،؛:.!؟»\")])"
+capture_group = 1
+right = "إن شاء الله"
+source_id = "lisan_rules_v1"
+source_ref_note = "الأخطاء الشائعة المتفق عليها — فصل (إن شاء الله)"
+examples = [
+  { wrong = "سنلتقي غدًا انشاء الله", right = "سنلتقي غدًا إن شاء الله" },
+]
+negative_examples = ["إن شاء الله", "إنشاء مبنى جديد"]
+
+[[rule]]
+rule_id = "XT.SAWFA_LAN"
+category = "common_error"
+areta_tag = "XT"
+arabigee_path = "Syntax > TenseNegation > SawfaLan"
+level = "L1"
+severity = "error"
+rule_title_ar = "عدم الجمع بين (سوف) و(لن)"
+rule_explanation_ar = "الحرف (لن) يفيد النفي والمستقبل معًا، فلا يجتمع مع (سوف) الدالة على المستقبل؛ الصواب الاكتفاء بـ (لن)."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(سوف لن)(?:$|[\\s،؛:.!؟»\")])"
+capture_group = 1
+right = "لن"
+source_id = "lisan_rules_v1"
+source_ref_note = "الأخطاء النحوية الشائعة — دلالة (لن) على الاستقبال"
+examples = [
+  { wrong = "سوف لن يتأخر", right = "لن يتأخر" },
+]
+negative_examples = ["لن يتأخر", "سوف يحضر"]
+
+[[rule]]
+rule_id = "SP.MASHAA_ALLAH"
+category = "common_error"
+areta_tag = "MG"
+arabigee_path = "Orthography > WordBoundary > MergedFormula"
+level = "L1"
+severity = "error"
+rule_title_ar = "فصل عبارة (ما شاء الله)"
+rule_explanation_ar = "تُكتب (ما شاء الله) منفصلة إلى ثلاث كلمات: (ما) + الفعل (شاء) + لفظ الجلالة (الله)."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(ماشاء الله|مشاء الله)(?:$|[\\s،؛:.!؟»\")])"
+capture_group = 1
+right = "ما شاء الله"
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — فصل الكلمات المستقلة"
+examples = [
+  { wrong = "ماشاء الله عمل رائع", right = "ما شاء الله عمل رائع" },
+]
+negative_examples = ["ما شاء الله"]
+
+[[rule]]
+rule_id = "STYLE.AL_GHAYR_MODIFIER"
+category = "common_error"
+areta_tag = "XF"
+arabigee_path = "Style > Definiteness > AlGhayr"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "تعريف (غير) بالألف واللام قبل الصفة"
+rule_explanation_ar = "كلمة (غير) ملازمة للإضافة، والأفصح تعريف ما بعدها لا تعريفها هي (مثل: غير المقبول بدلاً من الغير مقبول). أما (الغير) منفردة بمعنى (الآخرين) كـ (حقوق الغير) فصحيحة."
+pattern_type = "regex"
+regex = "(?:^|[\\s،؛:.!؟«\"(])(الغير\\s+(?:مقبول|قانوني|مباشر|مرغوب|معروف|مسموح|متوقع|صحيح|مناسب|رسمي|شرعي|عادي|موجود|محدود|منطقي|كافي|كافٍ|مؤهل|مسؤول|مستقر|واضح|مفيد|معقول|مألوف|متاح|مدعوم|مكتمل|معتمد|مضمون|مشروع|ملائم)[ةً]?)(?:$|[\\s،؛:.!؟»\")])"
+capture_group = 1
+right = ""
+source_id = "lisan_rules_v1"
+source_ref_note = "قرارات مجمع اللغة العربية بالقاهرة — تعريف (غير)"
+examples = [
+  { wrong = "التصرف الغير مقبول", right = "التصرف غير المقبول" },
+]
+negative_examples = ["حقوق الغير", "غير المقبول"]
+
+[[rule]]
+rule_id = "STYLE.MABROUK"
+category = "common_error"
+areta_tag = "SW"
+arabigee_path = "Style > Lexical > Mabrouk"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "تنبيه أسلوبي: (مبروك) مقابل (مُبارك)"
+rule_explanation_ar = "أجاز كثير من المعاصرين (مبروك) تيسيرًا، لكن الأفصح في العربية الفصحى قول (مُبارَك) من الفعل (بارك)؛ يُترك الخيار للكاتب خصوصًا في الحوار."
+pattern_type = "exact_map"
+wrong = ["مبروك"]
+right = "مبارك"
+source_id = "lisan_rules_v1"
+source_ref_note = "الأخطاء اللغوية الشائعة — تفضيل أسلوبي (مُباح في الحوار)"
+examples = [
+  { wrong = "مبروك النجاح", right = "مبارك النجاح" },
+]
+negative_examples = ["مبارك"]
+
+[[rule]]
+rule_id = "STYLE.MUDARAA"
+category = "common_error"
+areta_tag = "MI"
+arabigee_path = "Style > Morphology > Mudaraa"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "تنبيه أسلوبي: (مدراء) مقابل (مديرون)"
+rule_explanation_ar = "أقرّ مجمع اللغة العربية جواز جمع (مدير) على (مدراء) إلى جانب (مديرون/مديرين)، غير أن (مديرون/مديرين) هي الأصل القياسي في الأسلوب الرسمي."
+pattern_type = "exact_map"
+wrong = ["مدراء"]
+right = "مديرون"
+source_id = "lisan_rules_v1"
+source_ref_note = "قرارات مجمع اللغة العربية — تنبيه أسلوبي (كلا الصيغتين جائزة)"
+examples = [
+  { wrong = "اجتمع المدراء", right = "اجتمع المديرون" },
+]
+negative_examples = ["مديرون", "مديرين"]
+
+[[rule]]
+rule_id = "STYLE.REPEAT_WORD"
+category = "common_error"
+areta_tag = "PM"
+arabigee_path = "Style > Repetition > ImmediateDuplicate"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "تكرار الكلمة نفسها مرتين متتاليتين"
+rule_explanation_ar = "قد يكون تكرار الكلمة نفسها مرتين متتاليتين خطأً طباعيّاً غير مقصود؛ يُنصح بمراجعته (ما لم يكن توكيداً لفظياً مقصوداً في السياق الأدبي)."
+pattern_type = "builtin"
+source_id = "lisan_rules_v1"
+source_ref_note = "ضوابط المراجعة التحريرية للنصوص والروايات"
+examples = [
+  { wrong = "ذهب إلى إلى البيت", right = "ذهب إلى البيت" },
+]
+negative_examples = ["ذهب إلى البيت"]

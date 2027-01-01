@@ -1,0 +1,16 @@
+{
+  "id": "aimanalshalfi/lisan-mcp-brain-ab-gpu",
+  "title": "Lisan MCP Brain A and B Distillation GPU",
+  "code_file": "train_brains.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "aimanalshalfi/lisan-mcp-wave-1-cpu-pack-builder"
+  ]
+}

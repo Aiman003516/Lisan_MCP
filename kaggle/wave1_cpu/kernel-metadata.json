@@ -1,0 +1,14 @@
+{
+  "id": "aimanalshalfi/lisan-mcp-wave1-cpu",
+  "title": "Lisan MCP Wave 1 CPU Pack Builder",
+  "code_file": "wave1_builder.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

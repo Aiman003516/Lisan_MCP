@@ -1,0 +1,52 @@
+# === Build Artifacts ===
+/target
+*.pdb
+*.exe
+*.dll
+
+# === Python / OS / IDE ===
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# === Secrets & Credentials (NEVER commit) ===
+kaggle.json
+.env
+.env.*
+*.key
+*.pem
+*token*
+*secret*
+
+# === Databases, Packs, Models & Archives (download/build locally) ===
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.onnx
+*.bin
+*.pt
+*.safetensors
+*.zip
+*.tar
+*.tar.gz
+*.bz2
+*.parquet
+eval/datasets/
+
+# === Private / Personal Manuscripts & Novel Excerpts (NEVER commit) ===
+*.docx
+book_glossary.toml
+eval/novel_*.md
+eval/novel_*.html
+eval/patch_novel_docx.py
+eval/track_changes_summary.json
+eval/benchmark_results_l*.json

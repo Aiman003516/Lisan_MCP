@@ -1,0 +1,72 @@
+[
+  {
+    "name": "basic_vocalized_noun",
+    "input": "مَدْرَسَةٌ",
+    "vocalized": "مَدْرَسَةٌ",
+    "plain": "مدرسة",
+    "search": "مدرسه"
+  },
+  {
+    "name": "shadda_haraka_canonical_order",
+    "input": "الش\u064e\u0651\u064eمْسُ",
+    "vocalized": "الش\u0651\u064eمْسُ",
+    "plain": "الشمس",
+    "search": "الشمس"
+  },
+  {
+    "name": "shadda_kasra_inverted_order",
+    "input": "مُعَل\u0650\u0651\u0651مٌ",
+    "vocalized": "مُعَل\u0651\u0650مٌ",
+    "plain": "معلم",
+    "search": "معلم"
+  },
+  {
+    "name": "alef_hamza_variants_preserved_in_plain_folded_in_search",
+    "input": "إِسْلَام أَحْمَد آمَنَ ٱسْم",
+    "vocalized": "إِسْلَام أَحْمَد آمَنَ ٱسْم",
+    "plain": "إسلام أحمد آمن ٱسم",
+    "search": "اسلام احمد امن اسم"
+  },
+  {
+    "name": "tatweel_and_invisible_bidi_stripped",
+    "input": "\u200fمـــدر\u200bسة\u200e\ufeff",
+    "vocalized": "مـــدرسة",
+    "plain": "مدرسة",
+    "search": "مدرسه"
+  },
+  {
+    "name": "persian_kaf_yeh_urdu_heh_folded",
+    "input": "کتاب فارسی ہدف",
+    "vocalized": "کتاب فارسی ہدف",
+    "plain": "كتاب فارسي هدف",
+    "search": "كتاب فارسي هدف"
+  },
+  {
+    "name": "alef_maqsura_preserved_in_plain_folded_in_search",
+    "input": "عَلَى مُسْتَشْفَى فَتًى",
+    "vocalized": "عَلَى مُسْتَشْفَى فَتًى",
+    "plain": "على مستشفى فتى",
+    "search": "علي مستشفي فتي"
+  },
+  {
+    "name": "hamza_on_waw_and_yeh_folded_in_search",
+    "input": "مَسْؤُول بِيئَة شَيْء",
+    "vocalized": "مَسْؤُول بِيئَة شَيْء",
+    "plain": "مسؤول بيئة شيء",
+    "search": "مسءول بيءه شيء"
+  },
+  {
+    "name": "presentation_forms_nfkc_folded",
+    "input": "ﻣﺪﺭﺳﺔ",
+    "vocalized": "مدرسة",
+    "plain": "مدرسة",
+    "search": "مدرسه"
+  },
+  {
+    "name": "duplicate_identical_haraka_deduped",
+    "input": "كََـتَبَ",
+    "vocalized": "كَـتَبَ",
+    "plain": "كتب",
+    "search": "كتب"
+  }
+]

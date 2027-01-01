@@ -1,0 +1,176 @@
+# Lisan_MCP Clean-Room Arabic Punctuation, Typography & Unicode Hygiene Rules (Apache-2.0)
+
+[[rule]]
+rule_id = "PC.SCRIPT_MISMATCH"
+category = "punctuation"
+areta_tag = "PC"
+arabigee_path = "Orthography > Punctuation > ScriptMismatch"
+level = "L1"
+severity = "error"
+rule_title_ar = "استخدام علامات الترقيم العربية داخل النص العربي"
+rule_explanation_ar = "في النص العربي تُستخدم العلامات العربية: الفاصلة (،) والفاصلة المنقوطة (؛) وعلامة الاستفهام (؟) بدلاً من العلامات اللاتينية (, ; ?)؛ مع استثناء الأرقام والروابط والنصوص الإنجليزية."
+pattern_type = "builtin"
+source_id = "lisan_rules_v1"
+source_ref_note = "الترقيم وعلاماته في اللغة العربية — أحمد زكي باشا (1912) ومتطلبات W3C ALREQ"
+examples = [
+  { wrong = "كيف حالك?", right = "كيف حالك؟" },
+  { wrong = "جاء أحمد, ثم علي", right = "جاء أحمد، ثم علي" },
+]
+negative_examples = ["Hello, world?", "3,500"]
+
+[[rule]]
+rule_id = "PC.SPACE_BEFORE_PUNCT"
+category = "punctuation"
+areta_tag = "PT"
+arabigee_path = "Orthography > Punctuation > SpacingBefore"
+level = "L1"
+severity = "error"
+rule_title_ar = "عدم وضع مسافة قبل علامة الترقيم"
+rule_explanation_ar = "تلتصق علامات الترقيم (، ؛ . ؟ ! :) بالكلمة التي تسبقها مباشرةً دون مسافة، ثم تُترك مسافة واحدة بعدها."
+pattern_type = "builtin"
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الطباعة والترقيم العربية — W3C ALREQ"
+examples = [
+  { wrong = "قال الكاتب : مرحبًا .", right = "قال الكاتب: مرحبًا." },
+]
+negative_examples = ["قال الكاتب: مرحبًا."]
+
+[[rule]]
+rule_id = "PC.DUPLICATE_MARK"
+category = "punctuation"
+areta_tag = "PM"
+arabigee_path = "Orthography > Punctuation > Duplicate"
+level = "L1"
+severity = "warning"
+rule_title_ar = "تكرار علامة الترقيم العربية"
+rule_explanation_ar = "يُنصح بعدم تكرار الفاصلة أو الفاصلة المنقوطة (مثل: ،، أو ؛؛) بدون غرض بلاغي واضح."
+pattern_type = "builtin"
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الترقيم العربية القياسية"
+examples = [
+  { wrong = "أهلاً،، كيف حالك؟", right = "أهلاً، كيف حالك؟" },
+]
+negative_examples = ["أهلاً، كيف حالك؟", "..."]
+
+[[rule]]
+rule_id = "PC.QMARK_PERIOD"
+category = "punctuation"
+areta_tag = "PM"
+arabigee_path = "Orthography > Punctuation > RedundantPeriod"
+level = "L1"
+severity = "error"
+rule_title_ar = "حذف النقطة الزائدة بعد علامة الاستفهام أو التعجب"
+rule_explanation_ar = "علامة الاستفهام (؟) وعلامة التعجب (!) تُنهيان الجملة بذاتهما، فلا تُتبعان بنقطة (.) مباشرةً."
+pattern_type = "regex"
+regex = "([؟!]\\.)"
+capture_group = 1
+right = ""
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الترقيم العربية — علامات نهاية الجملة"
+examples = [
+  { wrong = "متى تعود؟.", right = "متى تعود؟" },
+  { wrong = "يا له من يوم!.", right = "يا له من يوم!" },
+]
+negative_examples = ["متى تعود؟", "يا له من يوم!"]
+
+[[rule]]
+rule_id = "SP.WAW.DETACHED"
+category = "punctuation"
+areta_tag = "SP"
+arabigee_path = "Orthography > WordBoundary > SplitConjunctionWaw"
+level = "L1"
+severity = "error"
+rule_title_ar = "اتصال واو العطف بما بعدها"
+rule_explanation_ar = "يجب ألّا تُكتب مسافة بعد واو العطف لأنها حرف يتصل رسمًا بالكلمة العربية التي تليه مباشرةً (مثل: والحاسوب، لا: و الحاسوب). ولا ينطبق ذلك قبل الكلمات اللاتينية."
+pattern_type = "builtin"
+source_id = "lisan_rules_v1"
+source_ref_note = "ضوابط الكتابة العربية — وصل الحروف الأحادية"
+examples = [
+  { wrong = "الخبز و الحليب", right = "الخبز والحليب" },
+]
+negative_examples = ["الخبز والحليب", "و API", "حرف و"]
+
+[[rule]]
+rule_id = "OR.UNICODE_HOMOGLYPH"
+category = "orthography"
+areta_tag = "OR"
+arabigee_path = "Orthography > Unicode > ForeignHomoglyph"
+level = "L1"
+severity = "error"
+rule_title_ar = "استبدال الأحرف الفارسية أو الأردية بمكافئاتها العربية"
+rule_explanation_ar = "توجد أحرف تشبه العربية شكلاً لكنها مختلفة ترميزًا (مثل ک الفارسية بدل ك العربية، أو ی بدل ي، أو ہ بدل ه)، مما يفسد البحث والتدقيق الإملائي."
+pattern_type = "builtin"
+source_id = "lisan_rules_v1"
+source_ref_note = "معيار Unicode القياسي للنص العربي"
+examples = [
+  { wrong = "کتاب فارسی", right = "كتاب فارسي" },
+]
+negative_examples = ["كتاب فارسي"]
+
+[[rule]]
+rule_id = "OR.UNICODE_PRESENTATION_FORM"
+category = "orthography"
+areta_tag = "OR"
+arabigee_path = "Orthography > Unicode > PresentationForms"
+level = "L1"
+severity = "warning"
+rule_title_ar = "وجود أشكال عرض Unicode غير قياسية (Presentation Forms)"
+rule_explanation_ar = "النص يحتوي على أشكال عرض عربية قديمة (تظهر غالباً عند النسخ من ملفات PDF). يُستحسن تحويلها إلى الحروف العربية القياسية لضمان سلامة البحث والتنسيق."
+pattern_type = "builtin"
+source_id = "lisan_rules_v1"
+source_ref_note = "معيار Unicode — التطبيع القياسي للنص العربي"
+examples = [
+  { wrong = "ﻣﺪﺭﺳﺔ", right = "مدرسة" },
+]
+negative_examples = ["مدرسة"]
+
+[[rule]]
+rule_id = "CONS.HAMZA_DOUBLET_MIX"
+category = "consistency"
+areta_tag = "OH"
+arabigee_path = "Style > Consistency > HamzaDoublet"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "عدم اتساق رسم الهمزة المزدوج داخل المستند"
+rule_explanation_ar = "كلا الرسمين صحيح ومقبول (مثل مسؤول/مسئول، شؤون/شئون، مئة/مائة)، لكن يُفضّل في الرواية أو الكتاب توحيد رسم واحد في جميع الفصول."
+pattern_type = "builtin"
+source_id = "lisan_rules_v1"
+source_ref_note = "ضوابط الاتساق التحريري في الكتب والروايات العربية"
+examples = [
+  { wrong = "مسؤول ... مسئول", right = "توحيد أحدهما في كامل النص" },
+]
+negative_examples = ["مسؤول ... مسؤول"]
+
+[[rule]]
+rule_id = "CONS.QUOTE_STYLE_MIX"
+category = "consistency"
+areta_tag = "PC"
+arabigee_path = "Style > Consistency > Quotes"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "عدم اتساق علامات التنصيص داخل المستند"
+rule_explanation_ar = "استُخدمت في النص علامات تنصيص عربية «...» مع علامات لاتينية \"...\" معًا؛ يُستحسن توحيد نمط واحد طوال الرواية أو المقال."
+pattern_type = "builtin"
+source_id = "lisan_rules_v1"
+source_ref_note = "ضوابط الاتساق التحريري في الكتب والروايات العربية"
+examples = [
+  { wrong = "«قال» ثم \"رد\"", right = "توحيد «...» في كامل النص" },
+]
+negative_examples = ["«قال» ثم «رد»"]
+
+[[rule]]
+rule_id = "CONS.NAME_HAMZA_DRIFT"
+category = "consistency"
+areta_tag = "OH"
+arabigee_path = "Style > Consistency > ProperNameHamza"
+level = "L3"
+severity = "style_advisory"
+rule_title_ar = "تذبذب كتابة همزة علم أو كلمة متكررة"
+rule_explanation_ar = "ظهرت الكلمة نفسها في المستند مرة بهمزة ومرة بدون همزة (مثل إبراهيم/ابراهيم أو أحمد/احمد). يُستحسن توحيدها في كامل الفصول."
+pattern_type = "builtin"
+source_id = "lisan_rules_v1"
+source_ref_note = "ضوابط الاتساق التحريري في الكتب والروايات العربية"
+examples = [
+  { wrong = "إبراهيم ... ابراهيم", right = "توحيد إبراهيم في كامل النص" },
+]
+negative_examples = ["إبراهيم ... إبراهيم"]

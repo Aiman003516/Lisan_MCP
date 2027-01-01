@@ -1,0 +1,244 @@
+# Lisan_MCP — External Benchmark Report
+
+> **Honesty & Anti-Circular Validation Policy:**
+> All metrics below are measured by running the live compiled `lisan-mcp.exe`
+> over `stdio` against external, human-annotated datasets (`Apache-2.0` /
+> `CC-BY-4.0`). No rule pack is graded against its own examples, and no
+> benchmark score is fabricated or rounded up.
+
+## Build Under Test
+
+- **Date (UTC):** `2026-12-29`
+- **Database:** `data/lisan_core.db` (`151,261,184` bytes)
+  - **SHA-256:** `c9b26da68fd9f1c33dae5aff8412993cc7e5d52c47777b780fc773cda3dc5447`
+  - **Sources (`4`):**
+    - `lisan_rules_v1` (`Apache-2.0`, `authored_rules`) — `37` rules (`orthography.toml`, `punctuation_typography.toml`, `common_errors.toml`)
+    - `camel_morph_msa_v1` (`CC-BY-4.0`, `primary_academic`) — `101,168` unique lemmas, `96,988` surface stems, `5,055` roots, `4` quarantined (`BAD_ROOT_LEN`)
+    - `awn4_v4_1` (`CC-BY-4.0`, `translated_lexicon` — AI-assisted translation disclosed in upstream XML) — `135,924` entries across `120,630` synsets, `0` quarantined
+    - `ayaspell_v3_5` (`MPL-1.1`, `primary_academic`) — `294,177` unique surface forms, `0` quarantined
+  - **Totals:** `237,092` lexicon entries, `391,165` surface forms, `4` quarantined rows, `0` cross-source conflicts
+- **Server Binary:** `target/release/lisan-mcp.exe`
+  - **SHA-256:** see `eval/benchmark_results.json` (`exe_sha256`)
+
+## Reproduction Command
+
+```powershell
+python -m pipeline.build_db --with-downloads
+python eval/run_benchmarks.py
+```
+
+---
+
+## 1. `Nahw-Passage.json` (QCRI — `Apache-2.0`)
+
+- **Dataset SHA-256:** `97d4f5e0b75ff5848ffdff113a74676c0de607d0bb877e1f26c1bde1585a2208`
+- **Size:** `100` unique passages, `511` human-annotated error items (see `eval/benchmark_results.json` for exact word count)
+- **Scope note:** `Nahw-Passage` is predominantly a **syntax, case-inflection, and verb-mood** benchmark (Layer 4). Layer 0/1 intentionally covers only unambiguous deterministic orthography and punctuation errors.
+
+### Overall Raw Metrics (Layer 0 + Layer 1 Rules Only)
+
+| Metric | Value |
+| :--- | :---: |
+| `TP` (span detected) | **4** |
+| `TP` (exact correction match) | **4** (100% of detections) |
+| `FP` (unmodified vs. gold) | **3** |
+| `FN` | **507** |
+| Detection Precision | **0.5714** |
+| Recall (all 511 errors) | **0.0078** |
+| `F0.5` (all 511 errors) | **0.0371** |
+| `FP / 1,000 words` | **0.629** |
+
+### Heuristic Orthography Slice (`105` / `511` items)
+
+- `TP`: **4**, `FN`: **101**, Slice Recall: **0.0381**, `F0.5` (using overall precision): **0.1504**
+- Why Layer 1 misses the remaining `101` items: most require **inflectional/syntactic context** (e.g., `رؤسائكم → رؤساءكم` because the word is an object in accusative case) or **attached-pronoun morphology** (`وهيؤها → وهيئوها`), which belong to Layers 3–4.
+
+### Complete Audit of All `4` True Positives & All `3` Unmatched Flags
+
+- **True Positives (`4/4` exact):**
+  - `passage 31` (`OH.HAMZA.FINAL.ON_LINE`): `شيئ → شيء`
+  - `passage 51` (`OH.HAMZA.QAT.MASDAR_FORM4`): `اتقان → إتقان`
+  - `passage 58` (`OH.HAMZA.FINAL.TANWEEN_AFTER_ALEF`): `بناءًا → بناءً`
+  - `passage 97` (`OH.HAMZA.QAT.MASDAR_FORM4`): `اتقان → إتقان`
+- **Unmatched Flags (`3` raw FPs — all genuine unannotated punctuation spacing errors):**
+  - `passage 24` (`PC.SPACE_BEFORE_PUNCT`): `(تعالى) ،` → `،`
+  - `passage 25` (`PC.SPACE_BEFORE_PUNCT`): ` :` → `:`
+  - `passage 46` (`PC.SPACE_BEFORE_PUNCT`): `الإجازة ،` → `،`
+  - *Note:* These remain counted as `FP` in the raw table above because `Nahw-Passage` does not annotate punctuation spacing.
+
+---
+
+## 2. `MAQAM` Quranic Corpus (CAMeL Lab — `CC-BY-4.0`)
+
+- **Uthmani SHA-256:** `3bd2455b4bc91d053e8d2edd167fdb2f1879fee42ea4b28798a8bf4559432796`
+- **Imla'i SHA-256:** `7e1b9f6512c810bf5b5d1e566294babcd926ea2123b4fdbeb401c2f8ae2bbcb5`
+- **Verses evaluated:** `5,866` verses (`75,883` Uthmani words / `76,246` Imla'i words)
+
+| Script | Bracketed `﴿...﴾` Violations | Unbracketed Triggers | Triggers / 1k Words | Breakdown |
+| :--- | :---: | :---: | :---: | :--- |
+| **Uthmani** | **0 / 5,866** | `1,498` | `19.741` | `OA.YEH.FUNCTION_WORDS` (`1,478`), `STYLE.REPEAT_WORD` (`10`), `OW.ALIF_FARIQA.FIRST_PERSON` (`8` — likely Uthmani `أدعوا`/`ندعوا` spelling; shielded by `﴿...﴾`), `OH.HAMZA.QAT.PARTICLE_ILA` (`2`) |
+| **Imla'i** | **0 / 5,866** | `8` | `0.105` | `STYLE.REPEAT_WORD` (`8` — *0 error-tier false positives!*) |
+
+### Real Defects Caught & Fixed via External Benchmarking
+
+Running `MAQAM` and `Nahw-Passage` immediately exposed four genuine ambiguous homographs in `rules/orthography.toml`, which were removed and verified:
+
+1. `ادعوا` removed from `OW.ALIF_FARIQA.FIRST_PERSON` (valid plural imperative `ٱدْعُوا`, NOT `أدعو` — caught `8` times in Quranic Imla'i!).
+2. `ارجوا` removed from `OW.ALIF_FARIQA.FIRST_PERSON` (valid plural imperative `ٱرْجُوا`).
+3. `أبدوا` removed from `OW.ALIF_FARIQA.FIRST_PERSON` (valid 3pl past tense `أَبْدَوْا`).
+4. `معني` removed from `OA.ALEF_MAQSURA.EXTENDED` (valid active participle `مَعْنِيّ` *"concerned"*).
+5. `STYLE.REPEAT_WORD` reclassified from `warning` to `style_advisory` (emphatic repetition / توكيد لفظي such as `اتحدوا اتحدوا` and `هيهات هيهات` is valid in literature and rhetoric).
+
+> **Key Architectural Takeaway:** Unbracketed Quranic Uthmani text triggers `1,478` `OA.YEH.FUNCTION_WORDS` hits (`فى`, `الذى`, `التى`) because Uthmani orthography intentionally uses dotless final `ى`. This empirically confirms why Layer 2 needs a `MAQAM`-derived n-gram hash guard for **unbracketed** Quranic quotes.
+
+---
+
+## Pending External Benchmarks (Not Yet Run)
+
+- `QALB-2014` / `QALB-2015` (Arabic GEC, news comments & L2)
+- `ZAEBUC` (Arabic student essays)
+- `UD_Arabic-PUD` (POS / morphology)
+- `root-extraction-validation-data` (root extraction)
+
+---
+
+## 3. Layer 2 Upgrades (`OOV.UNKNOWN_WORD` + `MAQAM` N-gram Shield + `pack_classical.db`)
+
+Measured after adding:
+- `quran_ngrams` table in `data/lisan_core.db` (`121,239` FNV-1a 64-bit hashes: `52,458` Uthmani plain 4-grams + `68,781` Uthmani/Imla'i search 5-grams)
+- `OOV.UNKNOWN_WORD` (`L2`, `warning`) against `391,165` `surface_forms` + `lexicon_entries` with Arabic proclitic/enclitic/tanween/double-enclitic backoff and O(1) suggestion engine
+- Dictionary-backed 1-vs-1 tie-breaking in `CONS.NAME_HAMZA_DRIFT` (`camel_morph_msa_v1`)
+- Dash-prefixed dialogue shield (`—` / `–`) and `--glossary book_glossary.toml`
+- Separate optional sidecar `data/packs/pack_classical.db` (`30.6 MB`, `47,919` entries, `4,579` roots, Lane's Lexicon `GPL-3.0`, auto-attached read-only via `ATTACH DATABASE`)
+
+### Comparison Table (Layer 0+1 vs. Layer 2)
+
+| Benchmark | Metric | Layer 0+1 | Layer 2 (before tanween fix) | Layer 2 (refined) |
+| :--- | :--- | :---: | :---: | :---: |
+| **`Nahw-Passage.json`** (`511` errors) | `TP` / `FP` / `FN` | `4` / `3` / `507` | `89` / `66` / `422` | **`34` / `11` / `477`** |
+| **`Nahw-Passage.json`** | Precision (detection) | `0.5714` | `0.5742` | **`0.7556`** |
+| **`Nahw-Passage.json`** | Recall (all 511) | `0.0078` | `0.1742` | **`0.0665`** |
+| **`Nahw-Passage.json`** | `F0.5` (all 511) | `0.0371` | `0.3935` | **`0.2460`** |
+| **`Nahw-Passage.json`** (ortho slice `105`) | `TP` / Recall / `F0.5` | `4` / `0.0381` / `0.1504` | `29` / `0.2762` / `0.4723` | **`28` / `0.2667` / `0.5528`** |
+| **`MAQAM` Uthmani** (`5,866` verses) | Bracketed `﴿...﴾` violations | **`0`** | **`0`** | **`0`** |
+| **`MAQAM` Uthmani** | Unbracketed triggers (`per 1k`) | `1,498` (`19.741`) | `91` (`1.199`) | **`57` (`0.751`)** |
+| **`MAQAM` Imla'i** (`5,866` verses) | Bracketed `﴿...﴾` violations | **`0`** | **`0`** | **`0`** |
+| **`MAQAM` Imla'i** | Unbracketed triggers (`per 1k`) | `8` (`0.105`) | `89` (`1.167`) | **`36` (`0.472`)** |
+| **Novel (`51,060` words)** | `OOV.UNKNOWN_WORD` hits | `0` (disabled) | `420` | **`64`** |
+| **Novel (`51,060` words)** | Auto-protected unbracketed Quran | `0` | **`1`** | **`1`** |
+
+*Note:* The raw `Nahw-Passage` `FP=11` count includes the same `3` genuine unannotated `PC.SPACE_BEFORE_PUNCT` spacing errors (` ،` and ` :`). The `30` `OOV.UNKNOWN_WORD` hits caught real errors such as `الإهتمام`, `وإستعادة`, `فإجلس`, `وإملأ`, `وإمنح`, `وإنطلاقًا`, `تسببو`, `هادىء`, and `أتسألا`. Remaining `MAQAM` unbracketed triggers come mainly from verses shorter than 4 words and Uthmani dotless-ya / Rasm tokens (`كهيعص`, `طسم`, `ءامنين`, `أمرى`).
+*Note 2:* Results in section 3 were measured before the 1-line `ؤ`-before-`ئ` ordering tweak in `src/oov.rs` (`confusable_replacements('أ')`), which affects suggestion ordering only (not detection counts).
+
+---
+
+## 4. Layer 3 Upgrades (Full Deterministic ALMOR Morphological Analyzer)
+
+Imported the **full** `CAMeL Morph MSA v1.0` ALMOR database (`CC-BY-4.0`) into `data/lisan_core.db` (`181.2 MB` total):
+- `morph_prefixes`: `12,724` rows (loaded into Rust RAM)
+- `morph_suffixes`: `15,044` rows (loaded into Rust RAM)
+- `morph_stems`: `175,963` rows (`9` `backoff` rows skipped, indexed on `key`)
+- Compatibility matrices: `TABLE AB` (`4,332`), `TABLE BC` (`9,059`), `TABLE AC` (`1,432`)
+- `analyze_word` runs full prefix + stem + suffix compatibility checking with strict orthography matching (ignoring CAMeL's internal `#` definite-article marker and treating scholarly `ٱ` as matching bare `ا`), returning exact root, lemma, pattern, POS, gender, number, person, aspect, voice, mood, state, case, gloss, and citation in ~`1.6 – 10.5 ms` per word.
+- `OOV.UNKNOWN_WORD` now backs off to `MorphAnalyzer::is_valid_word` for words missed by the O(1) `surface_forms` hash set.
+
+### Progression Across Layers (Exact Measured Numbers)
+
+| Benchmark | Metric | Layer 0+1 | Layer 2 (refined) | Layer 3 (ALMOR) |
+| :--- | :--- | :---: | :---: | :---: |
+| **`Nahw-Passage.json`** (`511` errors) | `TP / FP / FN` | `4 / 3 / 507` | `34 / 11 / 477` | **`30 / 7 / 481`** |
+| **`Nahw-Passage.json`** | Precision (detection) | `0.5714` | `0.7556` | **`0.8108`** |
+| **`Nahw-Passage.json`** | `F0.5` (all 511) | `0.0371` | `0.2460` | **`0.2276`** |
+| **`MAQAM` Uthmani** (`5,866` verses) | Bracketed `﴿...﴾` violations | **`0`** | **`0`** | **`0`** |
+| **`MAQAM` Uthmani** | Unbracketed triggers (`per 1k`) | `1,498` (`19.741`) | `57` (`0.751`) | **`53` (`0.698`)** |
+| **`MAQAM` Imla'i** (`5,866` verses) | Bracketed `﴿...﴾` violations | **`0`** | **`0`** | **`0`** |
+| **`MAQAM` Imla'i** | Unbracketed triggers (`per 1k`) | `8` (`0.105`) | `36` (`0.472`) | **`20` (`0.262`)** |
+| **Novel (`51,060` words)** | `OOV.UNKNOWN_WORD` hits | `0` | `64` | **`48`** |
+| **Novel (`51,060` words)** | Total findings (`L1 + L2 + L3`) | `56` | `120` | **`104`** |
+
+*Note:* Of the `7` raw `FP` items on `Nahw-Passage.json` in Layer 3, `3` are genuine unannotated `PC.SPACE_BEFORE_PUNCT` spacing errors (` ،`, ` :`) and `1` (`إقتداءا`) is a genuine unannotated orthography error (`اقتداءً`).
+### External Layer 3 Morphological Benchmarks (`eval/eval_layer3_external.py`)
+
+Measured directly against the live Rust `ALMOR` `MorphAnalyzer` (`analyze_word`, out-of-context, zero disambiguation):
+
+| Benchmark | License | Size | Metric | Result |
+| :--- | :---: | :---: | :--- | :---: |
+| **`root-extraction-validation-data`** (Mawardi, Tusi, Sarakhsi) | `CC-BY-4.0` | `2,064` words | Top-1 Root Accuracy | **`0.8130`** (`81.3%`) |
+| **`root-extraction-validation-data`** | `CC-BY-4.0` | `2,064` words | Oracle Any-Analysis Root | **`0.8619`** (`86.2%`) |
+| **`UD_Arabic-PUD`** (`ar_pud-ud-test.conllu`) | `CC-BY-SA-4.0` | `1,500` tokens | Morphological Coverage | **`0.9753`** (`97.5%`) |
+| **`UD_Arabic-PUD`** | `CC-BY-SA-4.0` | `1,500` tokens | POS `Recall@any` | **`0.9307`** (`93.1%`) |
+| **`UD_Arabic-PUD`** | `CC-BY-SA-4.0` | `1,500` tokens | Lemma `Recall@any` | **`0.9153`** (`91.5%`) |
+
+*(See `eval/layer3_external_results.json` for full JSON output including sample root misses.)*
+
+### Installed Multi-Pack Local Database Stack
+
+| Database File | License SPDX | Tier | Entries / Passages | Size |
+| :--- | :---: | :---: | :---: | :---: |
+| `data/lisan_core.db` | `Apache-2.0` / `CC-BY-4.0` / `MPL-1.1` | `core_permissive` | `237,092` lemmas (`391,165` surfaces + `ALMOR` + `121,239` Quran hashes) | `181.2 MB` |
+| `data/packs/pack_classical.db` | `GPL-3.0` | `copyleft_pack` | `47,919` Lane's Lexicon entries (`4,579` roots) | `30.6 MB` |
+| `data/packs/pack_arwiktionary.db` | `CC-BY-SA-4.0` | `sharealike_pack` | `36,655` Arabic Wiktionary entries (`2,181` roots) | `12.1 MB` |
+| `data/packs/pack_openiti_nc.db` | `CC-BY-NC-SA-4.0` | `user_nc` (opt-out: `--no-nc`) | `553,100` structured passages (8 classical lexicons) | `537.0 MB` |
+| **Total Searchable Offline** | — | — | **`874,766` entries & passages** | **`760.9 MB`** |
+
+Staged Layer 6 offline ONNX models in `data/models/` (verified `SHA-256`, `Apache-2.0`, CPU `onnxruntime` ready):
+- `tashkeel_nano_1p1m` (`4.8 MB` `model.onnx`)
+- `catt_ed_int8` (`11.7 MB` `encoder_int8.onnx` + `15.0 MB` `decoder_int8.onnx`)
+
+---
+
+## 5. Layer 4.1 Upgrades (Standalone Toggleable `src/grammar.rs`) + Layer 6 Prototype (`pipeline/diacritize.py`)
+
+Added standalone deterministic grammar module `src/grammar.rs` (toggleable via `include_grammar: bool`, powered by `ALMOR`), implementing `GR.JUSSIVE.AFAL_KHAMSA`, `GR.JUSSIVE.DEFECTIVE`, `GR.JUSSIVE.LA_NAHIYA` (`L3`), `GR.SUBJUNCTIVE.AFAL_KHAMSA`, `GR.NUM.ALF_PLURAL`, `GR.PREP.PLURAL_DUAL_CASE`, and `GR.INNA.PLURAL_CASE`.
+
+### Full Progression Across Layers (Exact Measured Numbers)
+
+| Benchmark | Metric | Layer 0+1 | Layer 2 | Layer 3 (`ALMOR`) | **Layer 4.1 (`GR.*`)** |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **`Nahw-Passage.json`** (`511` errors) | `TP / FP / FN` | `4 / 3 / 507` | `34 / 11 / 477` | `30 / 7 / 481` | **`32 / 7 / 479`** |
+| **`Nahw-Passage.json`** | Precision (detection) | `0.5714` | `0.7556` | `0.8108` | **`0.8205`** |
+| **`Nahw-Passage.json`** | `F0.5` (all 511) | `0.0371` | `0.2460` | `0.2276` | **`0.2399`** |
+| **`Nahw-Passage.json`** | `GR.*` Precision | — | — | — | **`1.0000` (`2/2`, `0` FPs)** |
+| **`MAQAM` Uthmani** (`5,866` verses) | Bracketed `﴿...﴾` violations | **`0`** | **`0`** | **`0`** | **`0`** |
+| **`MAQAM` Uthmani** | Unbracketed (`per 1k`) | `1,498` (`19.741`) | `57` (`0.751`) | `53` (`0.698`) | **`53` (`0.698`, `0` new `GR.*` FPs)** |
+| **`MAQAM` Imla'i** (`5,866` verses) | Unbracketed (`per 1k`) | `8` (`0.105`) | `36` (`0.472`) | `20` (`0.262`) | **`20` (`0.262`, `0` new `GR.*` FPs)** |
+| **Novel (`51,060` words)** | Total findings (`L1+L2+L3`) | `56` | `120` | `104` | **`109`** (`55` L1 + `53` L2 + `1` L3) |
+
+### Real Defects Caught & Fixed During Layer 4.1 Gate
+1. `أن يتعاون → يتعاوا` (`Nahw-Passage` pid 81): fixed by requiring ALMOR's actual `enclitic` to equal `ون`/`ان` (so radical-final `ن` verbs like `يتعاون` from `ع و ن` are never touched).
+2. `لم تكوني` (`ياء المخاطبة`), `لم تريني`/`لم ترني` (`نون الوقاية`), and `تُنْتَهَيْ` (passive `َيْ`): fixed by checking **vocalized** `a.enclitic` (`"\u{0650}ي"` for true 2fs `ياء المخاطبة`, not stripped `"ي"`), allowing `لم` to override rare secondary noun homographs (`أَقَضِّي`), and adding contextual `GR.JUSSIVE.AMBIGUOUS_2FS` (`L3` author choice when genuinely ambiguous). Verified **`5/5` (`100%`)** in the novel: **`لم أقضي → لم أقضِ`** (para 1017), **`لم تنتهي → لم تنتهِ`** (para 2903), **`لم أنتهي → لم أنتهِ`** (para 4287), and **`تسعة ألف → تسعة آلاف`** ×2 (paras 1495, 2916) — **`0` false positives** across the novel, `Nahw-Passage`, and `MAQAM`!
+3. `لا تحتاجون إلى الليل؟` and `لماذا لا تفترضان`: fixed by skipping interrogative contexts and placing `GR.JUSSIVE.LA_NAHIYA` at `L3` (`style_advisory`).
+
+### Layer 6 Prototype (`pipeline/diacritize.py` — `tashkeel_nano_1p1m`, `Apache-2.0`)
+- Evaluated on **30 real paragraphs** from a private 51K-word Arabic novel manuscript on CPU via `onnxruntime`:
+  - **Speed:** `1.03 s` total (**`34.4 ms / paragraph`**)
+  - **Letter Preservation:** **`100%`** (`0` distorted characters; Quranic `﴿...﴾` preserved verbatim)
+  - **Honest quality note:** Internal word vocalization is generally strong (including assimilation like `لَمْ يَذْهَبِ الطُّلَّابُ`), while case endings still exhibit occasional errors (`فَتَاةٌ غَرِيبَةً`, `يَوْمَكَ نَاقِصٌ`, `لَمْ أَعِدْ`). Kept strictly at **`L4` (human-review advisory)**. Comparing `catt_ed_int8` (`26.7 MB`, already staged in `data/models/`) is the natural next step for higher case-ending accuracy.
+
+---
+
+## 6. `v0.2.0` Upgrades (`Brain A + Brain B v2`, `Wikidata AR`, `OH.HAMZA.PROPER_NOUN`, `GR.*` Expansion)
+
+Added:
+- **`Brain A v2`** (`13.11 MB` quantized `LSBA v2` Rust Viterbi, `0` external deps) + **`Brain B v2`** (`mini` `11.19 MB` / `medium` `40.45 MB` INT8 ONNX), trained strictly on `BAREC-TB` (`MIT`) + `MAQAM` (`CC-BY-4.0`).
+- **`pack_wikidata_ar.db`** (`1,745,607` Arabic entities, `277,587` aliases, `CC0-1.0`, zero-RAM read-only indexed SQLite sidecar). `aliases` strictly excluded from OOV whitelist.
+- **`OH.HAMZA.PROPER_NOUN`** (`Wikidata` `sitelink_count >= 15`, `ALMOR`-guarded against verbs/common nouns, supports `ال`/`و`/`ف`/`ب`/`ك` proclitics).
+- Expanded `src/grammar.rs` (`GR.HAMZA.CASE_PRONOUN`, `GR.PREP.MISSING_HAMZA_NOUN`, `GR.CONJ.IMMA_HAMZA`, `GR.NUM.{3_10,HUNDRED_THOUSAND}_GENITIVE`, `GR.NUM.TAMYIZ_11_99`, `GR.FIVE_NOUNS.CASE`, `GR.VALENCY.*`, `GR.TANWEEN.KANA_LAYSA`).
+
+### Latest Verified External Metrics (`v0.2.0`)
+
+| Benchmark | Metric | Result |
+| :--- | :--- | :---: |
+| **`Nahw-Passage.json`** (`511` gold errors) | `TP / FP / FN` | **`44 / 7 / 467`** |
+| **`Nahw-Passage.json`** | Detection Precision | **`0.8627`** (`86.27%`) |
+| **`Nahw-Passage.json`** | Recall (all 511 errors) | **`0.0861`** (`8.61%`) |
+| **`Nahw-Passage.json`** | `F0.5` (all 511 errors) | **`0.3077`** |
+| **`MAQAM` Uthmani** (`5,866` verses) | Bracketed `﴿...﴾` / Unbracketed (`per 1k`) | **`0`** / `54` (`0.712`) |
+| **`MAQAM` Imla'i** (`5,866` verses) | Bracketed `﴿...﴾` / Unbracketed (`per 1k`) | **`0`** / `20` (`0.262`) |
+| **Proper-Noun Hamza Probe** (`28` canonical / `24` bare-alef) | Canonical FP / Bare-alef Caught | **`0 / 28`** / **`16 / 24` (`66.7%`, up from `8.3%`)** |
+| **Dual-Brain `A + Medium` (`BAREC-TB` test)** | `POS` / `Case` / `Mood` / `Aspect` Agreement | **`97.98%`** / **`97.52%`** / **`99.50%`** / **`99.62%`** |
+
+### Verified `OH.HAMZA.PROPER_NOUN` New Hits on `Nahw-Passage.json` (`3/3` Exact, `0` FPs)
+- `passage 72`: `باعجاب → بإعجاب`
+- `passage 81`: `الارهاب → الإرهاب`
+- `passage 91`: `والابداع → والإبداع`

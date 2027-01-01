@@ -1,0 +1,407 @@
+# Lisan_MCP Clean-Room Arabic Orthography Rule Pack (Apache-2.0)
+# Contains ONLY undisputed rules with unambiguous forms (no homograph collisions).
+# Ambiguous pairs like (علي/على، سنة/سنة، عينه/عينة، اصفر/أصفر، ضل/ظل) are intentionally EXCLUDED.
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.PARTICLE_ILA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Particle"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في حرف الجر (إلى)"
+rule_explanation_ar = "تُكتب الهمزة أسفل الألف (إلى) لأن جميع الحروف في العربية همزتها همزة قطع، باستثناء (ال) التعريف."
+pattern_type = "exact_map"
+wrong = ["الى", "الـى"]
+right = "إلى"
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — همزة القطع في الحروف (مجمعا القاهرة ودمشق)"
+examples = [
+  { wrong = "ذهب الى المدرسة", right = "ذهب إلى المدرسة" },
+]
+negative_examples = ["إلى", "أعلى"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.PARTICLE_IDHA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Particle"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في (إذا)"
+rule_explanation_ar = "تُكتب (إذا) بهمزة قطع أسفل الألف لأنها ليست من الأسماء العشرة السماعية التي تبدأ بهمزة وصل."
+pattern_type = "exact_map"
+wrong = ["اذا"]
+right = "إذا"
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — همزة القطع في الأسماء والظروف"
+examples = [
+  { wrong = "اذا حضر أخبرني", right = "إذا حضر أخبرني" },
+]
+negative_examples = ["إذا", "هذا"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.PARTICLE_AW"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Particle"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في حرف العطف (أو)"
+rule_explanation_ar = "تُكتب (أو) بهمزة قطع فوق الألف لأن جميع الحروف (عدا ال التعريف) همزتها همزة قطع."
+pattern_type = "exact_map"
+wrong = ["او"]
+right = "أو"
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — همزة القطع في الحروف"
+examples = [
+  { wrong = "الكتاب او الدفتر", right = "الكتاب أو الدفتر" },
+]
+negative_examples = ["أو", "الواو"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.PRONOUN_ANA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Pronoun"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في الضمير (أنا)"
+rule_explanation_ar = "الضمائر المنفصلة المبدوءة بهمزة (أنا، أنت، أنتم) همزتها همزة قطع تُكتب فوق الألف دائماً."
+pattern_type = "exact_map"
+wrong = ["انا"]
+right = "أنا"
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — همزة القطع في الضمائر"
+examples = [
+  { wrong = "انا مستعد", right = "أنا مستعد" },
+]
+negative_examples = ["أنا", "إننا"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.PRONOUN_ANTA"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Pronoun"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في الضمائر (أنت/أنتم/أنتما/أنتن)"
+rule_explanation_ar = "جميع الضمائر المبدوءة بهمزة تُكتب بهمزة قطع فوق الألف."
+pattern_type = "exact_map"
+wrong = ["انت", "انتم", "انتما", "انتن"]
+right_map = { "انت" = "أنت", "انتم" = "أنتم", "انتما" = "أنتما", "انتن" = "أنتن" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — همزة القطع في الضمائر"
+examples = [
+  { wrong = "انتم على حق", right = "أنتم على حق" },
+  { wrong = "أين انت؟", right = "أين أنت؟" },
+]
+negative_examples = ["أنت", "أنتِ", "أنتم", "أنتن"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.NOUN_AYDAN"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Adverb"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في (أيضاً)"
+rule_explanation_ar = "كلمة (أيضاً / أيضًا) اسم مبدوء بهمزة قطع فوق الألف وليست من الأسماء العشرة السماعية بهمزة وصل."
+pattern_type = "exact_map"
+wrong = ["ايضا", "ايضاً", "ايضًا"]
+right = "أيضًا"
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — همزة القطع والتنوين"
+examples = [
+  { wrong = "وشارك ايضا في الاجتماع", right = "وشارك أيضًا في الاجتماع" },
+]
+negative_examples = ["أيضًا", "أيضا"]
+
+[[rule]]
+rule_id = "OH.HAMZA.QAT.MASDAR_FORM4"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Qat > Masdar_FormIV"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة القطع في مصادر الأفعال الرباعية"
+rule_explanation_ar = "مصادر الأفعال الرباعية على وزن (إفعال) مثل (إدارة، إجراءات، إعلان، إرسال، إنتاج، إصلاح) همزتها همزة قطع مكسورة تُكتب أسفل الألف."
+pattern_type = "exact_map"
+wrong = ["ادارة", "اجراءات", "اعلان", "ارسال", "انتاج", "اصلاح", "انجاز", "انشاء", "اتقان", "احصاء", "اكرام", "اساس", "الاساس"]
+right_map = { "ادارة" = "إدارة", "اجراءات" = "إجراءات", "اعلان" = "إعلان", "ارسال" = "إرسال", "انتاج" = "إنتاج", "اصلاح" = "إصلاح", "انجاز" = "إنجاز", "انشاء" = "إنشاء", "اتقان" = "إتقان", "احصاء" = "إحصاء", "اكرام" = "إكرام", "اساس" = "أساس", "الاساس" = "الأساس" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — همزة القطع في مصادر الرباعي (مجمع القاهرة)"
+examples = [
+  { wrong = "تم ارسال التقرير", right = "تم إرسال التقرير" },
+  { wrong = "ادارة المشروع", right = "إدارة المشروع" },
+]
+negative_examples = ["اعتماد", "استخدام", "إدارة", "إرسال"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.FORM8_10"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Masdar_FormVIII_X"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة الوصل في مصادر الخماسي والسداسي"
+rule_explanation_ar = "تُكتب همزة وصل بلا همزة (ا) في ماضي وأمر ومصادر الأفعال الخماسية والسداسية (مثل: استخدام، اقتصاد، اختبار، احترام، اجتماعات، استمرار، اعتماد). وللتأكد أضف حرف (و) قبل الكلمة فتسقط الهمزة في النطق."
+pattern_type = "exact_map"
+wrong = ["إستخدام", "أستخدام", "إقتصاد", "أقتصاد", "إختبار", "أختبار", "إحترام", "إجتماع", "إجتماعات", "إستمرار", "إعتماد", "إنتصار", "إنتظار", "إستقبال", "إكتشاف", "إستثمار", "إنتقال", "إبتسامة", "إهتمام"]
+right_map = { "إستخدام" = "استخدام", "أستخدام" = "استخدام", "إقتصاد" = "اقتصاد", "أقتصاد" = "اقتصاد", "إختبار" = "اختبار", "أختبار" = "اختبار", "إحترام" = "احترام", "إجتماع" = "اجتماع", "إجتماعات" = "اجتماعات", "إستمرار" = "استمرار", "إعتماد" = "اعتماد", "إنتصار" = "انتصار", "إنتظار" = "انتظار", "إستقبال" = "استقبال", "إكتشاف" = "اكتشاف", "إستثمار" = "استثمار", "إنتقال" = "انتقال", "إبتسامة" = "ابتسامة", "إهتمام" = "اهتمام" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — همزة الوصل في الخماسي والسداسي (مجمعا القاهرة ودمشق)"
+examples = [
+  { wrong = "إستخدام هذه الأداة", right = "استخدام هذه الأداة" },
+  { wrong = "إقتصاد قوي", right = "اقتصاد قوي" },
+]
+negative_examples = ["استخدام", "اقتصاد", "اختبار", "إعلان"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.TEN_NOUNS"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > TenNouns"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة الوصل في الأسماء العشرة السماعية"
+rule_explanation_ar = "الأسماء (اسم، ابن، ابنة، امرؤ، امرأة، اثنان، اثنتان) همزتها همزة وصل تُكتب ألفًا بلا همزة في الإفراد والتثنية."
+pattern_type = "exact_map"
+wrong = ["إسم", "أسم", "إبن", "إبنة", "إمرأة", "إمرؤ", "إثنان", "إثنتان", "إثنين"]
+right_map = { "إسم" = "اسم", "أسم" = "اسم", "إبن" = "ابن", "إبنة" = "ابنة", "إمرأة" = "امرأة", "إمرؤ" = "امرؤ", "إثنان" = "اثنان", "إثنتان" = "اثنتان", "إثنين" = "اثنين" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — الأسماء السماعية المبدوءة بهمزة وصل"
+examples = [
+  { wrong = "ما إسمك؟", right = "ما اسمك؟" },
+  { wrong = "إمرأة حكيمة", right = "امرأة حكيمة" },
+]
+negative_examples = ["أسماء", "أبناء", "اسم", "ابن", "امرأة"]
+
+[[rule]]
+rule_id = "OH.HAMZA.WASL.TRILITERAL_IMP"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Initial > Wasl > Imperative_FormI"
+level = "L1"
+severity = "error"
+rule_title_ar = "همزة الوصل في أمر الفعل الثلاثي"
+rule_explanation_ar = "أمر الفعل الثلاثي المبدوء بهمزة (اقرأ، اكتب، اسمع، افهم، انظر، اجلس) همزته همزة وصل بلا همزة فوق الألف أو تحتها."
+pattern_type = "exact_map"
+wrong = ["إقرأ", "إكتب", "إسمع", "إفهم", "إجلس", "إنظر"]
+right_map = { "إقرأ" = "اقرأ", "إكتب" = "اكتب", "إسمع" = "اسمع", "إفهم" = "افهم", "إجلس" = "اجلس", "إنظر" = "انظر" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — همزة الوصل في أمر الثلاثي (ملاحظة: أكتبُ للمضارع مختلف في التشكيل والسياق؛ هنا رُفعت فقط الصيغ غير الملتبسة)"
+examples = [
+  { wrong = "إقرأ هذا النص", right = "اقرأ هذا النص" },
+]
+negative_examples = ["اقرأ", "اكتب", "أقرأُ"]
+
+[[rule]]
+rule_id = "OH.HAMZA.MEDIAL.COMMON"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Medial"
+level = "L1"
+severity = "error"
+rule_title_ar = "رسم الهمزة المتوسطة القياسي"
+rule_explanation_ar = "تُكتب الهمزة المتوسطة وفق قاعدة أقوى الحركتين (الكسرة > الضمة > الفتحة > السكون)، وتُكتب مفتوحةً على السطر إذا سبقتها ألف مد (قراءة، إجراءات، عباءة)، وعلى نبرة إذا سبقتها ياء ساكنة (بيئة، هيئة، خطيئة)."
+pattern_type = "exact_map"
+wrong = ["مسئلة", "مسؤل", "إجرائات", "اجرائات", "قرأة", "هيأة", "خطيأة", "بيأة", "سئال", "رؤوساء", "فأيدة", "يلاءم", "امتلئت", "وامتلئت", "أسالتي", "اسالتي"]
+right_map = { "مسئلة" = "مسألة", "مسؤل" = "مسؤول", "إجرائات" = "إجراءات", "اجرائات" = "إجراءات", "قرأة" = "قراءة", "هيأة" = "هيئة", "خطيأة" = "خطيئة", "بيأة" = "بيئة", "سئال" = "سؤال", "رؤوساء" = "رؤساء", "فأيدة" = "فائدة", "يلاءم" = "يلائم", "امتلئت" = "امتلأت", "وامتلئت" = "وامتلأت", "أسالتي" = "أسئلتي", "اسالتي" = "أسئلتي" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — الهمزة المتوسطة وحالاتها الشائعة"
+examples = [
+  { wrong = "هذه مسئلة مهمة", right = "هذه مسألة مهمة" },
+  { wrong = "هيأة التدريس", right = "هيئة التدريس" },
+]
+negative_examples = ["مسألة", "مسؤول", "مسئول", "شؤون", "شئون", "قراءة", "بيئة"]
+
+[[rule]]
+rule_id = "OH.HAMZA.FINAL.ON_LINE"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Final > AfterSukun"
+level = "L1"
+severity = "error"
+rule_title_ar = "الهمزة المتطرفة بعد ساكن أو حرف مد"
+rule_explanation_ar = "تُكتب الهمزة المتطرفة على السطر (ء) إذا سبقها حرف ساكن أو حرف مد (شيء، دفء، جزء، ضوء، بطء، بريء، هدوء). ملاحظة: (سَيِّئ) تُكتب على ياء لأن الياء المشددة مكسورة."
+pattern_type = "exact_map"
+wrong = ["شيئ", "شئ", "دفئ", "جزئ", "ضوئ", "بطئ", "بريئ", "مليئ", "رديئ", "مقروئ", "مملوئ", "سؤ"]
+right_map = { "شيئ" = "شيء", "شئ" = "شيء", "دفئ" = "دفء", "جزئ" = "جزء", "ضوئ" = "ضوء", "بطئ" = "بطء", "بريئ" = "بريء", "مليئ" = "مليء", "رديئ" = "رديء", "مقروئ" = "مقروء", "مملوئ" = "مملوء", "سؤ" = "سوء" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — الهمزة المتطرفة (مجمعا القاهرة ودمشق)"
+examples = [
+  { wrong = "لم يحدث شيئ", right = "لم يحدث شيء" },
+]
+negative_examples = ["شيء", "دفء", "مبتدئ", "هادئ", "مخطئ"]
+
+[[rule]]
+rule_id = "OH.HAMZA.FINAL.TANWEEN_AFTER_ALEF"
+category = "orthography"
+areta_tag = "OH"
+arabigee_path = "Orthography > Hamza > Final > TanweenFath"
+level = "L1"
+severity = "error"
+rule_title_ar = "عدم زيادة ألف بعد همزة متطرفة مسبوقة بألف"
+rule_explanation_ar = "إذا سبق الهمزة المتطرفة ألف مد، لا تُزاد بعدها ألف عند تنوين النصب لأن الهمزة لا تقع بين ألفين (الصواب: مساءً، سماءً، بناءً، رجاءً)."
+pattern_type = "exact_map"
+wrong = ["مساءاً", "مساءا", "سماءاً", "سماءا", "بناءاً", "بناءا", "رجاءاً", "رجاءا", "جزاءاً", "هواءاً", "دواءاً", "قضاءاً", "عطاءاً", "خطاءاً"]
+right_map = { "مساءاً" = "مساءً", "مساءا" = "مساءً", "سماءاً" = "سماءً", "سماءا" = "سماءً", "بناءاً" = "بناءً", "بناءا" = "بناءً", "رجاءاً" = "رجاءً", "رجاءا" = "رجاءً", "جزاءاً" = "جزاءً", "هواءاً" = "هواءً", "دواءاً" = "دواءً", "قضاءاً" = "قضاءً", "عطاءاً" = "عطاءً", "خطاءاً" = "خطاءً" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — تنوين النصب للهمزة المتطرفة"
+examples = [
+  { wrong = "وصلت مساءاً", right = "وصلت مساءً" },
+]
+negative_examples = ["مساءً", "سماءً", "جزءًا", "شيئًا"]
+
+[[rule]]
+rule_id = "OT.TAMARBUTA.UNAMBIGUOUS"
+category = "orthography"
+areta_tag = "OT"
+arabigee_path = "Orthography > TaMarbuta"
+level = "L1"
+severity = "error"
+rule_title_ar = "التاء المربوطة في الأسماء المفردة المؤنثة"
+rule_explanation_ar = "تُكتب هذه الكلمات بالتاء المربوطة (ة) لأنها تُنطق تاءً عند الوصل أو التنوين وهاءً عند الوقف، ولا تحتمل ضمير الغائب (ـه)."
+pattern_type = "exact_map"
+wrong = ["المدرسه", "الجامعه", "اللغه", "الكلمه", "الرساله", "الروايه", "المشكله", "الفكره", "الطريقه", "النهايه", "البدايه", "الحياه", "الصحه", "الثقافه", "المكتبه", "المدينه", "القريه", "الدوله", "الحكومه", "الوزاره", "الشركه", "المرحله", "الجمله", "الصفحه", "الفقره", "المسأله", "القضيه", "النتيجه", "التجربه", "الكتابه", "القراءه"]
+right_map = { "المدرسه" = "المدرسة", "الجامعه" = "الجامعة", "اللغه" = "اللغة", "الكلمه" = "الكلمة", "الرساله" = "الرسالة", "الروايه" = "الرواية", "المشكله" = "المشكلة", "الفكره" = "الفكرة", "الطريقه" = "الطريقة", "النهايه" = "النهاية", "البدايه" = "البداية", "الحياه" = "الحياة", "الصحه" = "الصحة", "الثقافه" = "الثقافة", "المكتبه" = "المكتبة", "المدينه" = "المدينة", "القريه" = "القرية", "الدوله" = "الدولة", "الحكومه" = "الحكومة", "الوزاره" = "الوزارة", "الشركه" = "الشركة", "المرحله" = "المرحلة", "الجمله" = "الجملة", "الصفحه" = "الصفحة", "الفقره" = "الفقرة", "المسأله" = "المسألة", "القضيه" = "القضية", "النتيجه" = "النتيجة", "التجربه" = "التجربة", "الكتابه" = "الكتابة", "القراءه" = "القراءة" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — التاء المربوطة والهاء (مُستثناة الكلمات الملتبسة مثل عينه/مساعده/مكتبه بدون ال)"
+examples = [
+  { wrong = "في المدرسه الجديدة", right = "في المدرسة الجديدة" },
+]
+negative_examples = ["مكتبه", "عينه", "مساعده", "سنه", "وجهه", "مياه", "اتجاه"]
+
+[[rule]]
+rule_id = "OT.ALLAH.TYPO"
+category = "orthography"
+areta_tag = "OT"
+arabigee_path = "Orthography > TaMarbuta > ProperName"
+level = "L1"
+severity = "error"
+rule_title_ar = "رسم لفظ الجلالة (الله)"
+rule_explanation_ar = "ينتهي لفظ الجلالة (الله) بهاء أصلية بلا نقطتين، وليس بتاء مربوطة (ة)."
+pattern_type = "exact_map"
+wrong = ["اللة"]
+right = "الله"
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية"
+examples = [
+  { wrong = "الحمد للة", right = "الحمد لله" },
+]
+negative_examples = ["الله", "لله"]
+
+[[rule]]
+rule_id = "OA.YEH.FUNCTION_WORDS"
+category = "orthography"
+areta_tag = "OA"
+arabigee_path = "Orthography > AlefMaqsura_vs_Yeh"
+level = "L1"
+severity = "error"
+rule_title_ar = "الياء المنقوطة في الحروف والأسماء الموصولة"
+rule_explanation_ar = "تُكتب الياء المنقوطة (ي) في أواخر الحروف والأسماء المنتهية بياء ممدودة مثل (في، التي، الذي، اللاتي)، ولا تُكتب ألفًا مقصورة (ى)."
+pattern_type = "exact_map"
+wrong = ["فى", "التى", "الذى", "اللاتى", "اللواتى"]
+right_map = { "فى" = "في", "التى" = "التي", "الذى" = "الذي", "اللاتى" = "اللاتي", "اللواتى" = "اللواتي" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — الياء والألف المقصورة (مع استثناء علي/على لأنها ملتبسة)"
+examples = [
+  { wrong = "الكتاب الذى فى الحقيبة", right = "الكتاب الذي في الحقيبة" },
+]
+negative_examples = ["في", "الذي", "التي", "علي", "على"]
+
+[[rule]]
+rule_id = "OA.ALEF_MAQSURA.EXTENDED"
+category = "orthography"
+areta_tag = "OA"
+arabigee_path = "Orthography > AlefMaqsura_vs_Yeh"
+level = "L1"
+severity = "error"
+rule_title_ar = "الألف المقصورة في أواخر الكلمات غير الملتبسة"
+rule_explanation_ar = "تُكتب الألف اللينة مقصورةً (ى) في الأسماء فوق الثلاثية غير المسبوقة بياء (مستشفى، معنى، منتدى)، وفي الحروف (إلى، على، حتى، متى، لدى، إحدى)."
+pattern_type = "exact_map"
+wrong = ["مستشفي", "أحدى", "إحدي", "احدي", "منتدي", "محتوي", "مصطفي", "حتي", "متي"]
+right_map = { "مستشفي" = "مستشفى", "أحدى" = "إحدى", "إحدي" = "إحدى", "احدي" = "إحدى", "منتدي" = "منتدى", "محتوي" = "محتوى", "مصطفي" = "مصطفى", "حتي" = "حتى", "متي" = "متى" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — الألف اللينة المتطرفة (ملاحظة: أُخرجت كلمة (لدي)؟ لا، إذا كانت للمتكلم فهي لديّ مشددة)"
+examples = [
+  { wrong = "ذهاب إلى المستشفي", right = "ذهاب إلى المستشفى" },
+]
+negative_examples = ["مستشفى", "إحدى", "حتى", "لدى"]
+
+[[rule]]
+rule_id = "OW.ALIF_FARIQA.FIRST_PERSON"
+category = "orthography"
+areta_tag = "OW"
+arabigee_path = "Orthography > AlifFariqa > RadicalWaw"
+level = "L1"
+severity = "error"
+rule_title_ar = "عدم زيادة ألف التفريق بعد الواو الأصلية"
+rule_explanation_ar = "الواو في أفعال مثل (أرجو، نرجو، ندعو، أدعو، أشكو، نشكو، أبدو، نبدو) واو أصلية من بنية الفعل وليست واو الجماعة، فلا تُزاد بعدها ألف التفريق."
+pattern_type = "exact_map"
+wrong = ["أرجوا", "نرجوا", "ندعوا", "أدعوا", "أشكوا", "نشكوا", "نبدوا", "نرنوا", "أرنوا"]
+right_map = { "أرجوا" = "أرجو", "نرجوا" = "نرجو", "ندعوا" = "ندعو", "أدعوا" = "أدعو", "أشكوا" = "أشكو", "نشكوا" = "نشكو", "نبدوا" = "نبدو", "نرنوا" = "نرنو", "أرنوا" = "أرنو" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — الألف الفارقة (أُخرجت يدعوا/يرجوا لاحتمال جمع النصب/الجزم)"
+examples = [
+  { wrong = "نرجوا منك المراجعة", right = "نرجو منك المراجعة" },
+]
+negative_examples = ["أرجو", "ندعو", "كتبوا", "لم يذهبوا"]
+
+[[rule]]
+rule_id = "OM.LAM_DOUBLED.RELATIVE"
+category = "orthography"
+areta_tag = "OM"
+arabigee_path = "Orthography > Lam > RelativePronouns"
+level = "L1"
+severity = "error"
+rule_title_ar = "اللام في الأسماء الموصولة"
+rule_explanation_ar = "تُكتب (الذي، التي، الذين) بلام واحدة، بينما تُكتب (اللذان، اللتان، اللتين، اللذين، اللاتي، اللواتي) بلامين."
+pattern_type = "exact_map"
+wrong = ["اللذي", "اللتي", "الذان"]
+right_map = { "اللذي" = "الذي", "اللتي" = "التي", "الذان" = "اللذان" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — الحروف المحذوفة والمزيدة في الأسماء الموصولة"
+examples = [
+  { wrong = "الطالب اللذي اجتهد", right = "الطالب الذي اجتهد" },
+]
+negative_examples = ["الذي", "التي", "اللذان", "اللتان"]
+
+[[rule]]
+rule_id = "OM.ALEF.SILENT_EXTRA"
+category = "orthography"
+areta_tag = "OM"
+arabigee_path = "Orthography > SilentAlef"
+level = "L1"
+severity = "error"
+rule_title_ar = "عدم إثبات الألف المحذوفة خطّاً"
+rule_explanation_ar = "تُحذف الألف خطّاً في كلمات سماعية مشهورة مع بقاء نطقها: (لكن، لكنّ، هذا، هذه، هؤلاء، ذلك، أولئك، هكذا، الرحمن)."
+pattern_type = "exact_map"
+wrong = ["لاكن", "هاذا", "هاذه", "هاؤلاء", "ذالك", "اولئك", "أولائك", "هاكذا", "إلاهي"]
+right_map = { "لاكن" = "لكن", "هاذا" = "هذا", "هاذه" = "هذه", "هاؤلاء" = "هؤلاء", "ذالك" = "ذلك", "اولئك" = "أولئك", "أولائك" = "أولئك", "هاكذا" = "هكذا", "إلاهي" = "إلهي" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — الكلمات التي تُحذف فيها الألف خطّاً"
+examples = [
+  { wrong = "لاكن هاذا غير واضح", right = "لكن هذا غير واضح" },
+]
+negative_examples = ["لكن", "هذا", "هذه", "ذلك", "أولئك"]
+
+[[rule]]
+rule_id = "OR.DAD_ZAA.UNAMBIGUOUS"
+category = "orthography"
+areta_tag = "OR"
+arabigee_path = "Orthography > Dad_vs_Zaa"
+level = "L1"
+severity = "error"
+rule_title_ar = "التمييز بين الضاد والظاء في الجذور غير الملتبسة"
+rule_explanation_ar = "الضاد والظاء حرفان متمايزان مخرجًا ومعنى؛ ولا تلتبس الكلمات الآتية بغيرها في المعجم القياسي (استُثنيت الثنائيات الصحيحة مثل ضل/ظل وحضر/حظر)."
+pattern_type = "exact_map"
+wrong = ["الضهيرة", "ظابط", "موضف", "موضفين", "حفض", "نضام", "أضافر", "الضروف", "ملاحضة", "ملاحضات", "انتضار", "الضلام", "نضيف", "وضيفة"]
+right_map = { "الضهيرة" = "الظهيرة", "ظابط" = "ضابط", "موضف" = "موظف", "موضفين" = "موظفين", "حفض" = "حفظ", "نضام" = "نظام", "أضافر" = "أظافر", "الضروف" = "الظروف", "ملاحضة" = "ملاحظة", "ملاحضات" = "ملاحظات", "انتضار" = "انتظار", "الضلام" = "الظلام", "نضيف" = "نظيف", "وضيفة" = "وظيفة" }
+source_id = "lisan_rules_v1"
+source_ref_note = "قواعد الإملاء القياسية — جذور الظاء المحصورة في العربية"
+examples = [
+  { wrong = "ملاحضة مهمة للموضف", right = "ملاحظة مهمة للموظف" },
+]
+negative_examples = ["ضل", "ظل", "حضر", "حظر", "نظيف", "وظيفة", "موظف"]

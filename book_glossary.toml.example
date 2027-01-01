@@ -1,0 +1,20 @@
+# Lisan_MCP — Example Book / Novel Glossary (`book_glossary.toml`)
+# Copy this file next to your manuscript (or pass `--glossary path/to/book_glossary.toml`
+# to `lisan-mcp.exe` or `eval/proofread_docx.py`).
+# Words listed here are shielded from spelling/OOV warnings while still keeping
+# punctuation and spacing checks active.
+
+[glossary]
+proper_names = [
+  # Character names, cities, clans, fictional organizations
+  # "أسامة",
+  # "زينب",
+]
+
+terms = [
+  # Fictional terms, archaic spellings, or intentional transliterations
+]
+
+dialect_allowed = [
+  # Colloquial words deliberately used inside narrative (outside protected quotes)
+]

@@ -1,0 +1,16 @@
+{
+  "id": "aimanalshalfi/lisan-mcp-brain-ab-v2-gpu",
+  "title": "Lisan MCP Brain A and B v2 MultiHead GPU",
+  "code_file": "train_brains_v2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "aimanalshalfi/lisan-mcp-wave-1-cpu-pack-builder"
+  ]
+}

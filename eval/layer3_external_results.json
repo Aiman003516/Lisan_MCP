@@ -1,0 +1,229 @@
+{
+  "roots_validation": {
+    "files": [
+      "0450AbuHasanMawardi.HawiKabir-sample.csv",
+      "0460ShaykhTusi.Mabsut-sample.csv",
+      "0483IbnAhmadSarakhsi.Mabsut-sample.csv"
+    ],
+    "rows_total": 2962,
+    "rows_with_gold_root": 2064,
+    "no_analysis": 42,
+    "top1_accuracy": 0.813,
+    "oracle_any_accuracy": 0.8619,
+    "top1_hits": 1678,
+    "oracle_any_hits": 1779,
+    "elapsed_seconds": 11.64,
+    "sample_misses": [
+      {
+        "word": "بسم",
+        "gold": [
+          "سما",
+          "سمو"
+        ],
+        "pred": [
+          "بسم",
+          "بسم",
+          "بسم",
+          "بسم"
+        ]
+      },
+      {
+        "word": "أحدهما",
+        "gold": [
+          "احد"
+        ],
+        "pred": [
+          "وحد",
+          "وحد",
+          "وحد",
+          "وحد"
+        ]
+      },
+      {
+        "word": "يمكنهم",
+        "gold": [
+          "كون"
+        ],
+        "pred": [
+          "مكن",
+          "مكن",
+          "مكن",
+          "مكن"
+        ]
+      },
+      {
+        "word": "صار",
+        "gold": [
+          "صار"
+        ],
+        "pred": [
+          "صري",
+          "صير"
+        ]
+      },
+      {
+        "word": "المذهب",
+        "gold": [
+          "مذهب"
+        ],
+        "pred": [
+          "ذهب",
+          "ذهب",
+          "ذهب",
+          "ذهب"
+        ]
+      },
+      {
+        "word": "المشروح",
+        "gold": [
+          "شرح"
+        ],
+        "pred": []
+      },
+      {
+        "word": "هداية",
+        "gold": [
+          "هدا"
+        ],
+        "pred": [
+          "هدي",
+          "هدي",
+          "هدي",
+          "هدي"
+        ]
+      },
+      {
+        "word": "إبراهيم",
+        "gold": [
+          "ابراهيم"
+        ],
+        "pred": []
+      },
+      {
+        "word": "يحيى",
+        "gold": [
+          "حيا"
+        ],
+        "pred": [
+          "حيو",
+          "حيو",
+          "حيو"
+        ]
+      },
+      {
+        "word": "الماوردي",
+        "gold": [
+          "ورد"
+        ],
+        "pred": []
+      },
+      {
+        "word": "أغراهم",
+        "gold": [
+          "غري"
+        ],
+        "pred": [
+          "غرو",
+          "غرر",
+          "غرو",
+          "غرو"
+        ]
+      },
+      {
+        "word": "المذمة",
+        "gold": [
+          "ذمي"
+        ],
+        "pred": [
+          "ذمم",
+          "ذمم",
+          "ذمم",
+          "ذمم"
+        ]
+      },
+      {
+        "word": "النهرماني",
+        "gold": [
+          "هرم"
+        ],
+        "pred": []
+      },
+      {
+        "word": "القهي",
+        "gold": [
+          "قهي"
+        ],
+        "pred": []
+      },
+      {
+        "word": "وأبو",
+        "gold": [
+          "ابي"
+        ],
+        "pred": [
+          "ابو"
+        ]
+      },
+      {
+        "word": "ثم",
+        "gold": [
+          "ثم"
+        ],
+        "pred": [
+          "ثمم",
+          "ثمم"
+        ]
+      },
+      {
+        "word": "تعالى",
+        "gold": [
+          "علا"
+        ],
+        "pred": [
+          "علو"
+        ]
+      },
+      {
+        "word": "واقتداء",
+        "gold": [
+          "قدي"
+        ],
+        "pred": [
+          "قدو",
+          "قدو",
+          "قدو",
+          "قدو"
+        ]
+      },
+      {
+        "word": "الأوزاعي",
+        "gold": [
+          "وزع"
+        ],
+        "pred": []
+      },
+      {
+        "word": "أحدها",
+        "gold": [
+          "احد"
+        ],
+        "pred": [
+          "وحد",
+          "وحد",
+          "وحد",
+          "وحد"
+        ]
+      }
+    ]
+  },
+  "ud_arabic_pud": {
+    "file": "ar_pud-ud-test.conllu",
+    "tokens_evaluated": 1500,
+    "unique_surface_types": 929,
+    "coverage_rate": 0.9753,
+    "pos_recall_any": 0.9307,
+    "lemma_recall_any": 0.9153,
+    "elapsed_seconds": 4.91,
+    "note": "Evaluates out-of-context ALMOR candidate set (recall@any = correct tag/lemma appears among returned analyses); UD splits some clitics separately."
+  }
+}
